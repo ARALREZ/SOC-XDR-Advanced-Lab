@@ -1,0 +1,36 @@
+=== Temporal error burst detail 2026-12-25T13:14:10+00:00 ===
+--- window 2026-12-25T11:41:30Z .. 2026-12-25T11:43:00Z ---
+count=0 first=None last=None
+--- window 2026-12-25T11:46:30Z .. 2026-12-25T11:48:30Z ---
+count=0 first=None last=None
+--- window 2026-12-25T12:59:30Z .. 2026-12-25T13:01:30Z ---
+count=0 first=None last=None
+--- errors after 13:01:30Z ---
+0
+--- Temporal workflow count ---
+Total: 726
+--- Temporal recent workflows ---
+   Status                     WorkflowId                            Type             StartTime   
+  Completed  semantic-search-dispatch-2026-12-25T13:15:30Z  SearchIndexDispatcher  6 seconds ago 
+  Completed  semantic-search-dispatch-2026-12-25T13:15:20Z  SearchIndexDispatcher  16 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:15:10Z  SearchIndexDispatcher  26 seconds ago
+--- Temporal task queue pollers ---
+  UNVERSIONED  activity                             0  0s                                       0    0.09632161         0.09632161
+  UNVERSIONED  workflow                             0  0s                            0.0032725409    0.09636206         0.09308952
+Pollers:
+    BuildID    TaskQueueType     Identity     LastAccessTime  RatePerSecond
+  UNVERSIONED  activity       1@bc7f3d876e7d  6 seconds ago          100000
+--- Temporal container started/restarts ---
+started=2026-12-25T11:42:23.652624417Z restarts=0 health=healthy
+--- service ActiveEnterTimestamp ---
+Id=wazuh-manager.service
+ActiveEnterTimestamp=Fri 2026-12-25 11:42:45 UTC
+
+Id=wazuh-indexer.service
+ActiveEnterTimestamp=Fri 2026-12-25 11:43:43 UTC
+
+Id=wazuh-dashboard.service
+ActiveEnterTimestamp=Fri 2026-12-25 11:42:16 UTC
+
+Id=filebeat.service
+ActiveEnterTimestamp=Fri 2026-12-25 11:42:17 UTC

@@ -1,0 +1,65 @@
+--- resolved healthcheck tests ---
+  caddy:
+    healthcheck:
+      test:
+  temporal_postgres_db:
+    healthcheck:
+      test:
+  temporal_ui:
+  ui:
+--- final diff ---
+--- /var/backups/p00-remediation-P00-20261225T114436Z/docker-compose.yml.orig	2026-10-30 14:15:48.244978723 +0000
++++ /opt/tracecat/docker-compose.yml	2026-12-25 11:47:06.574098046 +0000
+@@ -3,6 +3,12 @@
+     image: caddy:2.10.2-alpine
+     container_name: caddy
+     restart: unless-stopped
++    healthcheck:
++      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
++      start_period: 20s
+     networks:
+       - core
+     ports:
+@@ -713,6 +719,12 @@
+     image: ghcr.io/tracecathq/tracecat-ui:${TRACECAT__IMAGE_TAG:-1.3.0}
+     container_name: ui
+     restart: unless-stopped
++    healthcheck:
++      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
++      start_period: 20s
+     networks:
+       - core
+     environment:
+@@ -770,6 +782,12 @@
+     image: postgres:13
+     container_name: temporal_postgres_db
+     restart: unless-stopped
++    healthcheck:
++      test: ["CMD", "pg_isready"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
++      start_period: 20s
+     networks:
+       - temporal-db
+     environment:
+@@ -808,6 +826,12 @@
+     image: temporalio/ui:${TEMPORAL__UI_VERSION}
+     container_name: temporal_ui
+     restart: unless-stopped
++    healthcheck:
++      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
++      start_period: 20s
+     networks:
+       - temporal
+       - core
+895b4466cbbf87ab66dc3b2dd47d56198d654c178b86cff8f8c11c15c39c10c9  /opt/tracecat/docker-compose.yml

@@ -1,0 +1,53 @@
+=== Caddy/exposure/firewall read-only check 2026-12-25T13:11:04+00:00 ===
+my-server
+2026-12-25T13:11:04+00:00
+--- ufw ---
+Status: inactive
+--- firewalld ---
+inactive
+--- nft summary ---
+nft_rule_lines=136
+--- listening sockets (selected, with process) ---
+LISTEN 0      128               0.0.0.0:1514       0.0.0.0:*    users:(("wazuh-remoted",pid=3320,fd=4))               
+LISTEN 0      128               0.0.0.0:1515       0.0.0.0:*    users:(("wazuh-authd",pid=3045,fd=6))                 
+LISTEN 0      511               0.0.0.0:443        0.0.0.0:*    users:(("node",pid=736,fd=19))                        
+LISTEN 0      4096              0.0.0.0:8080       0.0.0.0:*    users:(("docker-proxy",pid=16348,fd=7))               
+LISTEN 0      2048            127.0.0.1:55000      0.0.0.0:*    users:(("python3",pid=2868,fd=47))                    
+LISTEN 0      4096   [::ffff:127.0.0.1]:9200             *:*    users:(("java",pid=886,fd=622))                       
+LISTEN 0      4096   [::ffff:127.0.0.1]:9300             *:*    users:(("java",pid=886,fd=620))                       
+--- docker published ports ---
+caddy|80/tcp, 443/tcp, 2019/tcp, 443/udp, 0.0.0.0:8080->8080/tcp
+--- caddy published ports ---
+8080/tcp -> 0.0.0.0:8080
+--- Caddyfile route directives (selected, no secrets) ---
+14:	handle_path /s3/* {
+15:		reverse_proxy http://minio:9000 {
+21:	handle_path /api* {
+22:		reverse_proxy http://api:8000 {
+31:	handle /mcp* {
+32:		reverse_proxy http://mcp:8099 {
+39:	# MCP OAuth and discovery routes (served at root level by FastMCP)
+49:	handle @mcp_oauth_routes {
+50:		reverse_proxy http://mcp:8099 {
+57:	reverse_proxy http://ui:3000 {
+--- HTTP routing checks on loopback ---
+HTTP/1.1 200 OK
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Content-Security-Policy: connect-src 'self' http://192.168.122.178:8080; default-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'
+Content-Type: text/html; charset=utf-8
+Date: Fri, 25 Dec 2026 13:11:05 GMT
+Link: </_next/static/media/bb3ef058b751a6ad.p.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/e4af272ccee01ff0.p.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2"
+Permissions-Policy: document-domain=()
+Referrer-Policy: strict-origin-when-cross-origin
+api_health:
+{"status":"ok"}
+https_443_loopback:
+HTTP/1.1 302 Found
+location: /app/login?
+osd-name: my-server
+x-frame-options: sameorigin
+cache-control: private, no-cache, no-store, must-revalidate
+set-cookie: security_authentication=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure; HttpOnly; Path=/
+--- reachability from my-server to interface IPs ---
+192.168.122.178:8080 reachable
+192.168.122.178:443 reachable

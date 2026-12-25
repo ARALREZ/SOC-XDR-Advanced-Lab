@@ -1,0 +1,138 @@
+--- host ---
+my-server
+2026-12-25T11:45:39+00:00
+Ubuntu 24.04.5 LTS
+6.8.0-155-generic
+ 11:45:39 up 3 min,  1 user,  load average: 3.72, 3.66, 1.62
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       5.5Gi       199Mi        35Mi       2.4Gi       2.2Gi
+/dev/vda2        98G   39G   55G  42% /
+--- services ---
+wazuh-manager=active enabled=enabled
+wazuh-indexer=active enabled=enabled
+wazuh-dashboard=active enabled=enabled
+filebeat=active enabled=enabled
+docker=active enabled=enabled
+--- packages ---
+filebeat 7.10.2-2 hold ok installed
+wazuh-dashboard 4.14.10-1 hold ok installed
+wazuh-indexer 4.14.10-1 hold ok installed
+wazuh-manager 4.14.10-1 hold ok installed
+--- wazuh-control ---
+wazuh-clusterd not running...
+wazuh-modulesd is running...
+wazuh-monitord is running...
+wazuh-logcollector is running...
+wazuh-remoted is running...
+wazuh-syscheckd is running...
+wazuh-analysisd is running...
+wazuh-maild not running...
+wazuh-execd is running...
+wazuh-db is running...
+wazuh-authd is running...
+wazuh-agentlessd not running...
+wazuh-integratord is running...
+wazuh-csyslogd not running...
+wazuh-apid is running...
+--- agents ---
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: my-server (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: my-agent, IP: any, Active
+
+List of agentless devices:
+
+--- api binding ---
+host: ['127.0.0.1']
+--- listeners ---
+LISTEN 0      4096              0.0.0.0:8080       0.0.0.0:*                    
+LISTEN 0      2048            127.0.0.1:55000      0.0.0.0:*                        
+LISTEN 0      128               0.0.0.0:1515       0.0.0.0:*                     
+LISTEN 0      128               0.0.0.0:1514       0.0.0.0:*                   
+LISTEN 0      511               0.0.0.0:443        0.0.0.0:*                            
+LISTEN 0      4096   [::ffff:127.0.0.1]:9200             *:*                           
+LISTEN 0      4096   [::ffff:127.0.0.1]:9300             *:*                           
+--- dashboard ---
+dashboard_https=302
+--- tracecat health via caddy ---
+caddy_8080_root=200
+{"status":"ok"}
+api_health=200
+--- tracecat containers ---
+api|Up 3 minutes (healthy)|8000/tcp
+caddy|Up 3 minutes|80/tcp, 443/tcp, 2019/tcp, 443/udp, 0.0.0.0:8080->8080/tcp
+migrations|Exited (0) 7 weeks ago|
+minio|Up 3 minutes (healthy)|
+postgres_db|Up 3 minutes (healthy)|5432/tcp
+redis|Up 3 minutes (healthy)|6379/tcp
+temporal_postgres_db|Up 3 minutes|5432/tcp
+temporal_ui|Up 3 minutes|8080/tcp
+temporal|Up 3 minutes (healthy)|6933-6935/tcp, 6939/tcp, 7233-7235/tcp, 7239/tcp
+tracecat-agent-executor-1|Up 3 minutes|8000/tcp
+tracecat-agent-worker-1|Up 3 minutes|8000/tcp
+tracecat-background-worker-1|Up 3 minutes|8000/tcp
+tracecat-executor-1|Up 3 minutes|8000/tcp
+tracecat-litellm-1|Up 3 minutes (healthy)|8000/tcp
+tracecat-mcp-1|Exited (1) 7 weeks ago|
+tracecat-minio-init-1|Exited (0) 7 weeks ago|
+tracecat-worker-1|Up 3 minutes|8000/tcp
+ui|Up 3 minutes|3000/tcp
+--- tracecat health inspect ---
+api|healthy
+caddy|none
+migrations|none
+minio|healthy
+postgres_db|healthy
+redis|healthy
+temporal|healthy
+temporal_postgres_db|none
+temporal_ui|none
+tracecat-agent-executor-1|none
+tracecat-agent-worker-1|none
+tracecat-background-worker-1|none
+tracecat-executor-1|none
+tracecat-litellm-1|healthy
+tracecat-mcp-1|none
+tracecat-minio-init-1|none
+tracecat-worker-1|none
+ui|none
+--- temporal errors since boot ---
+0
+--- temporal namespaces ---
+  NamespaceInfo.Name                    temporal-system
+  NamespaceInfo.Id                      32049b68-7872-4094-8e63-d0dd59896a83
+  NamespaceInfo.Description             Temporal internal system namespace
+  NamespaceInfo.OwnerEmail              temporal-core@temporal.io
+  NamespaceInfo.State                   Registered
+  NamespaceInfo.Data                    map[]
+  Config.WorkflowExecutionRetentionTtl  168h0m0s
+  ReplicationConfig.ActiveClusterName   active
+  ReplicationConfig.Clusters            [{"clusterName":"active"}]
+  Config.HistoryArchivalState           Disabled
+--- temporal task queues ---
+Task Queue Statistics:
+    BuildID    TaskQueueType  ApproximateBacklogCount  ApproximateBacklogAge  BacklogIncreaseRate  TasksAddRate  TasksDispatchRate
+  UNVERSIONED  workflow                             0  0s                           1.0877848e-06    0.09654781        0.096546724
+  UNVERSIONED  activity                             0  0s                            6.556511e-07   0.085897416         0.08589676
+Pollers:
+    BuildID    TaskQueueType     Identity     LastAccessTime  RatePerSecond
+  UNVERSIONED  activity       1@bc7f3d876e7d  6 seconds ago          100000
+  UNVERSIONED  workflow       1@bc7f3d876e7d  6 seconds ago          100000
+--- temporal postgres ---
+/var/run/postgresql:5432 - accepting connections
+--- filebeat test ---
+  TLS...
+    TLS version: TLSv1.2
+  talk to server... OK
+--- indexer cert names ---
+admin-key.pem
+admin.pem
+root-ca.pem
+wazuh-indexer-key.pem
+wazuh-indexer.pem
+--- indexer health ---
+
+--- latest alerts sample (redacted) ---
+{"timestamp":"2026-12-25T11:45:50.761+0000","rule":{"level":3,"description":"Suricata: Alert - SURICATA Ethertype unknown","id":"86601","firedtimes":28,"mail":false,"groups":["ids","suricata"]},"agent":{"id":"001","name":"my-agent","ip":"192.168.122.208"},"manager":{"name":"my-server"},"id":"1798199150.1401308","decoder":{"name":"json"},"data":{"timestamp":"2026-12-25T12:45:50.738190+0100","in_ifa
+{"timestamp":"2026-12-25T11:45:52.759+0000","rule":{"level":3,"description":"Suricata: Alert - SURICATA Ethertype unknown","id":"86601","firedtimes":29,"mail":false,"groups":["ids","suricata"]},"agent":{"id":"001","name":"my-agent","ip":"192.168.122.208"},"manager":{"name":"my-server"},"id":"1798199152.1401981","decoder":{"name":"json"},"data":{"timestamp":"2026-12-25T12:45:52.787682+0100","in_ifa
+{"timestamp":"2026-12-25T11:45:54.760+0000","rule":{"level":3,"description":"Suricata: Alert - SURICATA Ethertype unknown","id":"86601","firedtimes":30,"mail":false,"groups":["ids","suricata"]},"agent":{"id":"001","name":"my-agent","ip":"192.168.122.208"},"manager":{"name":"my-server"},"id":"1798199154.1402654","decoder":{"name":"json"},"data":{"timestamp":"2026-12-25T12:45:54.771249+0100","in_ifa

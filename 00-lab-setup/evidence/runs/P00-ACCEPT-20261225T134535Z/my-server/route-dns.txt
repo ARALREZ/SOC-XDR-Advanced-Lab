@@ -1,0 +1,53 @@
+=== my-server route/DNS diagnostics 2026-12-25T13:47:28+00:00 ===
+my-server
+2026-12-25T13:47:28+00:00
+traceroute=missing
+mtr=/usr/bin/mtr
+dig=/usr/bin/dig
+getent=/usr/bin/getent
+ping=/usr/bin/ping
+tcpdump=/usr/bin/tcpdump
+curl=/usr/bin/curl
+python3=/usr/bin/python3
+--- resolv.conf ---
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+--- resolvectl summary ---
+Link 2 (enp1s0)
+Current DNS Server: 192.168.122.1
+       DNS Servers: 192.168.122.1
+Link 3 (br-a5c9126a82bc)
+Link 4 (br-c3d6850b8e72)
+Link 5 (br-553ea9f1dfee)
+Link 6 (docker0)
+Link 7 (br-849533760e6a)
+Link 9 (veth1aff54b)
+Link 10 (veth01af2f0)
+Link 11 (vethd7a422d)
+Link 12 (veth13cad62)
+--- getent hosts ---
+localhost: 127.0.0.1       localhost
+my-server: 127.0.1.1       my-server
+my-agent: --- ping/traceroute/mtr ---
+[192.168.122.1]
+2 packets transmitted, 2 received, 0% packet loss, time 1013ms
+rtt min/avg/max/mdev = 0.210/0.245/0.281/0.035 ms
+timeout: failed to run command ‘traceroute’: No such file or directory
+Start: 2026-12-25T13:47:29+0000
+HOST: my-server     Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.1  0.0%     2    0.5   0.5   0.5   0.5   0.0
+[192.168.122.208]
+2 packets transmitted, 2 received, 0% packet loss, time 1063ms
+rtt min/avg/max/mdev = 0.429/0.441/0.453/0.012 ms
+timeout: failed to run command ‘traceroute’: No such file or directory
+Start: 2026-12-25T13:47:38+0000
+HOST: my-server       Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.208  0.0%     2    0.7   0.7   0.6   0.7   0.0
+[192.168.122.112]
+2 packets transmitted, 2 received, 0% packet loss, time 1035ms
+rtt min/avg/max/mdev = 0.438/0.616/0.794/0.178 ms
+timeout: failed to run command ‘traceroute’: No such file or directory
+Start: 2026-12-25T13:47:46+0000
+HOST: my-server       Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.112  0.0%     2    0.5   0.5   0.5   0.5   0.0

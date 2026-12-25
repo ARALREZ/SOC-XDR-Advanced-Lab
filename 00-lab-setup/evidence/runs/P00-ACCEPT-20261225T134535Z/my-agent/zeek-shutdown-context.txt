@@ -1,0 +1,172 @@
+=== Zeek shutdown context 2026-12-25T13:50:15+00:00 ===
+--- syslog Dec 23 18:53-18:56 CET ---
+--- journal boot -5 tail 40 (last boot ended 18:54:09) ---
+Dec 23 18:50:32 my-agent sshd[10292]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:50:32 my-agent systemd[1]: session-79.scope: Deactivated successfully.
+Dec 23 18:50:32 my-agent systemd-logind[892]: Session 79 logged out. Waiting for processes to exit.
+Dec 23 18:50:32 my-agent systemd-logind[892]: Removed session 79.
+Dec 23 18:50:32 my-agent sshd[10341]: Accepted password for aralrez from 192.168.122.1 port 33472 ssh2
+Dec 23 18:50:32 my-agent sshd[10341]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:50:32 my-agent systemd-logind[892]: New session 80 of user aralrez.
+Dec 23 18:50:32 my-agent systemd[1]: Started session-80.scope - Session 80 of User aralrez.
+Dec 23 18:50:32 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:50:32 my-agent sudo[10397]:  aralrez : PWD=/home/aralrez ; USER=root ; COMMAND=/usr/bin/bash /tmp/p06-agent-suricata-ssh.sh
+Dec 23 18:50:32 my-agent sudo[10397]: pam_unix(sudo:session): session opened for user root(uid=0) by aralrez(uid=1000)
+Dec 23 18:50:32 my-agent sudo[10397]: pam_unix(sudo:session): session closed for user root
+Dec 23 18:50:32 my-agent sshd[10396]: Received disconnect from 192.168.122.1 port 33472:11: disconnected by user
+Dec 23 18:50:32 my-agent sshd[10396]: Disconnected from user aralrez 192.168.122.1 port 33472
+Dec 23 18:50:32 my-agent sshd[10341]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:50:32 my-agent systemd[1]: session-80.scope: Deactivated successfully.
+Dec 23 18:50:32 my-agent systemd-logind[892]: Session 80 logged out. Waiting for processes to exit.
+Dec 23 18:50:32 my-agent systemd-logind[892]: Removed session 80.
+Dec 23 18:54:02 my-agent sshd[10422]: Accepted password for aralrez from 192.168.122.1 port 45334 ssh2
+Dec 23 18:54:02 my-agent sshd[10422]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:54:03 my-agent systemd-logind[892]: New session 81 of user aralrez.
+Dec 23 18:54:03 my-agent systemd[1]: Started session-81.scope - Session 81 of User aralrez.
+Dec 23 18:54:03 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:54:03 my-agent sshd[10465]: Received disconnect from 192.168.122.1 port 45334:11: disconnected by user
+Dec 23 18:54:03 my-agent sshd[10465]: Disconnected from user aralrez 192.168.122.1 port 45334
+Dec 23 18:54:03 my-agent sshd[10422]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:54:03 my-agent systemd[1]: session-81.scope: Deactivated successfully.
+Dec 23 18:54:03 my-agent systemd-logind[892]: Session 81 logged out. Waiting for processes to exit.
+Dec 23 18:54:03 my-agent systemd-logind[892]: Removed session 81.
+Dec 23 18:54:09 my-agent sshd[10480]: Accepted password for aralrez from 192.168.122.1 port 45350 ssh2
+Dec 23 18:54:09 my-agent sshd[10480]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:54:09 my-agent systemd-logind[892]: New session 82 of user aralrez.
+Dec 23 18:54:09 my-agent systemd[1]: Started session-82.scope - Session 82 of User aralrez.
+Dec 23 18:54:09 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:54:09 my-agent sshd[10523]: Received disconnect from 192.168.122.1 port 45350:11: disconnected by user
+Dec 23 18:54:09 my-agent sshd[10523]: Disconnected from user aralrez 192.168.122.1 port 45350
+Dec 23 18:54:09 my-agent sshd[10480]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:54:09 my-agent systemd[1]: session-82.scope: Deactivated successfully.
+Dec 23 18:54:09 my-agent systemd-logind[892]: Session 82 logged out. Waiting for processes to exit.
+Dec 23 18:54:09 my-agent systemd-logind[892]: Removed session 82.
+--- journal boot -4 first 30 ---
+Dec 24 00:00:54 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Main process exited, code=exited, status=1/FAILURE
+Dec 24 00:00:54 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Failed with result 'exit-code'.
+Dec 24 00:00:55 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Scheduled restart job, restart counter is at 1.
+Dec 24 00:00:55 my-agent systemd[1235]: Started snap.firmware-updater.firmware-notifier.service - Service for snap application firmware-updater.firmware-notifier.
+Dec 24 00:00:55 my-agent firmware-updater.firmware-notifier[5666]: Sorry, home directories outside of /home needs configuration.
+Dec 24 00:00:55 my-agent firmware-updater.firmware-notifier[5666]: See https://snapcraft.io/docs/home-outside-home for details.
+Dec 24 00:00:55 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Main process exited, code=exited, status=1/FAILURE
+Dec 24 00:00:55 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Failed with result 'exit-code'.
+Dec 24 00:00:55 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Scheduled restart job, restart counter is at 2.
+Dec 24 00:00:55 my-agent systemd[1235]: Started snap.firmware-updater.firmware-notifier.service - Service for snap application firmware-updater.firmware-notifier.
+Dec 24 00:00:55 my-agent firmware-updater.firmware-notifier[5688]: Sorry, home directories outside of /home needs configuration.
+Dec 24 00:00:55 my-agent firmware-updater.firmware-notifier[5688]: See https://snapcraft.io/docs/home-outside-home for details.
+Dec 24 00:00:55 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Main process exited, code=exited, status=1/FAILURE
+Dec 24 00:00:55 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Failed with result 'exit-code'.
+Dec 24 00:00:55 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Scheduled restart job, restart counter is at 3.
+Dec 24 00:00:55 my-agent systemd[1235]: Started snap.firmware-updater.firmware-notifier.service - Service for snap application firmware-updater.firmware-notifier.
+Dec 24 00:00:55 my-agent firmware-updater.firmware-notifier[5709]: Sorry, home directories outside of /home needs configuration.
+Dec 24 00:00:55 my-agent firmware-updater.firmware-notifier[5709]: See https://snapcraft.io/docs/home-outside-home for details.
+Dec 24 00:00:55 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Main process exited, code=exited, status=1/FAILURE
+Dec 24 00:00:55 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Failed with result 'exit-code'.
+Dec 24 00:00:55 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Scheduled restart job, restart counter is at 4.
+Dec 24 00:00:55 my-agent systemd[1235]: Started snap.firmware-updater.firmware-notifier.service - Service for snap application firmware-updater.firmware-notifier.
+Dec 24 00:00:56 my-agent firmware-updater.firmware-notifier[5731]: Sorry, home directories outside of /home needs configuration.
+Dec 24 00:00:56 my-agent firmware-updater.firmware-notifier[5731]: See https://snapcraft.io/docs/home-outside-home for details.
+Dec 24 00:00:56 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Main process exited, code=exited, status=1/FAILURE
+Dec 24 00:00:56 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Failed with result 'exit-code'.
+Dec 24 00:00:56 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Scheduled restart job, restart counter is at 5.
+Dec 24 00:00:56 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Start request repeated too quickly.
+Dec 24 00:00:56 my-agent systemd[1235]: snap.firmware-updater.firmware-notifier.service: Failed with result 'exit-code'.
+Dec 24 00:00:56 my-agent systemd[1235]: Failed to start snap.firmware-updater.firmware-notifier.service - Service for snap application firmware-updater.firmware-notifier.
+--- crash diag 2026-12-23 18:34 ---
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.crash-diag.out
+
+No core file found.
+
+Zeek 9.0.2
+Linux 7.0.0-44-generic
+
+Zeek plugins: (none found)
+
+==== No reporter.log
+
+==== stderr.log
+listening on enp1s0
+
+
+==== stdout.log
+max memory size             (kbytes, -m) unlimited
+data seg size               (kbytes, -d) unlimited
+virtual memory              (kbytes, -v) unlimited
+core file size              (blocks, -c) unlimited
+
+==== .cmdline
+-i enp1s0 -U .status -p zeekctl -p zeekctl-live -p standalone -p local -p zeek policy/frameworks/cluster/backend/zeromq local.zeek zeekctl zeekctl/standalone zeekctl/auto --no-checksums
+
+==== .env_vars
+PATH=/opt/zeek/bin:/opt/zeek/share/zeekctl/scripts:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+ZEEKPATH=/opt/zeek/spool/installed-scripts-do-not-touch/site::/opt/zeek/spool/installed-scripts-do-not-touch/auto:/opt/zeek/share/zeek:/opt/zeek/share/zeek/policy:/opt/zeek/share/zeek/site:/opt/zeek/share/zeek/builtin-plugins
+CLUSTER_NODE=
+
+==== .status
+RUNNING [run_loop]
+
+==== No prof.log
+
+==== No packet_filter.log
+
+==== No loaded_scripts.log
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.cluster
+26-12-16_21.00.00
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.cmdline
+-i enp1s0 -U .status -p zeekctl -p zeekctl-live -p standalone -p local -p zeek policy/frameworks/cluster/backend/zeromq local.zeek zeekctl zeekctl/standalone zeekctl/auto --no-checksums
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.ssl
+26-12-16_22.00.00
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.conn
+26-12-23_18.34.02
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.software
+26-12-23_18.34.03
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.ntp
+26-12-23_18.34.03
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.startup
+1797449712
+Wed Dec 16 08:35:12 PM CET 2026
+26-12-16_20.35.12
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.known_services
+26-12-23_18.34.03
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.pid
+4940
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.known_hosts
+26-12-23_18.34.03
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.notice
+26-12-16_21.00.00
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.dns
+26-12-23_18.34.03
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.env_vars
+PATH=/opt/zeek/bin:/opt/zeek/share/zeekctl/scripts:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+ZEEKPATH=/opt/zeek/spool/installed-scripts-do-not-touch/site::/opt/zeek/spool/installed-scripts-do-not-touch/auto:/opt/zeek/share/zeek:/opt/zeek/share/zeek/policy:/opt/zeek/share/zeek/site:/opt/zeek/share/zeek/builtin-plugins
+CLUSTER_NODE=
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.status
+RUNNING [run_loop]
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.packet_filter
+26-12-16_21.00.00
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.weird
+26-12-16_22.00.00
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.capture_loss
+26-12-23_18.34.02
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/post-terminate.out
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.dhcp
+26-12-23_18.34.03
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.stderr
+26-12-23_18.34.04
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.ssh
+26-12-23_18.34.03
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.stdout
+26-12-23_18.34.04
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.http
+26-12-23_18.34.03
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.stats
+26-12-23_18.34.04
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.conn-summary
+26-12-23_18.34.03
+/opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.loaded_scripts
+26-12-16_21.00.00
+--- zeek cron/automation units/timers ---
+Fri 2026-12-25 15:30:32 CET     40min Fri 2026-12-25 14:34:06 CET 16min ago anacron.timer                  anacron.service
+--- zeekctl cron status? (read-only listing only) ---
+-rw-r--r-- 1 root zeek  5 Dec 23 18:34 /opt/zeek/spool/zeek/.pid
+-rwxr-xr-x 1 root zeek 19 Dec 23 18:34 /opt/zeek/spool/zeek/.status

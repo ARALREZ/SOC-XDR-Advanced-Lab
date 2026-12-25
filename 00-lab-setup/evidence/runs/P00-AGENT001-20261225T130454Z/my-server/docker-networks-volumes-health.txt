@@ -1,0 +1,57 @@
+=== Docker networks/volumes and healthcheck coverage 2026-12-25T13:21:02+00:00 ===
+--- docker networks ---
+NETWORK ID     NAME                   DRIVER    SCOPE
+2616f17fb5ae   bridge                 bridge    local
+aa2fcf51a82a   host                   host      local
+caf8b23724cf   none                   null      local
+c3d6850b8e72   tracecat_core          bridge    local
+553ea9f1dfee   tracecat_core-db       bridge    local
+849533760e6a   tracecat_temporal      bridge    local
+a5c9126a82bc   tracecat_temporal-db   bridge    local
+--- docker volumes ---
+DRIVER    VOLUME NAME
+local     tracecat_core-db
+local     tracecat_minio-data
+local     tracecat_redis-data
+local     tracecat_sandbox-cache
+local     tracecat_temporal-db
+--- compose projects/services ---
+NAME                STATUS              CONFIG FILES
+tracecat            running(15)         /opt/tracecat/docker-compose.yml
+agent-executor
+agent-worker
+api
+background-worker
+caddy
+executor
+litellm
+mcp
+migrations
+minio
+minio-init
+postgres_db
+redis
+temporal
+temporal_postgres_db
+temporal_ui
+ui
+worker
+--- container healthcheck coverage ---
+api|state=running|health=healthy|has_healthcheck=yes
+caddy|state=running|health=healthy|has_healthcheck=yes
+migrations|state=exited|health=none|has_healthcheck=no
+minio|state=running|health=healthy|has_healthcheck=yes
+postgres_db|state=running|health=healthy|has_healthcheck=yes
+redis|state=running|health=healthy|has_healthcheck=yes
+temporal|state=running|health=healthy|has_healthcheck=yes
+temporal_postgres_db|state=running|health=healthy|has_healthcheck=yes
+temporal_ui|state=running|health=healthy|has_healthcheck=yes
+tracecat-agent-executor-1|state=running|health=none|has_healthcheck=no
+tracecat-agent-worker-1|state=running|health=none|has_healthcheck=no
+tracecat-background-worker-1|state=running|health=none|has_healthcheck=no
+tracecat-executor-1|state=running|health=none|has_healthcheck=no
+tracecat-litellm-1|state=running|health=healthy|has_healthcheck=yes
+tracecat-mcp-1|state=exited|health=none|has_healthcheck=no
+tracecat-minio-init-1|state=exited|health=none|has_healthcheck=no
+tracecat-worker-1|state=running|health=none|has_healthcheck=no
+ui|state=running|health=healthy|has_healthcheck=yes

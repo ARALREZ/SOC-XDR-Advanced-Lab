@@ -1,0 +1,68 @@
+=== LiteLLM process/CPU sampling 2026-12-25T13:50:15+00:00 ===
+[sample 1 13:50:15]
+PID                 PPID                %CPU                %MEM                ELAPSED             COMMAND
+2317                1907                0.1                 0.8                 02:07:49            litellm
+5436                2317                0.0                 0.0                 02:07:05            python
+6443                2317                0.3                 6.4                 02:06:39            python
+112996              2317                69.1                0.8                 00:02               python
+tracecat-litellm-1 cpu=99.83% mem=659.2MiB / 7.755GiB
+[sample 2 13:50:18]
+PID                 PPID                %CPU                %MEM                ELAPSED             COMMAND
+2317                1907                0.1                 0.8                 02:07:52            litellm
+5436                2317                0.0                 0.0                 02:07:08            python
+6443                2317                0.3                 6.4                 02:06:42            python
+113235              2317                96.3                0.3                 00:00               python
+tracecat-litellm-1 cpu=74.03% mem=618.7MiB / 7.755GiB
+[sample 3 13:50:22]
+PID                 PPID                %CPU                %MEM                ELAPSED             COMMAND
+2317                1907                0.1                 0.8                 02:07:55            litellm
+5436                2317                0.0                 0.0                 02:07:11            python
+6443                2317                0.3                 6.4                 02:06:45            python
+113235              2317                59.6                0.9                 00:03               python
+tracecat-litellm-1 cpu=105.91% mem=666.5MiB / 7.755GiB
+[sample 4 13:50:25]
+PID                 PPID                %CPU                %MEM                ELAPSED             COMMAND
+2317                1907                0.1                 0.8                 02:07:58            litellm
+5436                2317                0.0                 0.0                 02:07:15            python
+6443                2317                0.3                 6.4                 02:06:48            python
+113445              2317                98.3                0.5                 00:01               python
+tracecat-litellm-1 cpu=31.11% mem=640.2MiB / 7.755GiB
+[sample 5 13:50:28]
+PID                 PPID                %CPU                %MEM                ELAPSED             COMMAND
+2317                1907                0.1                 0.8                 02:08:01            litellm
+5436                2317                0.0                 0.0                 02:07:18            python
+6443                2317                0.3                 6.4                 02:06:51            python
+113445              2317                82.4                1.5                 00:04               python
+tracecat-litellm-1 cpu=100.04% mem=711.8MiB / 7.755GiB
+[sample 6 13:50:31]
+PID                 PPID                %CPU                %MEM                ELAPSED             COMMAND
+2317                1907                0.1                 0.8                 02:08:04            litellm
+5436                2317                0.0                 0.0                 02:07:21            python
+6443                2317                0.3                 6.4                 02:06:54            python
+113699              2317                75.0                0.6                 00:01               python
+tracecat-litellm-1 cpu=46.49% mem=634.5MiB / 7.755GiB
+--- litellm inspect command/entrypoint (no env) ---
+Entrypoint=null Cmd=["python","-m","tracecat.agent.litellm"] Health={"Test":["CMD-SHELL","curl -f http://localhost:${TRACECAT__LITELLM_PORT:-4000}/health/readiness"],"Interval":5000000000,"Timeout":5000000000,"StartPeriod":10000000000,"Retries":30}
+--- litellm recent logs (last 80, sanitized) ---
+sed: -e expression #1, char 112: Invalid preceding regular expression
+--- litellm log line count/timestamps ---
+2026-12-25T13:49:57.479304854Z
+2026-12-25T13:50:01.912686284Z
+2026-12-25T13:50:01.923926807Z
+2026-12-25T13:50:02.562415408Z
+2026-12-25T13:50:07.433044659Z
+2026-12-25T13:50:07.446999100Z
+2026-12-25T13:50:07.636337957Z
+2026-12-25T13:50:12.715622309Z
+2026-12-25T13:50:12.954472655Z
+2026-12-25T13:50:12.963709816Z
+2026-12-25T13:50:17.805402339Z
+2026-12-25T13:50:18.469421705Z
+2026-12-25T13:50:18.480533222Z
+2026-12-25T13:50:22.877389821Z
+2026-12-25T13:50:23.989098159Z
+2026-12-25T13:50:23.999582938Z
+2026-12-25T13:50:27.960327328Z
+2026-12-25T13:50:29.507181818Z
+2026-12-25T13:50:29.518711082Z
+2026-12-25T13:50:33.043951882Z

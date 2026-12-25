@@ -1,0 +1,37 @@
+=== ADV-01 endpoint readiness read-only 2026-12-25T13:18:46+00:00 ===
+my-agent
+2026-12-25T13:18:46+00:00
+--- tcpdump ---
+tcpdump_path=/usr/bin/tcpdump
+tcpdump version 4.99.4
+libpcap version 1.10.4 (with TPACKET_V3)
+--- sshd effective policy (selected) ---
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication yes
+kbdinteractiveauthentication no
+authenticationmethods any
+--- suricata status/version ---
+active
+enabled
+This is Suricata version 8.0.9 RELEASE
+--- suricata EVE freshness ---
+/var/log/suricata/eve.json size=342887897 mtime=2026-12-25 14:18:46.651523424 +0100
+--- zeek log freshness (for reference) ---
+/opt/zeek/logs/current/conn.log mtime=2026-12-23 18:54:50.375362168 +0100
+/opt/zeek/logs/current/dns.log mtime=2026-12-23 18:54:41.367118021 +0100
+/opt/zeek/logs/current/http.log mtime=2026-12-23 18:51:11.086752950 +0100
+/opt/zeek/logs/current/ssl.log mtime=2026-12-23 18:54:00.263840088 +0100
+--- journald SSH recent test event present ---
+1
+--- firewall (read-only) ---
+Status: inactive
+ufw_nft_rule_lines=0
+--- tool presence (read-only, no install) ---
+tshark=absent
+wireshark=absent
+mtr=/usr/bin/mtr
+traceroute=/usr/sbin/traceroute
+dig=/usr/bin/dig
+nc=/usr/bin/nc
+tcpdump=/usr/bin/tcpdump

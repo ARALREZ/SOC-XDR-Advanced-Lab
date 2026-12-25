@@ -1,0 +1,6 @@
+=== final server evidence 2026-12-25T13:02:10+00:00 ===
+--- MCP status ---
+tracecat-mcp-1|Exited (1) 7 weeks ago|ghcr.io/tracecathq/tracecat:1.3.0
+--- MCP error occurrences (message only) ---
+12
+--- Temporal error count by UTC minute (all retained logs) ---

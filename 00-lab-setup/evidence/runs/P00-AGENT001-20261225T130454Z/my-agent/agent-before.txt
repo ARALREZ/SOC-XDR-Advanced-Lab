@@ -1,0 +1,106 @@
+=== my-agent pre-change verification 2026-12-25T13:05:02+00:00 ===
+hostname=my-agent
+utc_now=2026-12-25T13:05:02+00:00
+clock_sync=yes timezone=Europe/Warsaw
+
+--- service state ---
+wazuh-agent_active=active
+wazuh-agent_enabled=enabled
+● wazuh-agent.service - Wazuh agent
+     Loaded: loaded (/usr/lib/systemd/system/wazuh-agent.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-25 12:44:24 CET; 1h 20min ago
+    Process: 1211 ExecStart=/usr/bin/env /var/ossec/bin/wazuh-control start (code=exited, status=0/SUCCESS)
+      Tasks: 37 (limit: 7874)
+     Memory: 914.2M (peak: 920.1M)
+        CPU: 34.580s
+     CGroup: /system.slice/wazuh-agent.service
+             ├─1268 /var/ossec/bin/wazuh-execd
+             ├─1276 /var/ossec/bin/wazuh-agentd
+             ├─1398 /var/ossec/bin/wazuh-syscheckd
+             ├─1413 /var/ossec/bin/wazuh-logcollector
+             └─1420 /var/ossec/bin/wazuh-modulesd
+
+
+--- wazuh-control status ---
+wazuh-modulesd is running...
+wazuh-logcollector is running...
+wazuh-syscheckd is running...
+wazuh-agentd is running...
+wazuh-execd is running...
+
+--- wazuh processes ---
+   1268       1 root     Sl   Fri Dec 25 12:44:22 2026 /var/ossec/bin/wazuh-execd
+   1276       1 wazuh    Sl   Fri Dec 25 12:44:22 2026 /var/ossec/bin/wazuh-agentd
+   1398       1 root     SNl  Fri Dec 25 12:44:23 2026 /var/ossec/bin/wazuh-syscheckd
+   1413       1 root     Sl   Fri Dec 25 12:44:23 2026 /var/ossec/bin/wazuh-logcollector
+   1420       1 root     Sl   Fri Dec 25 12:44:23 2026 /var/ossec/bin/wazuh-modulesd
+
+--- runtime PID files ---
+total 40
+drwxrwx--- 2 root  wazuh 4096 Dec 25 14:05 .
+drwxr-x--- 7 root  wazuh 4096 Dec 25 14:05 ..
+-rw-r----- 1 wazuh wazuh    5 Dec 25 12:44 wazuh-agentd-1276.pid
+-rw-r--r-- 1 wazuh wazuh  645 Dec 25 14:05 wazuh-agentd.state
+-rw-r----- 1 root  wazuh    5 Dec 25 12:44 wazuh-execd-1268.pid
+-rw-r----- 1 root  wazuh    5 Dec 25 12:44 wazuh-logcollector-1413.pid
+-rw-r--r-- 1 root  wazuh 4810 Dec 25 14:04 wazuh-logcollector.state
+-rw-r----- 1 root  root     5 Dec 25 12:44 wazuh-modulesd-1420.pid
+-rw-r----- 1 root  wazuh    5 Dec 25 12:44 wazuh-syscheckd-1398.pid
+pidfile=/var/ossec/var/run/wazuh-agentd-1276.pid content=1276
+pidfile=/var/ossec/var/run/wazuh-execd-1268.pid content=1268
+pidfile=/var/ossec/var/run/wazuh-logcollector-1413.pid content=1413
+pidfile=/var/ossec/var/run/wazuh-modulesd-1420.pid content=1420
+pidfile=/var/ossec/var/run/wazuh-syscheckd-1398.pid content=1398
+
+--- reported stale PID file: /var/ossec/var/run/wazuh-agentd-1266.pid ---
+present=no
+
+--- PID 1266 ownership ---
+pid_1266_running=no
+
+--- agentd state file ---
+# State file for wazuh-agentd
+
+# Agent status:
+# - pending:      waiting to get connected.
+# - connected:    connection established with manager in the last 20 seconds.
+# - disconnected: connection lost or no ACK received in the last 60 seconds.
+status='connected'
+
+# Last time a keepalive was sent
+last_keepalive='2026-12-25 14:04:55'
+
+# Last time a control message was received
+last_ack='2026-12-25 14:04:55'
+
+# Number of generated events
+msg_count='3026'
+
+# Number of messages (events + control messages) sent to the manager
+msg_sent='3057'
+
+# Number of events currently buffered
+# Empty if anti-flooding mechanism is disabled
+msg_buffer='0'
+
+--- endpoint config (selected tags only; keys omitted) ---
+<server>
+<address>192.168.122.178</address>
+<port>1514</port>
+<protocol>tcp</protocol>
+<notify_time>20</notify_time>
+<auto_restart>yes</auto_restart>
+<enrollment>
+
+--- client.keys metadata only (no contents) ---
+client_keys_owner=wazuh:wazuh mode=640 size=82 mtime=2026-11-10 21:04:17.386458261 +0100
+client_keys_sha256_not_printed=yes
+
+--- TCP 192.168.122.178:1514 reachability ---
+tcp_1514=reachable
+
+--- established sockets to manager 1514 ---
+ESTAB 0      0      192.168.122.208:40437 192.168.122.178:1514  users:(("wazuh-agentd",pid=1276,fd=6))               
+
+--- existing p00 backups ---
+none

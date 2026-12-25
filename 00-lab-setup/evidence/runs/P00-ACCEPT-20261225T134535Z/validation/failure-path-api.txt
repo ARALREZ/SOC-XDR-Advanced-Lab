@@ -1,0 +1,12 @@
+=== Project 00 failure-path API tests 2026-12-25T13:52:35+00:00 ===
+my-server
+2026-12-25T13:52:35+00:00
+case=invalid_credentials http=401 elapsed_ms=951 response={"title": "Unauthorized", "detail": "Invalid credentials"}
+case=valid_auth_setup http=200 token_received=True
+case=malformed_input http=400 elapsed_ms=52 response={"title": "Bad Request", "detail": "'not-a-number' is not of type 'integer'. Failed validating 'type' in schema: {'default': 500, 'format': 'int32', 'maximum': 100000, 'minimum': 1, 'type': 'integer'}. On instance: 'not-a-number'"}
+case=empty_result http=200 elapsed_ms=63 affected_items=0 total_affected=0 error=1
+case=timeout exception=URLError elapsed_ms=2003 detail=timed out
+case=local_timeout exception=TimeoutError elapsed_ms=1
+case=post_test_api_root http=200 elapsed_ms=24
+--- local API unauth status after tests ---
+api_55000_unauth_http=401

@@ -1,0 +1,52 @@
+--- host ---
+my-server
+2026-12-25T11:44:50+00:00
+Ubuntu 24.04.5 LTS
+6.8.0-155-generic
+ 11:44:50 up 2 min,  1 user,  load average: 6.37, 3.99, 1.61
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       5.5Gi       184Mi        33Mi       2.4Gi       2.2Gi
+/dev/vda2        98G   39G   55G  42% /
+--- services ---
+wazuh-manager=active enabled=enabled
+wazuh-indexer=active enabled=enabled
+wazuh-dashboard=active enabled=enabled
+filebeat=active enabled=enabled
+docker=active enabled=enabled
+--- packages ---
+  
+  
+  
+  
+--- wazuh-control ---
+Sorry, try again.
+
+sudo: no password was provided
+sudo: 1 incorrect password attempt
+--- agents ---
+Sorry, try again.
+
+sudo: no password was provided
+sudo: 1 incorrect password attempt
+--- api binding ---
+Sorry, try again.
+
+sudo: no password was provided
+sudo: 1 incorrect password attempt
+--- listeners ---
+--- dashboard ---
+dashboard_https=302
+--- tracecat health via caddy ---
+caddy_8080_root=200
+{"status":"ok"}
+api_health=200
+--- tracecat containers ---
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+--- temporal errors since boot ---
+0
+--- temporal namespaces ---
+Sorry, try again.
+
+sudo: no password was provided
+sudo: 1 incorrect password attempt
+--- filebeat test ---

@@ -1,0 +1,23 @@
+=== existing p00 backup artifacts on my-agent 2026-12-25T13:05:32+00:00 ===
+drwx------ aralrez:aralrez 4096 2026-12-17T09:43:26.2036099310 /var/tmp/p00-fim-dashboard-20261217T083700Z
+--- any stale-style pid backup dirs under /var/backups ---
+-rw-r--r--  1 root root      199 Oct 30 13:33 dpkg.statoverride.6.gz
+-rw-r--r--  1 root root  1761892 Dec 19 16:43 dpkg.status.0
+-rw-r--r--  1 root root   413426 Dec 17 09:31 dpkg.status.1.gz
+-rw-r--r--  1 root root   413414 Dec 16 09:45 dpkg.status.2.gz
+-rw-r--r--  1 root root   413407 Dec 15 09:05 dpkg.status.3.gz
+-rw-r--r--  1 root root   413415 Dec 13 17:46 dpkg.status.4.gz
+-rw-r--r--  1 root root   412789 Dec  8 14:27 dpkg.status.5.gz
+-rw-r--r--  1 root root   412780 Dec  6 00:27 dpkg.status.6.gz
+-rwxr-x---  1 root wazuh    1987 Nov 20 22:46 p04-lock-test-account.sh.20261221T172516.bak
+drwx------  2 root root     4096 Dec 21 17:32 p04-ssh-key-20261221
+drwxr-xr-x  3 root root     4096 Dec 22 20:42 p05-20261222T194210Z
+drwx------  2 root root     4096 Dec 15 17:05 p06-agent-ossec-before-eve-20261215T160543Z
+drwx------  2 root root     4096 Dec 15 08:48 p06-agent-ossec-pre-merge-20261215T074842Z
+drwx------  2 root root     4096 Dec 15 10:41 p06-community-id-20261215T094101Z
+drwx------  2 root root     4096 Dec 15 09:01 p06-ossec-before-fix-20261215T080127Z
+drwx------  2 root root     4096 Dec 13 17:50 p06-wazuh-agent-20261213T165012Z
+drwxr-x---  2 root root     4096 Dec 16 20:35 p06-zeek
+drwxr-xr-x  2 root root     4096 Dec 15 16:58 p06-zeek-before-start-20261215T155820Z
+drwx------  2 root root     4096 Dec 13 17:43 p06-zeek-config-20261213T151832Z
+drwx------  2 root root     4096 Dec 22 19:46 wazuh-p05-stage0-20261222T175903Z

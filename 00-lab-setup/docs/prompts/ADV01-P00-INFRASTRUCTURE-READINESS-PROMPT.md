@@ -44,7 +44,7 @@ The Basic repository documents a later baseline:
 - Kali: `192.168.122.112`.
 - Fedora management/host address was observed as `172.16.62.231`.
 - `192.168.122.1` is the VM-side gateway/host address observed by selected guests and is also the trusted source address used by Basic P01 as observed by the Agent.
-- Basic P06 documents Suricata `8.0.8` and Zeek `9.0.2` on `my-agent`, interface `enp1s0`.
+- Foundation P06 (local working tree, 2026-12-23) documents Zeek `9.0.2` and Suricata live `8.0.9` (earlier checkpoint `8.0.8`) on `my-agent`, interface `enp1s0`.
 - Suricata EVE path: `/var/log/suricata/eve.json`.
 - Zeek connection path observed: `/opt/zeek/spool/zeek/conn.log`; `/opt/zeek/logs/current/conn.log` was also reported as a source location.
 - SSH events are collected through journald. Do not add `/var/log/auth.log` as another input without a specific duplicate-ingestion assessment.
@@ -185,7 +185,7 @@ Do not change:
 - firewall default policies or global chains;
 - Zeek/Suricata capture configuration unless a measured visibility failure requires a separate approved fix;
 - the Wazuh API bind address;
-- existing Tracecat/Temporal/PostgreSQL/Redis/MinIO/Caddy services or their volumes.
+- existing containers or volumes. Optional Tracecat/Temporal/PostgreSQL/Redis/MinIO/Caddy services were observed on `my-server` on 2026-12-25; they are independent of the Wazuh foundation and must not be treated as mandatory dependencies.
 
 ### Phase G — validation and final report
 

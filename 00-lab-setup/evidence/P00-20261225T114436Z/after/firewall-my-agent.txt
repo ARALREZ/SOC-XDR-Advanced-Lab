@@ -1,0 +1,7 @@
+=== firewall/exposure checks 2026-12-25T13:01:58+00:00 host=my-agent ===
+--- ufw status ---
+Status: inactive
+--- firewalld ---
+inactive
+--- nft rule summary (counts only) ---
+--- listeners ---

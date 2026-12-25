@@ -1,0 +1,9 @@
+=== Kali read-only probe from Fedora 2026-12-25T13:18:14+00:00 ===
+--- ping ---
+ping=ok
+--- TCP/22 ---
+tcp22=reachable
+--- SSH read-only inventory attempt (credential not printed) ---
+Warning: Permanently added '192.168.122.112' (ED25519) to the list of known hosts.
+Permission denied, please try again.
+ssh_exit_code=5

@@ -1,0 +1,232 @@
+=== Zeek crash context and agent boot timeline 2026-12-25T13:49:53+00:00 ===
+my-agent
+2026-12-25T13:49:53+00:00
+--- boot/uptime ---
+2026-12-25 12:44:14
+up 2 hours, 5 minutes
+reboot   system boot  7.0.0-44-generic Fri Dec 25 12:44   still running
+reboot   system boot  7.0.0-44-generic Fri Dec 25 11:43   still running
+reboot   system boot  7.0.0-44-generic Thu Dec 24 19:22   still running
+reboot   system boot  7.0.0-44-generic Thu Dec 24 14:41   still running
+reboot   system boot  7.0.0-44-generic Wed Dec 23 20:41   still running
+reboot   system boot  7.0.0-44-generic Wed Dec 23 18:31   still running
+reboot   system boot  7.0.0-44-generic Tue Dec 22 23:41   still running
+shutdown system down  7.0.0-44-generic Tue Dec 22 23:40 - 23:41  (00:00)
+reboot   system boot  7.0.0-44-generic Tue Dec 22 18:55 - 23:40  (04:45)
+shutdown system down  7.0.0-44-generic Mon Dec 21 17:47 - 18:55 (1+01:07)
+reboot   system boot  7.0.0-44-generic Mon Dec 21 16:37 - 17:47  (01:10)
+reboot   system boot  7.0.0-44-generic Sun Dec 20 22:48 - 17:47  (18:58)
+reboot   system boot  7.0.0-44-generic Sat Dec 19 16:31 - 17:47 (2+01:16)
+reboot   system boot  7.0.0-44-generic Fri Dec 18 22:06 - 17:47 (2+19:41)
+reboot   system boot  7.0.0-44-generic Thu Dec 17 18:47 - 17:47 (3+23:00)
+--- journal boots ---
+-14 aee28bb78274444a9d745372daed7dec Thu 2026-12-17 09:02:10 CET Thu 2026-12-17 12:00:05 CET
+-13 ab2c1b3b7edf4e3fac665656059bbbe1 Thu 2026-12-17 13:58:56 CET Thu 2026-12-17 16:22:34 CET
+-12 05f3736515dd40278c24a58b01b0ad16 Thu 2026-12-17 18:47:24 CET Thu 2026-12-17 20:45:24 CET
+-11 3970b174fbc7479c833e48b56d211fc4 Fri 2026-12-18 22:06:23 CET Fri 2026-12-18 22:40:08 CET
+-10 433486e124c4457bbdc00a2e3bc7794e Sat 2026-12-19 16:31:49 CET Sat 2026-12-19 23:17:22 CET
+ -9 626696ea505847b1821d32e340601f5a Sun 2026-12-20 22:49:00 CET Sun 2026-12-20 23:53:17 CET
+ -8 8e174fe520a04efba36ad87a2ed5812a Mon 2026-12-21 16:37:53 CET Mon 2026-12-21 17:47:56 CET
+ -7 94faa834387e4c8da96dc4283abfbacf Tue 2026-12-22 18:55:15 CET Tue 2026-12-22 23:40:41 CET
+ -6 9afe5b2e109c4718899e4b1ec3008bb0 Tue 2026-12-22 23:41:07 CET Tue 2026-12-22 23:43:19 CET
+ -5 edf4eeea46cf422c9741a5a81d39dd5e Wed 2026-12-23 18:31:05 CET Wed 2026-12-23 18:54:09 CET
+ -4 a5d312406c7342c0bcda53f856e0dd56 Wed 2026-12-23 20:41:06 CET Thu 2026-12-24 00:00:56 CET
+ -3 ee71a653a841444f91e4aecffee63457 Thu 2026-12-24 14:41:59 CET Thu 2026-12-24 15:45:29 CET
+ -2 0b428233390841dc8178a9013c8be780 Thu 2026-12-24 19:23:01 CET Thu 2026-12-24 19:25:01 CET
+ -1 5e5326f1172244b2a515d86dfec8065d Fri 2026-12-25 11:43:05 CET Fri 2026-12-25 12:17:01 CET
+  0 223a51e5352a4b07b0866f94d6e7b496 Fri 2026-12-25 12:44:18 CET Fri 2026-12-25 14:49:53 CET
+--- stale pid/status files ---
+[/opt/zeek/spool/zeek/.pid]
+6078
+
+[/opt/zeek/spool/zeek/.status]
+RUNNING [run_loop]
+
+[/opt/zeek/spool/zeek/.startup]
+1798047242
+Wed Dec 23 06:34:02 PM CET 2026
+26-12-23_18.34.02
+
+[/opt/zeek/spool/zeek/.cmdline]
+-i enp1s0 -U .status -p zeekctl -p zeekctl-live -p standalone -p local -p zeek policy/frameworks/cluster/backend/zeromq local.zeek zeekctl zeekctl/standalone zeekctl/auto --no-checksums
+
+pidfile_pid=6078
+    PID    PPID USER         ELAPSED COMMAND         COMMAND
+--- crash/core artifacts under /opt/zeek ---
+2026-12-15T09:25:58.8686616070 4096 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-09-25-56-11629-crash
+2026-12-15T09:25:57.3286612780 44104 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-09-25-56-11629-crash/.crash-diag.out
+2026-12-16T20:35:14.1447700870 4096 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-20-35-11-4771-crash
+2026-12-16T20:35:12.3837422490 1078 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-20-35-11-4771-crash/.crash-diag.out
+2026-12-14T23:38:37.1180000000 4096 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-14-23-38-36-2811-crash
+2026-12-14T23:38:36.8920000000 1360 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-14-23-38-36-2811-crash/.crash-diag.out
+2026-12-16T09:33:09.8105862730 4096 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-09-33-07-4710-crash
+2026-12-16T09:33:08.4016166230 1078 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-09-33-07-4710-crash/.crash-diag.out
+2026-12-23T18:34:04.2424668930 4096 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash
+2026-12-23T18:34:02.1457869610 1050 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.crash-diag.out
+2026-12-15T16:58:25.2919688520 4096 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-16-58-21-4431-crash
+2026-12-15T16:58:22.1466652010 1162 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-16-58-21-4431-crash/.crash-diag.out
+2015-01-28T21:32:06.0000000000 598 /opt/zeek/share/zeekctl/scripts/expire-crash
+2015-01-28T21:32:06.0000000000 4554 /opt/zeek/share/zeekctl/scripts/crash-diag
+--- journal around 2026-12-23 18:50-19:00 UTC (CET=UTC+1) ---
+Dec 23 18:49:54 my-agent sshd[9954]: Received disconnect from 192.168.122.1 port 57756:11: disconnected by user
+Dec 23 18:49:54 my-agent sshd[9954]: Disconnected from user aralrez 192.168.122.1 port 57756
+Dec 23 18:49:54 my-agent sshd[9908]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:49:54 my-agent systemd[1]: session-73.scope: Deactivated successfully.
+Dec 23 18:49:54 my-agent systemd-logind[892]: Session 73 logged out. Waiting for processes to exit.
+Dec 23 18:49:54 my-agent systemd-logind[892]: Removed session 73.
+Dec 23 18:49:54 my-agent sshd[9957]: Accepted password for aralrez from 192.168.122.1 port 57758 ssh2
+Dec 23 18:49:54 my-agent sshd[9957]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:49:54 my-agent systemd-logind[892]: New session 74 of user aralrez.
+Dec 23 18:49:54 my-agent systemd[1]: Started session-74.scope - Session 74 of User aralrez.
+Dec 23 18:49:54 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:49:54 my-agent sudo[10010]:  aralrez : PWD=/home/aralrez ; USER=root ; COMMAND=/usr/bin/bash /tmp/p06-agent-final-hashes.sh
+Dec 23 18:49:54 my-agent sudo[10010]: pam_unix(sudo:session): session opened for user root(uid=0) by aralrez(uid=1000)
+Dec 23 18:49:55 my-agent sudo[10010]: pam_unix(sudo:session): session closed for user root
+Dec 23 18:49:55 my-agent sshd[10009]: Received disconnect from 192.168.122.1 port 57758:11: disconnected by user
+Dec 23 18:49:55 my-agent sshd[10009]: Disconnected from user aralrez 192.168.122.1 port 57758
+Dec 23 18:49:55 my-agent sshd[9957]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:49:55 my-agent systemd[1]: session-74.scope: Deactivated successfully.
+Dec 23 18:49:55 my-agent systemd-logind[892]: Session 74 logged out. Waiting for processes to exit.
+Dec 23 18:49:55 my-agent systemd-logind[892]: Removed session 74.
+Dec 23 18:50:02 my-agent systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 23 18:50:02 my-agent systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 23 18:50:02 my-agent systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 23 18:50:02 my-agent sshd[10062]: Accepted password for aralrez from 192.168.122.1 port 56512 ssh2
+Dec 23 18:50:02 my-agent sshd[10062]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:50:02 my-agent systemd-logind[892]: New session 75 of user aralrez.
+Dec 23 18:50:02 my-agent systemd[1]: Started session-75.scope - Session 75 of User aralrez.
+Dec 23 18:50:02 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:50:02 my-agent sshd[10107]: Received disconnect from 192.168.122.1 port 56512:11: disconnected by user
+Dec 23 18:50:02 my-agent sshd[10107]: Disconnected from user aralrez 192.168.122.1 port 56512
+Dec 23 18:50:02 my-agent sshd[10062]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:50:02 my-agent systemd[1]: session-75.scope: Deactivated successfully.
+Dec 23 18:50:02 my-agent systemd-logind[892]: Session 75 logged out. Waiting for processes to exit.
+Dec 23 18:50:02 my-agent systemd-logind[892]: Removed session 75.
+Dec 23 18:50:03 my-agent sshd[10110]: Accepted password for aralrez from 192.168.122.1 port 56514 ssh2
+Dec 23 18:50:03 my-agent sshd[10110]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:50:03 my-agent systemd-logind[892]: New session 76 of user aralrez.
+Dec 23 18:50:03 my-agent systemd[1]: Started session-76.scope - Session 76 of User aralrez.
+Dec 23 18:50:03 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:50:03 my-agent sudo[10160]:  aralrez : PWD=/home/aralrez ; USER=root ; COMMAND=/usr/bin/bash /tmp/p06-agent-suricata-sections.sh
+Dec 23 18:50:03 my-agent sudo[10160]: pam_unix(sudo:session): session opened for user root(uid=0) by aralrez(uid=1000)
+Dec 23 18:50:03 my-agent sudo[10160]: pam_unix(sudo:session): session closed for user root
+Dec 23 18:50:03 my-agent sshd[10159]: Received disconnect from 192.168.122.1 port 56514:11: disconnected by user
+Dec 23 18:50:03 my-agent sshd[10159]: Disconnected from user aralrez 192.168.122.1 port 56514
+Dec 23 18:50:03 my-agent sshd[10110]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:50:03 my-agent systemd[1]: session-76.scope: Deactivated successfully.
+Dec 23 18:50:03 my-agent systemd-logind[892]: Session 76 logged out. Waiting for processes to exit.
+Dec 23 18:50:03 my-agent systemd-logind[892]: Removed session 76.
+Dec 23 18:50:08 my-agent sshd[10179]: Accepted password for aralrez from 192.168.122.1 port 56526 ssh2
+Dec 23 18:50:08 my-agent sshd[10179]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:50:08 my-agent systemd-logind[892]: New session 77 of user aralrez.
+Dec 23 18:50:08 my-agent systemd[1]: Started session-77.scope - Session 77 of User aralrez.
+Dec 23 18:50:08 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:50:08 my-agent sshd[10222]: Received disconnect from 192.168.122.1 port 56526:11: disconnected by user
+Dec 23 18:50:08 my-agent sshd[10222]: Disconnected from user aralrez 192.168.122.1 port 56526
+Dec 23 18:50:08 my-agent sshd[10179]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:50:08 my-agent systemd[1]: session-77.scope: Deactivated successfully.
+Dec 23 18:50:08 my-agent systemd-logind[892]: Session 77 logged out. Waiting for processes to exit.
+Dec 23 18:50:08 my-agent systemd-logind[892]: Removed session 77.
+Dec 23 18:50:08 my-agent sshd[10225]: Accepted password for aralrez from 192.168.122.1 port 56536 ssh2
+Dec 23 18:50:08 my-agent sshd[10225]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:50:08 my-agent systemd-logind[892]: New session 78 of user aralrez.
+Dec 23 18:50:08 my-agent systemd[1]: Started session-78.scope - Session 78 of User aralrez.
+Dec 23 18:50:08 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:50:09 my-agent sudo[10278]:  aralrez : PWD=/home/aralrez ; USER=root ; COMMAND=/usr/bin/bash /tmp/p06-agent-suricata-sections2.sh
+Dec 23 18:50:09 my-agent sudo[10278]: pam_unix(sudo:session): session opened for user root(uid=0) by aralrez(uid=1000)
+Dec 23 18:50:09 my-agent sudo[10278]: pam_unix(sudo:session): session closed for user root
+Dec 23 18:50:09 my-agent sshd[10277]: Received disconnect from 192.168.122.1 port 56536:11: disconnected by user
+Dec 23 18:50:09 my-agent sshd[10277]: Disconnected from user aralrez 192.168.122.1 port 56536
+Dec 23 18:50:09 my-agent sshd[10225]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:50:09 my-agent systemd[1]: session-78.scope: Deactivated successfully.
+Dec 23 18:50:09 my-agent systemd-logind[892]: Session 78 logged out. Waiting for processes to exit.
+Dec 23 18:50:09 my-agent systemd-logind[892]: Removed session 78.
+Dec 23 18:50:32 my-agent sshd[10292]: Accepted password for aralrez from 192.168.122.1 port 33460 ssh2
+Dec 23 18:50:32 my-agent sshd[10292]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:50:32 my-agent systemd-logind[892]: New session 79 of user aralrez.
+Dec 23 18:50:32 my-agent systemd[1]: Started session-79.scope - Session 79 of User aralrez.
+Dec 23 18:50:32 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:50:32 my-agent sshd[10338]: Received disconnect from 192.168.122.1 port 33460:11: disconnected by user
+Dec 23 18:50:32 my-agent sshd[10338]: Disconnected from user aralrez 192.168.122.1 port 33460
+Dec 23 18:50:32 my-agent sshd[10292]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:50:32 my-agent systemd[1]: session-79.scope: Deactivated successfully.
+Dec 23 18:50:32 my-agent systemd-logind[892]: Session 79 logged out. Waiting for processes to exit.
+Dec 23 18:50:32 my-agent systemd-logind[892]: Removed session 79.
+Dec 23 18:50:32 my-agent sshd[10341]: Accepted password for aralrez from 192.168.122.1 port 33472 ssh2
+Dec 23 18:50:32 my-agent sshd[10341]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:50:32 my-agent systemd-logind[892]: New session 80 of user aralrez.
+Dec 23 18:50:32 my-agent systemd[1]: Started session-80.scope - Session 80 of User aralrez.
+Dec 23 18:50:32 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:50:32 my-agent sudo[10397]:  aralrez : PWD=/home/aralrez ; USER=root ; COMMAND=/usr/bin/bash /tmp/p06-agent-suricata-ssh.sh
+Dec 23 18:50:32 my-agent sudo[10397]: pam_unix(sudo:session): session opened for user root(uid=0) by aralrez(uid=1000)
+Dec 23 18:50:32 my-agent sudo[10397]: pam_unix(sudo:session): session closed for user root
+Dec 23 18:50:32 my-agent sshd[10396]: Received disconnect from 192.168.122.1 port 33472:11: disconnected by user
+Dec 23 18:50:32 my-agent sshd[10396]: Disconnected from user aralrez 192.168.122.1 port 33472
+Dec 23 18:50:32 my-agent sshd[10341]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:50:32 my-agent systemd[1]: session-80.scope: Deactivated successfully.
+Dec 23 18:50:32 my-agent systemd-logind[892]: Session 80 logged out. Waiting for processes to exit.
+Dec 23 18:50:32 my-agent systemd-logind[892]: Removed session 80.
+Dec 23 18:54:02 my-agent sshd[10422]: Accepted password for aralrez from 192.168.122.1 port 45334 ssh2
+Dec 23 18:54:02 my-agent sshd[10422]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:54:03 my-agent systemd-logind[892]: New session 81 of user aralrez.
+Dec 23 18:54:03 my-agent systemd[1]: Started session-81.scope - Session 81 of User aralrez.
+Dec 23 18:54:03 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:54:03 my-agent sshd[10465]: Received disconnect from 192.168.122.1 port 45334:11: disconnected by user
+Dec 23 18:54:03 my-agent sshd[10465]: Disconnected from user aralrez 192.168.122.1 port 45334
+Dec 23 18:54:03 my-agent sshd[10422]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:54:03 my-agent systemd[1]: session-81.scope: Deactivated successfully.
+Dec 23 18:54:03 my-agent systemd-logind[892]: Session 81 logged out. Waiting for processes to exit.
+Dec 23 18:54:03 my-agent systemd-logind[892]: Removed session 81.
+Dec 23 18:54:09 my-agent sshd[10480]: Accepted password for aralrez from 192.168.122.1 port 45350 ssh2
+Dec 23 18:54:09 my-agent sshd[10480]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 23 18:54:09 my-agent systemd-logind[892]: New session 82 of user aralrez.
+Dec 23 18:54:09 my-agent systemd[1]: Started session-82.scope - Session 82 of User aralrez.
+Dec 23 18:54:09 my-agent wireplumber[5680]: BlueZ system service is not available
+Dec 23 18:54:09 my-agent sshd[10523]: Received disconnect from 192.168.122.1 port 45350:11: disconnected by user
+Dec 23 18:54:09 my-agent sshd[10523]: Disconnected from user aralrez 192.168.122.1 port 45350
+Dec 23 18:54:09 my-agent sshd[10480]: pam_unix(sshd:session): session closed for user aralrez
+Dec 23 18:54:09 my-agent systemd[1]: session-82.scope: Deactivated successfully.
+Dec 23 18:54:09 my-agent systemd-logind[892]: Session 82 logged out. Waiting for processes to exit.
+Dec 23 18:54:09 my-agent systemd-logind[892]: Removed session 82.
+--- kernel/oom/zeek all boots ---
+Dec 25 12:44:18 my-agent systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+--- log freshness summary ---
+/opt/zeek/spool/zeek/stats.log mtime=2026-12-23 18:54:04.266977099 +0100 size=2374
+/opt/zeek/spool/zeek/conn.log mtime=2026-12-23 18:54:50.375362168 +0100 size=110444
+/opt/zeek/spool/zeek/dns.log mtime=2026-12-23 18:54:41.367118021 +0100 size=66684
+/opt/zeek/spool/zeek/ssh.log mtime=2026-12-23 18:54:09.338146609 +0100 size=29389
+/opt/zeek/spool/zeek/ssl.log mtime=2026-12-23 18:54:00.263840088 +0100 size=2437
+/opt/zeek/spool/zeek/http.log mtime=2026-12-23 18:51:11.086752950 +0100 size=1338
+/opt/zeek/spool/zeek/packet_filter.log mtime=2026-12-23 18:34:03.194625157 +0100 size=90
+--- stats.log tail ---
+{"ts":1798047243.194919,"peer":"zeek","mem":261,"pkts_proc":1,"bytes_recv":162,"pkts_dropped":0,"pkts_link":1,"pkt_lag":0.0025298595428466797,"events_proc":594,"events_queued":29,"active_tcp_conns":0,"active_udp_conns":1,"active_icmp_conns":0,"tcp_conns":0,"udp_conns":1,"icmp_conns":0,"timers":57,"active_timers":49,"files":0,"active_files":0,"dns_requests":0,"active_dns_requests":0,"reassem_tcp_size":0,"reassem_file_size":0,"reassem_frag_size":0,"reassem_unknown_size":0}
+{"ts":1798047543.281169,"peer":"zeek","mem":261,"pkts_proc":2997,"bytes_recv":822296,"pkts_dropped":0,"pkts_link":2997,"pkt_lag":0.0,"events_proc":1079,"events_queued":1067,"active_tcp_conns":2,"active_udp_conns":0,"active_icmp_conns":0,"tcp_conns":31,"udp_conns":38,"icmp_conns":4,"timers":2369,"active_timers":68,"files":0,"active_files":0,"dns_requests":27,"active_dns_requests":0,"reassem_tcp_size":0,"reassem_file_size":0,"reassem_frag_size":0,"reassem_unknown_size":0}
+{"ts":1798047843.282164,"peer":"zeek","mem":261,"pkts_proc":4543,"bytes_recv":1314136,"pkts_dropped":0,"pkts_link":4543,"pkt_lag":0.0,"events_proc":1469,"events_queued":1470,"active_tcp_conns":4,"active_udp_conns":4,"active_icmp_conns":0,"tcp_conns":43,"udp_conns":60,"icmp_conns":4,"timers":2552,"active_timers":80,"files":0,"active_files":0,"dns_requests":51,"active_dns_requests":0,"reassem_tcp_size":0,"reassem_file_size":0,"reassem_frag_size":0,"reassem_unknown_size":0}
+{"ts":1798048143.282798,"peer":"zeek","mem":261,"pkts_proc":1852,"bytes_recv":544016,"pkts_dropped":0,"pkts_link":1852,"pkt_lag":0.0,"events_proc":657,"events_queued":656,"active_tcp_conns":3,"active_udp_conns":5,"active_icmp_conns":2,"tcp_conns":11,"udp_conns":16,"icmp_conns":2,"timers":2260,"active_timers":79,"files":0,"active_files":0,"dns_requests":8,"active_dns_requests":0,"reassem_tcp_size":0,"reassem_file_size":0,"reassem_frag_size":0,"reassem_unknown_size":0}
+{"ts":1798048443.283141,"peer":"zeek","mem":261,"pkts_proc":1956,"bytes_recv":571238,"pkts_dropped":0,"pkts_link":1956,"pkt_lag":0.0,"events_proc":773,"events_queued":773,"active_tcp_conns":6,"active_udp_conns":3,"active_icmp_conns":0,"tcp_conns":13,"udp_conns":21,"icmp_conns":2,"timers":2374,"active_timers":81,"files":0,"active_files":0,"dns_requests":16,"active_dns_requests":0,"reassem_tcp_size":207,"reassem_file_size":0,"reassem_frag_size":0,"reassem_unknown_size":0}
+--- last lines conn.log/ssh.log ---
+{"ts":1798048442.998708,"uid":"CoKg3i3wMSkAZH7zyj","id.orig_h":"192.168.122.208","id.orig_p":44331,"id.resp_h":"192.168.122.1","id.resp_p":53,"proto":"udp","service":"dns","duration":0.0002288818359375,"orig_bytes":57,"resp_bytes":79,"conn_state":"SF","local_orig":true,"local_resp":true,"missed_bytes":0,"history":"Dd","orig_pkts":1,"orig_ip_bytes":85,"resp_pkts":1,"resp_ip_bytes":107,"ip_proto":17,"community_id":"1:d3bvzGSVeE3Xj1by7O44xHa+jIg="}
+{"ts":1798048448.909274,"uid":"CAAqVftjbuQbmNjY8","id.orig_h":"192.168.122.1","id.orig_p":45350,"id.resp_h":"192.168.122.208","id.resp_p":22,"proto":"tcp","service":"ssh","duration":0.299440860748291,"orig_bytes":2454,"resp_bytes":2943,"conn_state":"SF","local_orig":true,"local_resp":true,"missed_bytes":0,"history":"ShADadFf","orig_pkts":21,"orig_ip_bytes":3554,"resp_pkts":22,"resp_ip_bytes":4095,"ip_proto":6,"community_id":"1:eaHfbG8Fu/p9rYcKgNDkLTQ4Zds="}
+{"ts":1798048449.064201,"uid":"C2D4c33L4oS13jOhfg","id.orig_h":"192.168.122.208","id.orig_p":59876,"id.resp_h":"192.168.122.1","id.resp_p":53,"proto":"udp","service":"dns","duration":0.0013899803161621094,"orig_bytes":55,"resp_bytes":101,"conn_state":"SF","local_orig":true,"local_resp":true,"missed_bytes":0,"history":"Dd","orig_pkts":1,"orig_ip_bytes":83,"resp_pkts":1,"resp_ip_bytes":129,"ip_proto":17,"community_id":"1:VyTSFrqAuM5TF9ehKDvxRBtKEnU="}
+{"ts":1798048449.064399,"uid":"CkJ1Y62VHn6iajyCo7","id.orig_h":"192.168.122.208","id.orig_p":37008,"id.resp_h":"192.168.122.1","id.resp_p":53,"proto":"udp","service":"dns","duration":0.00026106834411621094,"orig_bytes":57,"resp_bytes":79,"conn_state":"SF","local_orig":true,"local_resp":true,"missed_bytes":0,"history":"Dd","orig_pkts":1,"orig_ip_bytes":85,"resp_pkts":1,"resp_ip_bytes":107,"ip_proto":17,"community_id":"1:j+8gb5U3F0Pk4ZJ0dWMNqP6m28I="}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                    {"ts":1798048208.703146,"uid":"CUSiQA4Gu2jSlwfPK2","id.orig_h":"192.168.122.1","id.orig_p":56536,"id.resp_h":"192.168.122.208","id.resp_p":22,"version":2,"auth_success":true,"auth_attempts":1,"client":"SSH-2.0-OpenSSH_10.6","server":"SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20","cipher_alg":"aes256-gcm@openssh.com","mac_alg":"hmac-sha2-256-etm@openssh.com","compression_alg":"none","kex_alg":"curve25519-sha256","host_key_alg":"ssh-ed25519","host_key_fingerprint":"SHA256:zIZ6SFvsx2LuWFWRuIU81qQK8eDl7tOx"}
+{"ts":1798048232.151701,"uid":"CxDtpC2QnaOhPZpFOg","id.orig_h":"192.168.122.1","id.orig_p":33460,"id.resp_h":"192.168.122.208","id.resp_p":22,"version":2,"auth_success":true,"auth_attempts":1,"client":"SSH-2.0-OpenSSH_10.6","server":"SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20","cipher_alg":"aes256-gcm@openssh.com","mac_alg":"hmac-sha2-256-etm@openssh.com","compression_alg":"none","kex_alg":"curve25519-sha256","host_key_alg":"ssh-ed25519","host_key_fingerprint":"SHA256:zIZ6SFvsx2LuWFWRuIU81qQK8eDl7tOx"}
+{"ts":1798048232.466908,"uid":"C4phet1hxZTith1uq7","id.orig_h":"192.168.122.1","id.orig_p":33472,"id.resp_h":"192.168.122.208","id.resp_p":22,"version":2,"auth_success":true,"auth_attempts":1,"client":"SSH-2.0-OpenSSH_10.6","server":"SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20","cipher_alg":"aes256-gcm@openssh.com","mac_alg":"hmac-sha2-256-etm@openssh.com","compression_alg":"none","kex_alg":"curve25519-sha256","host_key_alg":"ssh-ed25519","host_key_fingerprint":"SHA256:zIZ6SFvsx2LuWFWRuIU81qQK8eDl7tOx"}
+{"ts":1798048442.842588,"uid":"CkFaHO1hq5ZrXtO0bc","id.orig_h":"192.168.122.1","id.orig_p":45334,"id.resp_h":"192.168.122.208","id.resp_p":22,"version":2,"auth_success":true,"auth_attempts":1,"client":"SSH-2.0-OpenSSH_10.6","server":"SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20","cipher_alg":"aes256-gcm@openssh.com","mac_alg":"hmac-sha2-256-etm@openssh.com","compression_alg":"none","kex_alg":"curve25519-sha256","host_key_alg":"ssh-ed25519","host_key_fingerprint":"SHA256:zIZ6SFvsx2LuWFWRuIU81qQK8eDl7tOx"}
+{"ts":1798048448.909655,"uid":"CAAqVftjbuQbmNjY8","id.orig_h":"192.168.122.1","id.orig_p":45350,"id.resp_h":"192.168.122.208","id.resp_p":22,"version":2,"auth_success":true,"auth_attempts":1,"client":"SSH-2.0-OpenSSH_10.6","server":"SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20","cipher_alg":"aes256-gcm@openssh.com","mac_alg":"hmac-sha2-256-etm@openssh.com","compression_alg":"none","kex_alg":"curve25519-sha256","host_key_alg":"ssh-ed25519","host_key_fingerprint":"SHA256:zIZ6SFvsx2LuWFWRuIU81qQK8eDl7tOx"}
+--- syslog/sysstat presence ---
+-rw-r----- 1 syslog adm  890918 Dec 25 14:46 /var/log/kern.log
+-rw-r----- 1 syslog adm 1491552 Dec 20 22:49 /var/log/kern.log.1
+-rw-r----- 1 syslog adm  105115 Dec 13 10:41 /var/log/kern.log.2.gz
+-rw-r----- 1 syslog adm  101702 Dec  5 15:39 /var/log/kern.log.3.gz
+-rw-r----- 1 syslog adm  120810 Nov 29 09:45 /var/log/kern.log.4.gz
+-rw-r----- 1 syslog adm 3773844 Dec 25 14:49 /var/log/syslog
+-rw-r----- 1 syslog adm 4423978 Dec 20 22:49 /var/log/syslog.1
+-rw-r----- 1 syslog adm  372487 Dec 13 10:41 /var/log/syslog.2.gz
+-rw-r----- 1 syslog adm  432139 Dec  6 00:00 /var/log/syslog.3.gz
+-rw-r----- 1 syslog adm  673423 Nov 29 09:45 /var/log/syslog.4.gz
+--- installed zeek package/binary ---
+ii  zeek-9.0-core                                    9.0.2-0                                          amd64        Zeek is a powerful framework for network analysis and security monitoring.
+ii  zeekctl-9.0                                      9.0.2-0                                          amd64        Zeek's interactive shell for operating Zeek installations.
+/opt/zeek/bin/zeek version 9.0.2
+-rwxr-xr-x 1 root root 29283 Jan 28  2015 /opt/zeek/bin/zeekctl

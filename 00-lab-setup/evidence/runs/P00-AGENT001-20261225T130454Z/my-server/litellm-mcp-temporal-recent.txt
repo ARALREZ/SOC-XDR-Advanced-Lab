@@ -1,0 +1,31 @@
+=== LiteLLM CPU samples / MCP route / Temporal recent errors 2026-12-25T13:18:47+00:00 ===
+--- LiteLLM 3 samples (2s interval) ---
+sample=1|cpu=51.34%|mem=605.5MiB / 7.755GiB|memperc=7.63%
+sample=2|cpu=100.84%|mem=570.2MiB / 7.755GiB|memperc=7.18%
+sample=3|cpu=99.85%|mem=616.9MiB / 7.755GiB|memperc=7.77%
+--- host CPU/load snapshot ---
+ 13:18:56 up  1:36,  1 user,  load average: 1.95, 2.55, 2.31
+4
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       4.8Gi       282Mi        57Mi       3.1Gi       3.0Gi
+--- Caddy route probes from my-server loopback ---
+path=/ http=200
+path=/api/health http=200
+path=/mcp http=502
+--- Temporal recent log scan since 2026-12-25T13:01:30Z ---
+total_lines=0 error_lines=0 last_error_ts=none
+scan_rc=0 elapsed_seconds=54
+--- Temporal workflow count + queue pollers ---
+Total: 752
+  UNVERSIONED  activity                             0  0s                           1.3068318e-05   0.097910404        0.097897336
+  UNVERSIONED  workflow                             0  0s                                       0   0.094562925        0.094562925
+Pollers:
+    BuildID    TaskQueueType     Identity     LastAccessTime  RatePerSecond
+  UNVERSIONED  workflow       1@bc7f3d876e7d  now                    100000
+  UNVERSIONED  activity       1@bc7f3d876e7d  now                    100000
+--- Temporal recent workflows ---
+   Status                     WorkflowId                            Type             StartTime   
+  Completed  semantic-search-dispatch-2026-12-25T13:19:50Z  SearchIndexDispatcher  1 second ago  
+  Completed  semantic-search-dispatch-2026-12-25T13:19:40Z  SearchIndexDispatcher  11 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:19:30Z  SearchIndexDispatcher  21 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:19:20Z  SearchIndexDispatcher  31 seconds ago

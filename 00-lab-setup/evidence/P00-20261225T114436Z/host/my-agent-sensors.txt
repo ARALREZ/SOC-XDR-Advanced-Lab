@@ -1,0 +1,39 @@
+=== my-agent services/sensors/security inspection 2026-12-25T13:01:45+00:00 ===
+wazuh-agent=active enabled=enabled
+ssh=active enabled=enabled
+sshd=active enabled=alias
+auditd=active enabled=enabled
+suricata=active enabled=enabled
+--- sshd effective policy ---
+kbdinteractiveauthentication no
+passwordauthentication yes
+permitrootlogin without-password
+port 22
+pubkeyauthentication yes
+--- packages ---
+auditd 1:3.1.2-2.1ubuntu0.1 install ok installed
+openssh-server 1:9.6p1-3ubuntu13.20 install ok installed
+suricata 1:8.0.9-0ubuntu0 install ok installed
+tcpdump 4.99.4-3ubuntu4.24.04.1 install ok installed
+wazuh-agent 4.14.10-1 hold ok installed
+--- zeek ---
+/opt/zeek/bin/zeek version 9.0.2
+Name         Type       Host          Status    Pid    Started
+zeek         standalone localhost     crashed
+-rw-r--r-- 1 root zeek 110444 Dec 23 18:54 /opt/zeek/logs/current/conn.log
+conn.log mtime=2026-12-23 18:54:50.375362168 +0100 size=110444
+--- suricata ---
+{"timestamp":"2026-12-25T14:01:45.319175+0100","flow_id":465911203152950,"in_iface":"enp1s0","event_type":"ssh","src_ip":"192.168.122.1","src_port":34438,"dest_ip":"192.168.122.208
+--- capture interface/process ---
+--- journald ssh freshness ---
+Dec 25 14:01:44 my-agent sshd[4850]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 25 14:01:45 my-agent sshd[4850]: pam_unix(sshd:session): session closed for user aralrez
+Dec 25 14:01:45 my-agent sshd[5057]: Accepted password for aralrez from 192.168.122.1 port 34438 ssh2
+Dec 25 14:01:45 my-agent sshd[5057]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+--- wazuh agent config (redacted) ---
+      <address>192.168.122.178</address>
+      <port>1514</port>
+      <protocol>tcp</protocol>
+    <notify_time>20</notify_time>
+    <auto_restart>yes</auto_restart>
+    <enrollment>

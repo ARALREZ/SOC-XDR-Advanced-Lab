@@ -1,0 +1,94 @@
+=== Fedora libvirt and time baseline 2026-12-25T13:20:16+00:00 ===
+fedora
+2026-12-25T13:20:16+00:00
+ 
+Warning: The system is configured to read the RTC time in the local time zone.
+         This mode cannot be fully supported. It will create various problems
+         with time zone changes and daylight saving time adjustments. The RTC
+         time is never updated, it relies on external facilities to maintain it.
+         If at all possible, use RTC in UTC by calling
+         'timedatectl set-local-rtc 0'.
+               Local time: Fri 2026-12-25 14:20:16 CET
+           Universal time: Fri 2026-12-25 13:20:16 UTC
+                Time zone: Europe/Warsaw (CET, +0100)
+System clock synchronized: yes
+              NTP service: active
+--- virsh URIs ---
+default=qemu:///session
+system=qemu:///system
+--- resources ---
+16
+               total        used        free      shared  buff/cache   available
+Mem:            61Gi        19Gi        20Gi        83Mi        21Gi        42Gi
+Filesystem                                             Size  Used Avail Use% Mounted on
+/dev/mapper/luks-9c82bdb9-7ab7-4d18-83ab-6067ea601805  259G  197G   61G  77% /
+/dev/sdb1                                              469G  189G  257G  43% /mnt/SOC-LAB
+--- interfaces ---
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wlp194s0         UP             192.168.200.56/24 fe80::1686:9b1c:52f8:9cc6/64 
+enp195s0         DOWN           
+br-699208df5812  DOWN           172.18.0.1/16 
+docker0          DOWN           172.17.0.1/16 fe80::981c:94ff:fe48:5ec8/64 
+virbr0           UP             192.168.122.1/24 
+vnet7            UNKNOWN        fe80::fc54:ff:fedc:d4de/64 
+vnet9            UNKNOWN        fe80::fc54:ff:fee6:2fdd/64 
+vnet10           UNKNOWN        fe80::fc54:ff:fec9:dda8/64 
+--- routes ---
+default via 192.168.200.1 dev wlp194s0 proto dhcp src 192.168.200.56 metric 600 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-699208df5812 proto kernel scope link src 172.18.0.1 linkdown 
+192.168.122.0/24 dev virbr0 proto kernel scope link src 192.168.122.1 
+192.168.200.0/24 dev wlp194s0 proto kernel scope link src 192.168.200.56 metric 600 
+--- route gets ---
+192.168.122.178 dev virbr0 src 192.168.122.1 uid 1000 
+192.168.122.208 dev virbr0 src 192.168.122.1 uid 1000 
+192.168.122.112 dev virbr0 src 192.168.122.1 uid 1000 
+--- libvirt networks (qemu:///system) ---
+ Name      State    Autostart   Persistent
+--------------------------------------------
+ default   active   yes         yes
+
+--- libvirt default net selected fields ---
+<forward mode='nat'>
+<bridge name='virbr0' stp='on' delay='0'/>
+<ip address='192.168.122.1' netmask='255.255.255.0'>
+<range start='192.168.122.2' end='192.168.122.254'/>
+--- libvirt domains (qemu:///system) ---
+ Id   Name             State
+---------------------------------
+ 9    Ubuntu-Server    running
+ 11   Kali             running
+ 12   ubuntu-desktop   running
+ -    fedora           shut off
+
+--- domain interfaces (interface/type/source/model; MAC omitted) ---
+[Ubuntu-Server]
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+vnet7 network default virtio (MAC omitted)
+[Kali]
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+vnet9 network default virtio (MAC omitted)
+[ubuntu-desktop]
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+vnet10 network default virtio (MAC omitted)
+--- bridge members ---
+vnet7 UNKNOWN
+vnet9 UNKNOWN
+vnet10 UNKNOWN
+--- reachability summary ---
+192.168.122.178 ping=ok
+192.168.122.208 ping=ok
+192.168.122.112 ping=ok
+192.168.122.178:22 reachable
+192.168.122.178:443 reachable
+192.168.122.178:8080 reachable
+192.168.122.178:1514 reachable
+192.168.122.178:1515 reachable
+192.168.122.178:55000 unreachable
+192.168.122.178:9200 unreachable
+192.168.122.178:9300 unreachable
+192.168.122.208:22 reachable
+192.168.122.112:22 reachable

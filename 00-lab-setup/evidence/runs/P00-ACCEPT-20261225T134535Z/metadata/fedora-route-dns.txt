@@ -1,0 +1,75 @@
+=== Fedora route/DNS/tool diagnostics 2026-12-25T13:45:43+00:00 ===
+fedora
+2026-12-25T13:45:43+00:00
+--- tools ---
+traceroute=/usr/bin/traceroute
+mtr=/usr/bin/mtr
+dig=/usr/bin/dig
+getent=/usr/bin/getent
+ping=/usr/bin/ping
+nc=/usr/bin/nc
+tcpdump=/usr/bin/tcpdump
+tshark=/usr/bin/tshark
+sudo=/usr/bin/sudo
+--- resolv.conf (nameserver/search only) ---
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+--- resolvectl status summary ---
+Link 34 (vnet9)
+Link 4 (br-699208df5812)
+Link 3 (enp195s0)
+Link 32 (vnet7)
+Link 5 (docker0)
+Link 2 (wlp194s0)
+Current DNS Server: 192.168.200.1
+       DNS Servers: 192.168.200.1
+Link 6 (virbr0)
+Link 37 (vnet10)
+--- getent localhost ---
+::1             STREAM localhost
+::1             DGRAM  
+::1             RAW    
+127.0.0.1       STREAM 
+127.0.0.1       DGRAM  
+127.0.0.1       RAW    
+--- dig localhost A/AAAA (bounded) ---
+localhost.		0	IN	A	127.0.0.1
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 35778
+;; flags: qr aa rd ra ad; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+--- DNS resolution of lab names if defined ---
+my-server: my-agent: kali: fedora: fe80::1686:9b1c:52f8:9cc6 fedora
+fe80::981c:94ff:fe48:5ec8 fedora
+localhost: ::1             localhost localhost.localdomain localhost6 localhost6.localdomain6
+--- ping baseline ---
+2 packets transmitted, 2 received, 0% packet loss, time 1062ms rtt min/avg/max/mdev = 0.106/0.112/0.118/0.006 ms 
+2 packets transmitted, 2 received, 0% packet loss, time 1021ms rtt min/avg/max/mdev = 0.344/0.355/0.366/0.011 ms 
+2 packets transmitted, 2 received, 0% packet loss, time 1020ms rtt min/avg/max/mdev = 0.323/0.327/0.331/0.004 ms 
+2 packets transmitted, 2 received, 0% packet loss, time 1021ms rtt min/avg/max/mdev = 0.352/0.355/0.359/0.003 ms 
+--- traceroute baseline (TCP/ICMP where available) ---
+[192.168.122.178]
+traceroute to 192.168.122.178 (192.168.122.178), 5 hops max, 60 byte packets
+ 1  192.168.122.178  0.348 ms  0.299 ms  0.287 ms
+[192.168.122.208]
+traceroute to 192.168.122.208 (192.168.122.208), 5 hops max, 60 byte packets
+ 1  192.168.122.208  0.299 ms  0.239 ms  0.205 ms
+[192.168.122.112]
+traceroute to 192.168.122.112 (192.168.122.112), 5 hops max, 60 byte packets
+ 1  192.168.122.112  0.298 ms  0.280 ms  0.264 ms
+--- mtr baseline ---
+[mtr 192.168.122.178]
+Start: 2026-12-25T14:46:05+0100
+HOST: fedora          Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.178  0.0%     2    0.4   0.4   0.4   0.5   0.1
+[mtr 192.168.122.208]
+Start: 2026-12-25T14:46:12+0100
+HOST: fedora          Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.208  0.0%     2    0.4   0.5   0.4   0.5   0.0
+[mtr 192.168.122.112]
+Start: 2026-12-25T14:46:19+0100
+HOST: fedora          Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.112  0.0%     2    0.5   0.5   0.5   0.5   0.0

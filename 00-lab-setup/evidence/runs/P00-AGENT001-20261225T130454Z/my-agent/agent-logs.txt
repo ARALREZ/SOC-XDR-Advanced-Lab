@@ -1,0 +1,13 @@
+=== my-agent journald capture for test event 2026-12-25T13:06:42+00:00 ===
+test_user=p00-001-evt-20261225T130637Z
+2026-12-25T14:06:38.607905+01:00 my-agent sshd[6629]: Invalid user p00-001-evt-20261225T130637Z from 192.168.122.1 port 41938
+2026-12-25T14:06:38.620506+01:00 my-agent sshd[6629]: Connection closed by invalid user p00-001-evt-20261225T130637Z 192.168.122.1 port 41938 [preauth]
+--- full journal lines around test user (sshd only) ---
+2026-12-25T14:06:38.607905+01:00 my-agent sshd[6629]: Invalid user p00-001-evt-20261225T130637Z from 192.168.122.1 port 41938
+2026-12-25T14:06:38.620506+01:00 my-agent sshd[6629]: Connection closed by invalid user p00-001-evt-20261225T130637Z 192.168.122.1 port 41938 [preauth]
+--- agent state after event ---
+status='connected'
+last_keepalive='2026-12-25 14:06:35'
+last_ack='2026-12-25 14:06:35'
+msg_count='3819'
+msg_sent='3855'

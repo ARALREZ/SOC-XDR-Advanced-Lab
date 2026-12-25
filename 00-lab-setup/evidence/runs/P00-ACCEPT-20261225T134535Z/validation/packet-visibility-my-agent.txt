@@ -1,0 +1,9 @@
+agent_pcap_written=708 bytes
+AGENT_TCPDUMP_ERR_BEGIN
+tcpdump: listening on enp1s0, link-type EN10MB (Ethernet), snapshot length 128 bytes
+6 packets captured
+6 packets received by filter
+0 packets dropped by kernel
+AGENT_TCPDUMP_ERR_END
+AGENT_PCAP_B64_BEGIN
+AGENT_PCAP_B64_END

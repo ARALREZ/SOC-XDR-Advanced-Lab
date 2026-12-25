@@ -1,0 +1,93 @@
+=== my-agent logcollector configuration (selected localfile blocks) ===
+<localfile>
+    <log_format>command</log_format>
+    <command>df -P</command>
+    <frequency>360</frequency>
+  </localfile>
+---
+<localfile>
+    <log_format>full_command</log_format>
+    <command>netstat -tulpn | sed 's/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]\-]*\).*/\1 \2 == \3 == \4 \5/' | sort -k 4 -g | sed 's/ == \(.*\) ==/:\1/' | sed 1,2d</command>
+    <alias>netstat listening ports</alias>
+    <frequency>360</frequency>
+  </localfile>
+---
+<localfile>
+    <log_format>full_command</log_format>
+    <command>last -n 20</command>
+    <frequency>360</frequency>
+  </localfile>
+---
+<localfile>
+    <log_format>journald</log_format>
+    <location>journald</location>
+  </localfile>
+---
+<localfile>
+    <log_format>apache</log_format>
+    <location>/var/log/apache2/error.log</location>
+  </localfile>
+---
+<localfile>
+    <log_format>apache</log_format>
+    <location>/var/log/apache2/access.log</location>
+  </localfile>
+---
+<localfile>
+    <log_format>audit</log_format>
+    <location>/var/log/audit/audit.log</location>
+  </localfile>
+---
+<localfile>
+    <log_format>syslog</log_format>
+    <location>/var/ossec/logs/active-responses.log</location>
+  </localfile>
+---
+<localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/dpkg.log</location>
+  </localfile>
+---
+<localfile>
+    <log_format>json</log_format>
+    <location>/var/ossec/logs/project05/scan-results.jsonl</location>
+  </localfile>
+---
+<localfile>
+    <log_format>json</log_format>
+    <location>/opt/zeek/logs/current/conn.log</location>
+  </localfile>
+---
+<localfile>
+    <log_format>json</log_format>
+    <location>/opt/zeek/logs/current/http.log</location>
+  </localfile>
+---
+<localfile>
+    <log_format>json</log_format>
+    <location>/opt/zeek/logs/current/dns.log</location>
+  </localfile>
+---
+<localfile>
+    <log_format>json</log_format>
+    <location>/opt/zeek/logs/current/ssl.log</location>
+  </localfile>
+---
+<localfile>
+    <location>/var/log/suricata/eve.json</location>
+    <log_format>json</log_format>
+    <only-future-events>yes</only-future-events>
+  </localfile>
+---
+<localfile>
+    <location>/var/log/p05-vt-dashboard-fixtures.jsonl</location>
+    <log_format>json</log_format>
+    <only-future-events>yes</only-future-events>
+  </localfile>
+---
+--- active logcollector targets (summary) ---
+total 112
+-rw-rw---- 1 wazuh wazuh 54527 Dec 22 22:55 active-responses.log
+-rw-rw---- 1 wazuh wazuh 38130 Dec 25 14:04 ossec.log
+drwxr-x--- 2 root  wazuh  4096 Nov 29 19:37 project05
+drwxr-x--- 3 wazuh wazuh  4096 Nov 11 00:00 wazuh

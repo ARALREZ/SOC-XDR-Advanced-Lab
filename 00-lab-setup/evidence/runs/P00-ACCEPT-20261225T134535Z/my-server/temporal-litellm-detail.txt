@@ -1,0 +1,119 @@
+=== temporal/litellm compact deep-dive 2026-12-25T13:48:31+00:00 ===
+temporal|restarts=0|started=2026-12-25T11:42:23.652624417Z|finished=2026-12-25T11:42:19.304321561Z|health=healthy|oom=false|exit=0
+temporal_postgres_db|restarts=0|started=2026-12-25T11:47:14.757534749Z|finished=0001-01-01T00:00:00Z|health=healthy|oom=false|exit=0
+tracecat-litellm-1|restarts=0|started=2026-12-25T11:42:23.974738831Z|finished=2026-12-25T11:42:19.314354452Z|health=healthy|oom=false|exit=0
+--- temporal postgres healthcheck config (redacted) ---
+{"Test":["CMD","pg_isready"],"Interval":30000000000,"Timeout":5000000000,"StartPeriod":20000000000,"Retries":3}
+--- temporal postgres health history (last 12) ---
+2026-12-25 13:46:27.956354281 +0000 UTC exit=0 out="/var/run/postgresql:5432 - accepting connections\n"
+2026-12-25 13:46:58.059992803 +0000 UTC exit=0 out="/var/run/postgresql:5432 - accepting connections\n"
+2026-12-25 13:47:28.169885731 +0000 UTC exit=0 out="/var/run/postgresql:5432 - accepting connections\n"
+2026-12-25 13:47:58.279574206 +0000 UTC exit=0 out="/var/run/postgresql:5432 - accepting connections\n"
+2026-12-25 13:48:28.405982315 +0000 UTC exit=0 out="/var/run/postgresql:5432 - accepting connections\n"
+
+--- temporal container health history (last 12) ---
+2026-12-25 13:48:07.064354658 +0000 UTC exit=0 out="temporal.api.workflowservice.v1.WorkflowService: SERVING\n"
+2026-12-25 13:48:12.187620755 +0000 UTC exit=0 out="temporal.api.workflowservice.v1.WorkflowService: SERVING\n"
+2026-12-25 13:48:17.296092784 +0000 UTC exit=0 out="temporal.api.workflowservice.v1.WorkflowService: SERVING\n"
+2026-12-25 13:48:22.408848091 +0000 UTC exit=0 out="temporal.api.workflowservice.v1.WorkflowService: SERVING\n"
+2026-12-25 13:48:27.507069364 +0000 UTC exit=0 out="temporal.api.workflowservice.v1.WorkflowService: SERVING\n"
+
+--- temporal errors normalized (tail 10000) ---
+error_minutes:
+  2026-12-25T10:44 1481
+  2026-12-25T10:45 170
+  2026-12-25T10:51 3
+  2026-12-25T11:42 1
+  2026-12-25T11:47 34
+  2026-12-25T13:00 381
+top_error_patterns:
+  278 first=2026-12-25T10:44:36.371Z msg='Operation failed with internal error.' error='GetWorkflowExecution: failed to get signals requested. Error: Failed to get signals requested. Error: context deadline exceeded'
+  278 first=2026-12-25T10:44:36.394Z msg='Persistent fetch operation Failure' error='GetWorkflowExecution: failed to get signals requested. Error: Failed to get signals requested. Error: context deadline exceeded'
+  197 first=2026-12-25T10:44:36.392Z msg='Operation failed with internal error.' error='GetWorkflowExecution: failed to get buffered events. Error: getBufferedEvents operation failed. Select failed: context deadline exceeded'
+  197 first=2026-12-25T10:44:36.392Z msg='Persistent fetch operation Failure' error='GetWorkflowExecution: failed to get buffered events. Error: getBufferedEvents operation failed. Select failed: context deadline exceeded'
+  119 first=2026-12-25T10:44:36.376Z msg='Operation failed with internal error.' error='GetWorkflowExecution: failed to get signal info. Error: Failed to get signal info. Error: context deadline exceeded'
+  119 first=2026-12-25T10:44:36.394Z msg='Persistent fetch operation Failure' error='GetWorkflowExecution: failed to get signal info. Error: Failed to get signal info. Error: context deadline exceeded'
+  79 first=2026-12-25T10:44:36.578Z msg='Operation failed with internal error.' error='GetWorkflowExecution: failed to get request cancel info. Error: Failed to get request cancel info. Error: context deadline exceeded'
+  79 first=2026-12-25T10:44:36.578Z msg='Persistent fetch operation Failure' error='GetWorkflowExecution: failed to get request cancel info. Error: Failed to get request cancel info. Error: context deadline exceeded'
+  59 first=2026-12-25T13:00:15.247Z msg='error fetching user data from parent' error='context deadline exceeded'
+  42 first=2026-12-25T13:00:14.707Z msg='Unable to call matching.PollActivityTaskQueue.' error='context deadline exceeded'
+  31 first=2026-12-25T10:44:36.882Z msg='Operation failed with internal error.' error='GetWorkflowExecution: failed to get child executionsRow info. Error: Failed to get timer info. Error: context deadline exceeded'
+  31 first=2026-12-25T10:44:36.885Z msg='Persistent fetch operation Failure' error='GetWorkflowExecution: failed to get child executionsRow info. Error: Failed to get timer info. Error: context deadline exceeded'
+  26 first=2026-12-25T13:00:14.715Z msg='Unable to call matching.PollWorkflowTaskQueue.' error='context deadline exceeded'
+  25 first=2026-12-25T13:00:15.945Z msg='Operation failed with internal error.' error='UpdateTaskQueue failed. Failed to start transaction. Error: context canceled'
+  25 first=2026-12-25T13:00:16.569Z msg='Operation failed with internal error.' error='UpdateTaskQueue failed. Failed to start transaction. Error: sql: database is closed'
+--- temporal lifecycle/startup+db lines near 12:59-13:02 and last 60 ---
+  59 first=2026-12-25T13:00:15.247Z ('ERROR', 'error fetching user data from parent', 'context deadline exceeded')
+  42 first=2026-12-25T13:00:14.707Z ('ERROR', 'Unable to call matching.PollActivityTaskQueue.', 'context deadline exceeded')
+  26 first=2026-12-25T13:00:14.715Z ('ERROR', 'Unable to call matching.PollWorkflowTaskQueue.', 'context deadline exceeded')
+  25 first=2026-12-25T13:00:15.945Z ('ERROR', 'Operation failed with internal error.', 'UpdateTaskQueue failed. Failed to start transaction. Error: context canceled')
+  25 first=2026-12-25T13:00:16.569Z ('ERROR', 'Operation failed with internal error.', 'UpdateTaskQueue failed. Failed to start transaction. Error: sql: database is closed')
+  23 first=2026-12-25T13:00:16.066Z ('ERROR', 'service failures', 'UpdateTaskQueue failed. Failed to start transaction. Error: context canceled')
+  20 first=2026-12-25T13:00:16.055Z ('ERROR', 'Persistent store operation failure', 'UpdateTaskQueue failed. Failed to start transaction. Error: context canceled')
+  18 first=2026-12-25T13:00:16.569Z ('ERROR', 'Operation failed with internal error.', 'GetTasks operation failed. Failed to get rows. Error: sql: database is closed')
+  16 first=2026-12-25T13:00:16.569Z ('ERROR', 'Operation failed with internal error.', 'sql: database is closed')
+  14 first=2026-12-25T13:00:16.578Z ('ERROR', 'service failures', 'sql: database is closed')
+  12 first=2026-12-25T13:00:16.580Z ('ERROR', 'error fetching user data from parent', 'sql: database is closed')
+  11 first=2026-12-25T13:00:16.544Z ('ERROR', 'service failures', 'Failed to lock task queue. Error: context canceled')
+  10 first=2026-12-25T13:00:16.546Z ('ERROR', 'error fetching user data from parent', 'Failed to lock task queue. Error: context canceled')
+  9 first=2026-12-25T13:00:16.326Z ('ERROR', 'service failures', 'GetTaskQueue operation failed. Failed to check if task queue shared-agent-queue of type Workflow existed. Error: context canceled')
+  7 first=2026-12-25T13:00:16.060Z ('ERROR', 'service failures', 'GetTaskQueue operation failed. Failed to check if task queue tracecat-task-queue of type Workflow existed. Error: context canceled')
+  7 first=2026-12-25T13:00:16.306Z ('ERROR', 'service failures', 'GetTaskQueue operation failed. Failed to check if task queue temporal-sys-processor-parent-close-policy of type Workflow existed. Error: con')
+  6 first=2026-12-25T13:00:16.289Z ('ERROR', 'service failures', 'GetTaskQueue operation failed. Failed to check if task queue default-worker-tq of type Workflow existed. Error: context canceled')
+  5 first=2026-12-25T13:00:15.951Z ('ERROR', 'Operation failed with internal error.', 'Failed to lock task queue. Error: context canceled')
+  5 first=2026-12-25T13:00:16.146Z ('ERROR', 'service failures', 'GetTaskQueue operation failed. Failed to check if task queue shared-background-queue of type Workflow existed. Error: context canceled')
+  5 first=2026-12-25T13:00:16.294Z ('ERROR', 'transaction rollback error', 'sql: transaction has already been committed or rolled back')
+  5 first=2026-12-25T13:00:16.657Z ('ERROR', 'service failures', 'database connection lost: driver: bad connection')
+  5 first=2026-12-25T13:00:16.658Z ('ERROR', 'error fetching user data from parent', 'database connection lost: driver: bad connection')
+  5 first=2026-12-25T13:00:16.694Z ('ERROR', 'error fetching user data from parent', 'GetTaskQueue operation failed. Failed to check if task queue shared-agent-queue of type Workflow existed. Error: context canceled')
+  4 first=2026-12-25T13:00:15.619Z ('ERROR', 'Persistent store operation failure', 'context canceled')
+  2 first=2026-12-25T13:00:14.896Z ('ERROR', 'long poll to refresh Nexus endpoints returned error', 'context deadline exceeded')
+  2 first=2026-12-25T13:00:15.659Z ('ERROR', 'Operation failed with internal error.', 'GetTaskQueue operation failed. Failed to check if task queue shared-agent-queue of type Workflow existed. Error: context canceled')
+  1 first=2026-12-25T13:00:15.620Z ('ERROR', 'Operation failed with internal error.', 'GetTaskQueue operation failed. Failed to check if task queue shared-background-queue of type Workflow existed. Error: context canceled')
+  1 first=2026-12-25T13:00:15.939Z ('ERROR', 'Operation failed with internal error.', 'GetTaskQueue operation failed. Failed to check if task queue tracecat-task-queue of type Workflow existed. Error: context canceled')
+  1 first=2026-12-25T13:00:15.952Z ('ERROR', 'Persistent store operation failure', 'Failed to lock task queue. Error: context canceled')
+  1 first=2026-12-25T13:00:16.142Z ('ERROR', 'Operation failed with internal error.', 'GetTaskQueue operation failed. Failed to check if task queue temporal-sys-processor-parent-close-policy of type Workflow existed. Error: con')
+--- temporal last 40 non-error lifecycle lines ---
+  File "<string>", line 10
+    out.append(f"{d.get(\"ts\")} {d.get(\"level\")} {msg[:180]}")
+                         ^
+SyntaxError: unexpected character after line continuation character
+--- postgres log minute histogram ---
+pg matching lines: 107
+  2026-12-25 13:19 2
+  2026-12-25 13:20 2
+  2026-12-25 13:21 2
+  2026-12-25 13:22 2
+  2026-12-25 13:23 2
+  2026-12-25 13:24 2
+  2026-12-25 13:25 2
+  2026-12-25 13:26 2
+  2026-12-25 13:27 2
+  2026-12-25 13:28 2
+  2026-12-25 13:29 2
+  2026-12-25 13:30 2
+  2026-12-25 13:31 2
+  2026-12-25 13:32 2
+  2026-12-25 13:33 2
+  2026-12-25 13:34 2
+  2026-12-25 13:35 2
+  2026-12-25 13:36 2
+  2026-12-25 13:37 2
+  2026-12-25 13:38 2
+  2026-12-25 13:39 2
+  2026-12-25 13:40 2
+  2026-12-25 13:41 2
+  2026-12-25 13:42 2
+  2026-12-25 13:43 2
+  2026-12-25 13:44 2
+  2026-12-25 13:45 2
+  2026-12-25 13:46 2
+  2026-12-25 13:47 2
+  2026-12-25 13:48 2
+--- postgres non-role-root errors/fatal ---
+2026-12-25 11:47:15.288 UTC [1] LOG:  starting PostgreSQL 13.23 (Debian 13.23-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-25 11:47:15.311 UTC [1] LOG:  database system is ready to accept connections
+2026-12-25 13:00:16.288 UTC [106] ERROR:  canceling statement due to user request
+--- tracecat-litellm logs normalized warnings/errors ---
+total_lines 1122 matched 0
+--- first 20 matched sanitized ---

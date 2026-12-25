@@ -1,0 +1,46 @@
+=== my-agent sensor/Zeek read-only check 2026-12-25T13:11:04+00:00 ===
+my-agent
+2026-12-25T13:11:04+00:00
+--- packages ---
+auditd 1:3.1.2-2.1ubuntu0.1 install ok installed
+openssh-server 1:9.6p1-3ubuntu13.20 install ok installed
+suricata 1:8.0.9-0ubuntu0 install ok installed
+wazuh-agent 4.14.10-1 hold ok installed
+--- services ---
+wazuh-agent=active enabled=enabled
+ssh=active enabled=enabled
+sshd=active enabled=alias
+auditd=active enabled=enabled
+suricata=active enabled=enabled
+--- zeek version/status ---
+/opt/zeek/bin/zeek version 9.0.2
+Name         Type       Host          Status    Pid    Started
+zeek         standalone localhost     crashed
+--- zeek log freshness ---
+/opt/zeek/logs/current/conn.log size=110444 mtime=2026-12-23 18:54:50.375362168 +0100
+/opt/zeek/logs/current/dns.log size=66684 mtime=2026-12-23 18:54:41.367118021 +0100
+/opt/zeek/logs/current/http.log size=1338 mtime=2026-12-23 18:51:11.086752950 +0100
+/opt/zeek/logs/current/ssl.log size=2437 mtime=2026-12-23 18:54:00.263840088 +0100
+--- zeek process check ---
+--- capture processes ---
+--- ufw/firewalld/nft summary ---
+ufw=active firewalld=inactive nft_rule_lines=0
+--- listening selected ports ---
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1130,fd=3),("systemd",pid=1,fd=189))                              
+LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1130,fd=4),("systemd",pid=1,fd=190))                              
+--- agent after-event state ---
+status='connected'
+last_keepalive='2026-12-25 14:10:55'
+last_ack='2026-12-25 14:10:55'
+msg_count='4114'
+msg_sent='4163'
+   1276 Fri Dec 25 12:44:22 2026 /var/ossec/bin/wazuh-agentd
+--- ossec.log tail (sanitized) ---
+2026/12/25 14:00:16 wazuh-syscheckd: WARNING: Process locked due to agent is offline. Waiting for connection...
+2026/12/25 14:00:29 wazuh-agentd: INFO: (4102): Connected to the server ([192.168.122.178]:1514/tcp).
+2026/12/25 14:00:29 wazuh-agentd: INFO: Server responded. Releasing lock.
+2026/12/25 14:00:31 wazuh-logcollector: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/25 14:00:31 wazuh-modulesd: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/25 14:00:31 wazuh-syscheckd: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/25 14:00:50 wazuh-modulesd:syscollector: INFO: Evaluation finished.
+2026/12/25 14:04:33 wazuh-logcollector: INFO: (9204): 'Journald' timestamp was refreshed due to rotation.

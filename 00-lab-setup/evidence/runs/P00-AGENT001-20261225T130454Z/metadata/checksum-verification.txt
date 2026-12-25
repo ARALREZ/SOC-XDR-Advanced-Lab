@@ -1,0 +1,12 @@
+Evidence integrity record — P00-AGENT001-20261225T130454Z
+
+Manifest: SHA256SUMS at evidence root
+Algorithm: SHA-256 (sha256sum)
+Coverage: all 34 retained evidence files in this run directory, including this record
+Verification command: (cd evidence/runs/P00-AGENT001-20261225T130454Z && sha256sum -c SHA256SUMS)
+Result: exit status 0 — all 34 entries OK
+
+Notes:
+- SHA256SUMS excludes only itself.
+- Host backups, if any existed from prior runs, remain outside Git evidence.
+- No pre-deletion stale-PID backup exists; see backups/README.md.

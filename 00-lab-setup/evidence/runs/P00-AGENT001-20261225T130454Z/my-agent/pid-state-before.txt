@@ -1,0 +1,92 @@
+=== my-agent boot/recovery timeline 2026-12-25T13:06:07+00:00 ===
+--- uptime/boot ---
+2026-12-25 12:44:14
+         system boot  2026-12-25 12:44
+reboot   system boot  7.0.0-44-generic Fri Dec 25 12:44:17 2026   still running
+reboot   system boot  7.0.0-44-generic Fri Dec 25 11:43:03 2026   still running
+reboot   system boot  7.0.0-44-generic Thu Dec 24 19:22:59 2026   still running
+reboot   system boot  7.0.0-44-generic Thu Dec 24 14:41:58 2026   still running
+reboot   system boot  7.0.0-44-generic Wed Dec 23 20:41:03 2026   still running
+reboot   system boot  7.0.0-44-generic Wed Dec 23 18:31:02 2026   still running
+reboot   system boot  7.0.0-44-generic Tue Dec 22 23:41:06 2026   still running
+reboot   system boot  7.0.0-44-generic Tue Dec 22 18:55:12 2026 - Tue Dec 22 23:40:41 2026  (04:45)
+--- mount of /var/ossec/var/run ---
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/vda2 ext4   rw,relatime
+--- all filenames matching 1266 / p00 / agentd pid outside virtual filesystems ---
+-rw-r----- wazuh:wazuh 5 2026-12-25T12:44:21.7201552890 /var/ossec/var/run/wazuh-agentd-1276.pid
+-rw-r--r-- root:root 8240 2026-10-30T20:50:59.0000000000 /usr/lib/modules/7.0.0-43-generic/kernel/drivers/hwmon/pmbus/adm1266.ko.zst
+-rw-r--r-- root:root 8240 2026-11-10T18:13:37.0000000000 /usr/lib/modules/7.0.0-44-generic/kernel/drivers/hwmon/pmbus/adm1266.ko.zst
+-rw-r--r-- root:root 0 2026-10-30T20:50:59.0000000000 /usr/src/linux-headers-7.0.0-43-generic/include/config/SENSORS_ADM1266
+-rw-r--r-- root:root 0 2026-11-10T18:13:37.0000000000 /usr/src/linux-headers-7.0.0-44-generic/include/config/SENSORS_ADM1266
+-rw------- aralrez:aralrez 597790 2026-11-02T16:43:15.9629011360 /home/aralrez/snap/firefox/common/.cache/mozilla/firefox/e4z06ss2.default/cache2/entries/360DE1F3E174E84794C36651DD126686164A2F9A
+-rw-rw-r-- aralrez:aralrez 160 2026-11-05T17:21:44.1224241580 /home/aralrez/snap/firefox/common/.mozilla/firefox/e4z06ss2.default/storage/default/https+++mail.google.com/cache/morgue/106/{c3126666-1e72-478f-bca2-7e38d92d026a}.final
+-rw------- soc-lab:soc-lab 651555 2026-12-15T20:40:34.6530000000 /home/soc-lab/snap/firefox/common/.cache/mozilla/firefox/glpdoq8g.default/cache2/entries/360DE1F3E174E84794C36651DD126686164A2F9A
+-rw-rw-r-- soc-lab:soc-lab 482 2026-12-15T20:41:57.0508405240 /home/soc-lab/snap/firefox/common/.mozilla/firefox/glpdoq8g.default/storage/default/https+++www.youtube.com/cache/morgue/248/{1a1266db-e77d-4024-aa12-40ad52f664f8}.final
+--- journal wazuh-agent since 2026-12-25 11:40 UTC ---
+Dec 25 12:44:21 my-agent systemd[1]: Starting wazuh-agent.service - Wazuh agent...
+Dec 25 12:44:21 my-agent env[1211]: Starting Wazuh v4.14.10...
+Dec 25 12:44:21 my-agent env[1211]: Deleting PID file '/var/ossec/var/run/wazuh-modulesd-1320.pid' not used...
+Dec 25 12:44:21 my-agent env[1211]: Deleting PID file '/var/ossec/var/run/wazuh-logcollector-1311.pid' not used...
+Dec 25 12:44:21 my-agent env[1211]: Deleting PID file '/var/ossec/var/run/wazuh-syscheckd-1303.pid' not used...
+Dec 25 12:44:21 my-agent env[1211]: Deleting PID file '/var/ossec/var/run/wazuh-agentd-1266.pid' not used...
+Dec 25 12:44:21 my-agent env[1211]: Deleting PID file '/var/ossec/var/run/wazuh-execd-1292.pid' not used...
+Dec 25 12:44:21 my-agent env[1211]: Started wazuh-execd...
+Dec 25 12:44:22 my-agent env[1211]: Started wazuh-agentd...
+Dec 25 12:44:22 my-agent env[1211]: Started wazuh-syscheckd...
+Dec 25 12:44:22 my-agent env[1211]: Started wazuh-logcollector...
+Dec 25 12:44:22 my-agent env[1211]: Started wazuh-modulesd...
+Dec 25 12:44:24 my-agent env[1211]: Completed.
+Dec 25 12:44:24 my-agent systemd[1]: Started wazuh-agent.service - Wazuh agent.
+--- agent ossec.log startup lines ---
+1:2026/12/24 00:00:10 wazuh-agentd: INFO: Starting new log after rotation.
+2:2026/12/24 14:42:05 wazuh-execd: INFO: Started (pid: 1270).
+3:2026/12/24 14:42:06 wazuh-agentd: INFO: (1410): Reading authentication keys file.
+4:2026/12/24 14:42:06 wazuh-agentd: INFO: Using notify time: 20 and max time to reconnect: 60
+5:2026/12/24 14:42:06 wazuh-agentd: INFO: Version detected -> Linux |my-agent |7.0.0-44-generic |#44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 |x86_64 [Ubuntu|ubuntu: 24.04.5 LTS (Noble Numbat)] - Wazuh v4.14.10
+6:2026/12/24 14:42:06 wazuh-agentd: INFO: Started (pid: 1395).
+7:2026/12/24 14:42:06 wazuh-agentd: INFO: Using AES as encryption method.
+8:2026/12/24 14:42:06 wazuh-agentd: INFO: Trying to connect to server ([192.168.122.178]:1514/tcp).
+9:2026/12/24 14:42:06 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.122.178]:1514/tcp': 'Transport endpoint is not connected'.
+10:2026/12/24 14:42:07 wazuh-syscheckd: INFO: Started (pid: 1428).
+40:2026/12/24 14:42:07 wazuh-modulesd: INFO: Started (pid: 1450).
+46:2026/12/24 14:42:07 wazuh-modulesd:control: INFO: Starting control thread.
+47:2026/12/24 14:42:07 sca: INFO: Starting Security Configuration Assessment scan.
+49:2026/12/24 14:42:07 wazuh-modulesd:syscollector: INFO: Starting evaluation.
+50:2026/12/24 14:42:07 sca: INFO: Starting evaluation of policy: '/var/ossec/ruleset/sca/cis_ubuntu24-04.yml'
+51:2026/12/24 14:42:08 wazuh-syscheckd: INFO: (6000): Starting daemon...
+68:2026/12/24 14:42:10 wazuh-logcollector: INFO: Started (pid: 1443).
+71:2026/12/24 14:42:16 wazuh-agentd: INFO: Trying to connect to server ([192.168.122.178]:1514/tcp).
+72:2026/12/24 14:42:16 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.122.178]:1514/tcp': 'Transport endpoint is not connected'.
+73:2026/12/24 14:42:26 wazuh-agentd: INFO: Trying to connect to server ([192.168.122.178]:1514/tcp).
+74:2026/12/24 14:42:26 wazuh-agentd: INFO: (4102): Connected to the server ([192.168.122.178]:1514/tcp).
+75:2026/12/24 14:42:28 rootcheck: INFO: Starting rootcheck scan.
+90:2026/12/24 15:01:07 wazuh-agentd: INFO: (1225): SIGNAL [(15)-(Terminated)] Received. Exit Cleaning...
+96:2026/12/24 15:01:08 wazuh-execd: INFO: Started (pid: 4766).
+97:2026/12/24 15:01:08 wazuh-agentd: INFO: (1410): Reading authentication keys file.
+98:2026/12/24 15:01:08 wazuh-agentd: INFO: Using notify time: 20 and max time to reconnect: 60
+99:2026/12/24 15:01:08 wazuh-agentd: INFO: Version detected -> Linux |my-agent |7.0.0-44-generic |#44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 |x86_64 [Ubuntu|ubuntu: 24.04.5 LTS (Noble Numbat)] - Wazuh v4.14.10
+100:2026/12/24 15:01:08 wazuh-agentd: INFO: Started (pid: 4774).
+101:2026/12/24 15:01:08 wazuh-agentd: INFO: Using AES as encryption method.
+102:2026/12/24 15:01:08 wazuh-agentd: INFO: Trying to connect to server ([192.168.122.178]:1514/tcp).
+--- last 20 agent ossec.log lines (sanitized) ---
+2026/12/25 12:44:29 wazuh-syscheckd: INFO: (6019): File integrity monitoring real-time Whodata engine started.
+2026/12/25 12:44:31 sca: INFO: Evaluation finished for policy '/var/ossec/ruleset/sca/cis_ubuntu24-04.yml'
+2026/12/25 12:44:31 sca: INFO: Security Configuration Assessment scan finished. Duration: 9 seconds.
+2026/12/25 12:44:36 wazuh-logcollector: INFO: (9204): 'Journald' timestamp was refreshed due to rotation.
+2026/12/25 12:45:24 wazuh-syscheckd: INFO: netstat not available. Skipping port check.
+2026/12/25 12:45:29 rootcheck: INFO: Ending rootcheck scan.
+2026/12/25 14:00:16 wazuh-agentd: WARNING: Server unavailable. Setting lock.
+2026/12/25 14:00:16 wazuh-modulesd:syscollector: INFO: Starting evaluation.
+2026/12/25 14:00:16 wazuh-agentd: INFO: Closing connection to server ([192.168.122.178]:1514/tcp).
+2026/12/25 14:00:16 wazuh-agentd: INFO: Trying to connect to server ([192.168.122.178]:1514/tcp).
+2026/12/25 14:00:16 wazuh-logcollector: WARNING: Process locked due to agent is offline. Waiting for connection...
+2026/12/25 14:00:16 wazuh-modulesd: WARNING: Process locked due to agent is offline. Waiting for connection...
+2026/12/25 14:00:16 wazuh-syscheckd: WARNING: Process locked due to agent is offline. Waiting for connection...
+2026/12/25 14:00:29 wazuh-agentd: INFO: (4102): Connected to the server ([192.168.122.178]:1514/tcp).
+2026/12/25 14:00:29 wazuh-agentd: INFO: Server responded. Releasing lock.
+2026/12/25 14:00:31 wazuh-logcollector: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/25 14:00:31 wazuh-modulesd: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/25 14:00:31 wazuh-syscheckd: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/25 14:00:50 wazuh-modulesd:syscollector: INFO: Evaluation finished.
+2026/12/25 14:04:33 wazuh-logcollector: INFO: (9204): 'Journald' timestamp was refreshed due to rotation.

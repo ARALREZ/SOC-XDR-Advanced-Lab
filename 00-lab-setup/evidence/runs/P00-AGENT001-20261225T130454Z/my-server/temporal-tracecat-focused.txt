@@ -1,0 +1,82 @@
+=== Temporal/Tracecat focused read-only check 2026-12-25T13:11:35+00:00 ===
+--- container states ---
+temporal|state=running|health=healthy|restarts=0
+temporal_postgres_db|state=running|health=healthy|restarts=0
+postgres_db|state=running|health=healthy|restarts=0
+redis|state=running|health=healthy|restarts=0
+minio|state=running|health=healthy|restarts=0
+api|state=running|health=healthy|restarts=0
+ui|state=running|health=healthy|restarts=0
+caddy|state=running|health=healthy|restarts=0
+tracecat-worker-1|state=running|health=none|restarts=0
+tracecat-background-worker-1|state=running|health=none|restarts=0
+tracecat-agent-worker-1|state=running|health=none|restarts=0
+tracecat-agent-executor-1|state=running|health=none|restarts=0
+tracecat-executor-1|state=running|health=none|restarts=0
+tracecat-litellm-1|state=running|health=healthy|restarts=0
+tracecat-mcp-1|state=exited|health=none|restarts=3
+--- Temporal cluster health ---
+SERVING
+--- Temporal namespaces ---
+  NamespaceInfo.Name                    temporal-system
+  NamespaceInfo.Description             Temporal internal system namespace
+  NamespaceInfo.State                   Registered
+  NamespaceInfo.Name                    default
+  NamespaceInfo.Description             Default namespace for Temporal Server.
+  NamespaceInfo.State                   Registered
+--- Temporal task queue tracecat-task-queue (default) ---
+  UNVERSIONED  workflow                             0  0s                           -0.0014765114     0.0950712         0.09654771
+  UNVERSIONED  activity                             0  0s                                       0    0.09352909         0.09352909
+Pollers:
+    BuildID    TaskQueueType     Identity     LastAccessTime  RatePerSecond
+  UNVERSIONED  workflow       1@bc7f3d876e7d  7 seconds ago          100000
+  UNVERSIONED  activity       1@bc7f3d876e7d  7 seconds ago          100000
+--- Temporal workflow list/count (default) ---
+   Status                     WorkflowId                            Type             StartTime   
+  Completed  semantic-search-dispatch-2026-12-25T13:11:30Z  SearchIndexDispatcher  7 seconds ago 
+  Completed  semantic-search-dispatch-2026-12-25T13:11:20Z  SearchIndexDispatcher  17 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:11:10Z  SearchIndexDispatcher  27 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:11:00Z  SearchIndexDispatcher  37 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:10:50Z  SearchIndexDispatcher  47 seconds ago
+Total: 702
+--- Temporal PostgreSQL readiness ---
+/var/run/postgresql:5432 - accepting connections
+--- Tracecat PostgreSQL readiness ---
+/var/run/postgresql:5432 - accepting connections
+--- Redis ping ---
+PONG
+--- Tracecat API/UI through Caddy ---
+caddy_8080_root=200
+{"status":"ok"} | http=200
+--- Temporal error count since 2026-12-25T11:40:00Z ---
+0
+--- Temporal recent error sample (max 3, truncated) ---
+--- Tracecat worker error line counts since 2026-12-25T11:40:00Z ---
+api|error_line_count=0
+tracecat-worker-1|error_line_count=0
+tracecat-background-worker-1|error_line_count=0
+tracecat-agent-worker-1|error_line_count=0
+tracecat-agent-executor-1|error_line_count=0
+tracecat-executor-1|error_line_count=0
+tracecat-litellm-1|error_line_count=0
+--- MCP state/error evidence ---
+name=/tracecat-mcp-1 status=exited exitcode=1 finished=2026-10-30T14:22:59.935211891Z
+mcp_issuer_url_must_be_https_count=12
+--- resource stats snapshot ---
+api|cpu=0.36%|mem=713.4MiB / 7.755GiB|memperc=8.98%
+caddy|cpu=0.04%|mem=20.06MiB / 7.755GiB|memperc=0.25%
+minio|cpu=0.00%|mem=76.28MiB / 7.755GiB|memperc=0.96%
+postgres_db|cpu=0.00%|mem=51.57MiB / 7.755GiB|memperc=0.65%
+redis|cpu=0.64%|mem=4.602MiB / 7.755GiB|memperc=0.06%
+temporal|cpu=10.87%|mem=160.8MiB / 7.755GiB|memperc=2.02%
+temporal_postgres_db|cpu=0.58%|mem=156.8MiB / 7.755GiB|memperc=1.97%
+temporal_ui|cpu=0.00%|mem=8.801MiB / 7.755GiB|memperc=0.11%
+tracecat-agent-executor-1|cpu=0.21%|mem=35.89MiB / 7.755GiB|memperc=0.45%
+tracecat-agent-worker-1|cpu=0.00%|mem=21.53MiB / 7.755GiB|memperc=0.27%
+tracecat-background-worker-1|cpu=0.00%|mem=34.91MiB / 7.755GiB|memperc=0.44%
+tracecat-executor-1|cpu=0.40%|mem=25.79MiB / 7.755GiB|memperc=0.32%
+tracecat-litellm-1|cpu=70.16%|mem=598.7MiB / 7.755GiB|memperc=7.54%
+tracecat-worker-1|cpu=0.00%|mem=75.09MiB / 7.755GiB|memperc=0.95%
+ui|cpu=0.00%|mem=151.1MiB / 7.755GiB|memperc=1.90%
+--- LiteLLM stats ---
+tracecat-litellm-1|cpu=99.56%|mem=660MiB / 7.755GiB|memperc=8.31%

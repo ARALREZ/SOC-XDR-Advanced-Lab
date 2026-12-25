@@ -1,0 +1,58 @@
+--- validation time ---
+2026-12-25T11:47:57+00:00
+--- container health ---
+api|running|healthy
+caddy|running|healthy
+migrations|exited|none
+minio|running|healthy
+postgres_db|running|healthy
+redis|running|healthy
+temporal|running|healthy
+temporal_postgres_db|running|healthy
+temporal_ui|running|healthy
+tracecat-agent-executor-1|running|none
+tracecat-agent-worker-1|running|none
+tracecat-background-worker-1|running|none
+tracecat-executor-1|running|none
+tracecat-litellm-1|running|healthy
+tracecat-mcp-1|exited|none
+tracecat-minio-init-1|exited|none
+tracecat-worker-1|running|none
+ui|running|healthy
+--- 4 new healthcheck details ---
+### caddy
+{"Status":"healthy","FailingStreak":0,"Log":[{"Start":"2026-12-25T11:47:20.159969201Z","End":"2026-12-25T11:47:20.302733416Z","ExitCode":0,"Output":"{\"status\":\"ok\"}"},{"Start":"2026-12-25T11:47:50.304043577Z","End":"2026-12-25T11:47:50.379998718Z","ExitCode":0,"Output":"{\"status\":\"ok\"}"}]}
+
+### ui
+{"Status":"healthy","FailingStreak":0,"Log":[{"Start":"2026-12-25T11:47:20.060080463Z","End":"2026-12-25T11:47:20.878667357Z","ExitCode":0,"Output":""},{"Start":"2026-12-25T11:47:50.880519732Z","End":"2026-12-25T11:47:51.247492226Z","ExitCode":0,"Output":""}]}
+
+### temporal_ui
+{"Status":"healthy","FailingStreak":0,"Log":[{"Start":"2026-12-25T11:47:20.199632587Z","End":"2026-12-25T11:47:20.330583543Z","ExitCode":0,"Output":""},{"Start":"2026-12-25T11:47:50.331366697Z","End":"2026-12-25T11:47:50.399797407Z","ExitCode":0,"Output":""}]}
+
+### temporal_postgres_db
+{"Status":"healthy","FailingStreak":0,"Log":[{"Start":"2026-12-25T11:47:20.159932387Z","End":"2026-12-25T11:47:20.398608052Z","ExitCode":0,"Output":"/var/run/postgresql:5432 - accepting connections\n"},{"Start":"2026-12-25T11:47:50.399587632Z","End":"2026-12-25T11:47:50.501050562Z","ExitCode":0,"Output":"/var/run/postgresql:5432 - accepting connections\n"}]}
+
+--- API via Caddy ---
+caddy_root=200
+{"status":"ok"}
+api_health=200
+--- Temporal namespace/task queue ---
+  NamespaceInfo.Name                    temporal-system
+  NamespaceInfo.State                   Registered
+  NamespaceInfo.Name                    default
+  NamespaceInfo.State                   Registered
+  UNVERSIONED  workflow                             0  0s                           8.2701445e-07    0.09081247         0.09081164
+  UNVERSIONED  activity                             0  0s                          -4.4703484e-07    0.09408182        0.094082266
+Pollers:
+  UNVERSIONED  workflow       1@bc7f3d876e7d  8 seconds ago          100000
+  UNVERSIONED  activity       1@bc7f3d876e7d  8 seconds ago          100000
+--- Temporal errors since recreate ---
+0
+--- Temporal recent errors sample (redacted/truncated) ---
+--- Wazuh services still active ---
+wazuh-manager=active
+wazuh-indexer=active
+wazuh-dashboard=active
+filebeat=active
+   ID: 000, Name: my-server (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: my-agent, IP: any, Active

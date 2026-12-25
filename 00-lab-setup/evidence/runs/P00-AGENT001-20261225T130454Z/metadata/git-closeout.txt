@@ -1,0 +1,96 @@
+=== Git closeout 2026-12-25T13:27:57+00:00 ===
+--- advanced branch/head ---
+main
+f9fed0a731c3f9937b9fe5a2057b7763db9985cd
+--- advanced status --porcelain=v1 -b ---
+## main...origin/main
+ M 00-lab-setup/README.md
+ M 00-lab-setup/docs/00-ADVANCED-LAB-IMPLEMENTATION-PLAN.md
+ M 00-lab-setup/docs/checklist-status.md
+ M 00-lab-setup/docs/installation/README.md
+ M 00-lab-setup/docs/prompts/ADV01-P00-INFRASTRUCTURE-READINESS-PROMPT.md
+ M 00-lab-setup/inventory/hosts.md
+?? 00-lab-setup/STATUS.md
+?? 00-lab-setup/architecture/
+?? 00-lab-setup/docs/infrastructure-verification.md
+?? 00-lab-setup/docs/operational-safety-and-recovery.md
+?? 00-lab-setup/docs/physical-server/
+?? 00-lab-setup/docs/proposals/
+?? 00-lab-setup/docs/security-review-2026-12-25.md
+?? 00-lab-setup/docs/version-and-change-management.md
+?? 00-lab-setup/docs/wazuh-foundation-integration.md
+?? 00-lab-setup/evidence/
+?? 01-ssh-incident-reconstruction/learning/03-ssh-incident-investigation-practice.md
+?? 01-ssh-incident-reconstruction/learning/04-linux-terminal-operations.md
+?? 01-ssh-incident-reconstruction/physical-server/
+--- advanced diff --check (00-lab-setup) ---
+exit=0
+--- advanced diff --stat -- 00-lab-setup ---
+ 00-lab-setup/README.md                             | 146 ++++++++++++++++++--
+ .../docs/00-ADVANCED-LAB-IMPLEMENTATION-PLAN.md    | 151 ++++++++++++++-------
+ 00-lab-setup/docs/checklist-status.md              | 132 ++++++++++++++----
+ 00-lab-setup/docs/installation/README.md           |  58 +++++---
+ .../ADV01-P00-INFRASTRUCTURE-READINESS-PROMPT.md   |   4 +-
+ 00-lab-setup/inventory/hosts.md                    | 101 ++++++++++++--
+ 6 files changed, 480 insertions(+), 112 deletions(-)
+--- foundation branch/head (read-only) ---
+main
+43e1fee43d5494fb1adc4d87a4643b7d68bb704a
+--- foundation status --porcelain=v1 -b (read-only; pre-existing changes preserved) ---
+## main...origin/main
+ M 06-network-security-monitoring/README.md
+ M 06-network-security-monitoring/STATUS.md
+ M 06-network-security-monitoring/architecture/architecture.md
+ M 06-network-security-monitoring/architecture/detection-flow.md
+ M 06-network-security-monitoring/architecture/response-policy.md
+ M 06-network-security-monitoring/configs/README.md
+ M 06-network-security-monitoring/configs/zeek/P06-ZEEK-WAZUH-INTEGRATION-ADDENDUM-2026-12-16.md
+ M 06-network-security-monitoring/configs/zeek/README.md
+ M 06-network-security-monitoring/configs/zeek/local.zeek.example
+ M 06-network-security-monitoring/evidence/README.md
+ M 06-network-security-monitoring/reports/test-results.md
+ M 06-network-security-monitoring/tests/README.md
+ M 06-network-security-monitoring/tests/fixtures/cross-sensor-negative-community-id.jsonl
+ M 06-network-security-monitoring/tests/fixtures/cross-sensor-negative-single-sensor.jsonl
+ M 06-network-security-monitoring/tests/fixtures/cross-sensor-positive.jsonl
+ M 06-network-security-monitoring/wazuh/README.md
+ M README.md
+?? 06-network-security-monitoring/configs/suricata/
+?? 06-network-security-monitoring/evidence/2026-12-23/
+?? 06-network-security-monitoring/tests/fixtures/core-100062-neg-port.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100062-neg-trusted.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100062-pos.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100063-neg-trusted.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100063-pos.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100064-neg-trusted.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100064-pos.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100066-7nx.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100066-8nx-src208.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100066-8nx.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100068-7distinct.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100068-8distinct.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100068-8events-1uri.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100068-8events-2uri.jsonl
+?? 06-network-security-monitoring/tests/fixtures/core-100068-trusted-src.jsonl
+?? 06-network-security-monitoring/tests/fixtures/cross-sensor-duplicate-suricata.jsonl
+?? 06-network-security-monitoring/tests/fixtures/cross-sensor-duplicate-zeek.jsonl
+?? 06-network-security-monitoring/tests/fixtures/cross-sensor-invalid-community-id.jsonl
+?? 06-network-security-monitoring/tests/fixtures/cross-sensor-missing-community-id.jsonl
+?? 06-network-security-monitoring/tests/fixtures/cross-sensor-outside-window-first.jsonl
+?? 06-network-security-monitoring/tests/fixtures/cross-sensor-outside-window-second.jsonl
+?? 06-network-security-monitoring/tests/fixtures/cross-sensor-reversed-order.jsonl
+?? 06-network-security-monitoring/tests/fixtures/cross-sensor-trusted-source.jsonl
+?? 06-network-security-monitoring/tests/fixtures/cross-sensor-zeek-only.jsonl
+?? 06-network-security-monitoring/tests/run_outside_window_test.sh
+?? 06-network-security-monitoring/tests/run_wazuh_logtest_matrix.sh
+?? 06-network-security-monitoring/wazuh/configs/
+?? 06-network-security-monitoring/wazuh/rules/
+
+--- closeout note ---
+The status above was captured before this note and checksum report were finalized;
+both are evidence files under the already-untracked evidence/ directory. No git
+operation (stage/commit/push/branch/stash/reset/clean) was performed. Only
+00-lab-setup/ was edited in this task; pre-existing changes under
+01-ssh-incident-reconstruction/ and the Foundation repository working tree were left
+untouched. metadata/git-closeout.txt is informational raw output; authoritative final
+status is reported in the task final report.

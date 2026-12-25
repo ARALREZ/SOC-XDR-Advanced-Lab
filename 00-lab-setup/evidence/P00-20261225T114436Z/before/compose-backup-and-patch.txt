@@ -1,0 +1,65 @@
+backup_dir=/var/backups/p00-remediation-P00-20261225T114436Z
+timestamp_utc=2026-12-25T11:46:55+00:00
+source=/opt/tracecat/docker-compose.yml
+orig /opt/tracecat/docker-compose.yml mode=644 owner=root:root size=48035 mtime=2026-10-30 14:15:48.244978723 +0000
+backup /var/backups/p00-remediation-P00-20261225T114436Z/docker-compose.yml.orig mode=644 owner=root:root size=48035 mtime=2026-10-30 14:15:48.244978723 +0000
+81283777a984e30a9035ad3b13c72c02a3b16704edb043fac9a6bf573431360c  /opt/tracecat/docker-compose.yml
+81283777a984e30a9035ad3b13c72c02a3b16704edb043fac9a6bf573431360c  /var/backups/p00-remediation-P00-20261225T114436Z/docker-compose.yml.orig
+--- diff ---
+--- /var/backups/p00-remediation-P00-20261225T114436Z/docker-compose.yml.orig	2026-10-30 14:15:48.244978723 +0000
++++ /opt/tracecat/docker-compose.yml	2026-12-25 11:46:56.082594935 +0000
+@@ -3,6 +3,12 @@
+     image: caddy:2.10.2-alpine
+     container_name: caddy
+     restart: unless-stopped
++    healthcheck:
++      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
++      start_period: 20s
+     networks:
+       - core
+     ports:
+@@ -713,6 +719,12 @@
+     image: ghcr.io/tracecathq/tracecat-ui:${TRACECAT__IMAGE_TAG:-1.3.0}
+     container_name: ui
+     restart: unless-stopped
++    healthcheck:
++      test: ["CMD", "node", "-e", "fetch(http://127.0.0.1:3000/).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
++      start_period: 20s
+     networks:
+       - core
+     environment:
+@@ -770,6 +782,12 @@
+     image: postgres:13
+     container_name: temporal_postgres_db
+     restart: unless-stopped
++    healthcheck:
++      test: ["CMD", "pg_isready"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
++      start_period: 20s
+     networks:
+       - temporal-db
+     environment:
+@@ -808,6 +826,12 @@
+     image: temporalio/ui:${TEMPORAL__UI_VERSION}
+     container_name: temporal_ui
+     restart: unless-stopped
++    healthcheck:
++      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
++      start_period: 20s
+     networks:
+       - temporal
+       - core
+--- new sha ---
+6808703939d9d12ec05cb161cbd0e0c211963824e32ddaa56b017a56040fb102  /opt/tracecat/docker-compose.yml
+--- config validate exit=0 ---

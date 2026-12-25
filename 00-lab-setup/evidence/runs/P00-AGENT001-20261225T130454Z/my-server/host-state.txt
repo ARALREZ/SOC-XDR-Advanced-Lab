@@ -1,0 +1,97 @@
+=== my-server host/time/network/pin state 2026-12-25T13:17:03+00:00 ===
+my-server
+2026-12-25T13:17:03+00:00
+               Local time: Fri 2026-12-25 13:17:03 UTC
+           Universal time: Fri 2026-12-25 13:17:03 UTC
+                Time zone: Etc/UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+Ubuntu 24.04.5 LTS
+6.8.0-155-generic
+--- resources ---
+4
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       4.8Gi       216Mi        56Mi       3.1Gi       2.9Gi
+/dev/vda2        98G   39G   55G  42% /
+--- interfaces ---
+lo               UNKNOWN        127.0.0.1/8 
+enp1s0           UP             192.168.122.178/24 metric 100 fe80::5054:ff:fedc:d4de/64 
+br-a5c9126a82bc  UP             172.21.0.1/16 
+br-c3d6850b8e72  UP             172.18.0.1/16 
+br-553ea9f1dfee  UP             172.19.0.1/16 
+docker0          DOWN           172.17.0.1/16 
+br-849533760e6a  UP             172.20.0.1/16 
+veth1aff54b@if2  UP             
+veth01af2f0@if3  UP             
+vethd7a422d@if4  UP             
+veth13cad62@if2  UP             
+veth7a30d74@if2  UP             
+veth3d97ec3@if2  UP             
+vethe0e4671@if2  UP             
+veth9e3a358@if2  UP             
+veth52abbda@if2  UP             
+veth3c85b62@if2  UP             
+veth98ac957@if3  UP             
+veth2aeb2a7@if3  UP             
+veth3df5025@if2  UP             
+veth0ed02bb@if2  UP             
+veth392cbf9@if4  UP             
+veth7a5f2c5@if2  UP             
+veth598901f@if3  UP             
+veth2fc0732@if3  UP             
+veth8e7b236@if4  UP             
+veth369b779@if3  UP             
+vethbe9fc6c@if4  UP             
+vetheceb443@if3  UP             
+veth3c9eaee@if3  UP             
+veth3a4354f@if4  UP             
+veth0c4ed07@if4  UP             
+vethc225235@if2  UP             
+vethb45bf64@if2  UP             
+veth880e585@if2  UP             
+vethac4d0b2@if2  UP             
+veth30a9cda@if3  UP             
+--- routes ---
+default via 192.168.122.1 dev enp1s0 proto dhcp src 192.168.122.178 metric 100 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-c3d6850b8e72 proto kernel scope link src 172.18.0.1 
+172.19.0.0/16 dev br-553ea9f1dfee proto kernel scope link src 172.19.0.1 
+172.20.0.0/16 dev br-849533760e6a proto kernel scope link src 172.20.0.1 
+172.21.0.0/16 dev br-a5c9126a82bc proto kernel scope link src 172.21.0.1 
+192.168.122.0/24 dev enp1s0 proto kernel scope link src 192.168.122.178 metric 100 
+192.168.122.1 dev enp1s0 proto dhcp scope link src 192.168.122.178 metric 100 
+--- time/network done ---
+--- packages/holds ---
+filebeat 7.10.2-2 hold ok installed
+wazuh-dashboard 4.14.10-1 hold ok installed
+wazuh-indexer 4.14.10-1 hold ok installed
+wazuh-manager 4.14.10-1 hold ok installed
+filebeat
+wazuh-dashboard
+wazuh-indexer
+wazuh-manager
+--- services ---
+wazuh-manager active=active enabled=enabled
+wazuh-indexer active=active enabled=enabled
+wazuh-dashboard active=active enabled=enabled
+filebeat active=active enabled=enabled
+docker active=active enabled=enabled
+Id=wazuh-manager.service
+ActiveEnterTimestamp=Fri 2026-12-25 11:42:45 UTC
+
+Id=wazuh-indexer.service
+ActiveEnterTimestamp=Fri 2026-12-25 11:43:43 UTC
+
+Id=wazuh-dashboard.service
+ActiveEnterTimestamp=Fri 2026-12-25 11:42:16 UTC
+
+Id=filebeat.service
+ActiveEnterTimestamp=Fri 2026-12-25 11:42:17 UTC
+--- listeners selected ---
+LISTEN 0      4096              0.0.0.0:8080       0.0.0.0:*    users:(("docker-proxy",pid=[PID],fd=7))               
+LISTEN 0      2048            127.0.0.1:55000      0.0.0.0:*    users:(("python3",pid=[PID],fd=47))                    
+LISTEN 0      128               0.0.0.0:1515       0.0.0.0:*    users:(("wazuh-authd",pid=[PID],fd=6))                 
+LISTEN 0      128               0.0.0.0:1514       0.0.0.0:*    users:(("wazuh-remoted",pid=[PID],fd=4))               
+LISTEN 0      511               0.0.0.0:443        0.0.0.0:*    users:(("node",pid=[PID],fd=19))                        
+LISTEN 0      4096   [::ffff:127.0.0.1]:9200             *:*    users:(("java",pid=[PID],fd=622))                       
+LISTEN 0      4096   [::ffff:127.0.0.1]:9300             *:*    users:(("java",pid=[PID],fd=620))                       

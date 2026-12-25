@@ -1,0 +1,41 @@
+=== my-agent post-recovery verification 2026-12-25T13:17:11+00:00 ===
+my-agent
+2026-12-25T13:17:11+00:00
+               Local time: Fri 2026-12-25 14:17:11 CET
+           Universal time: Fri 2026-12-25 13:17:11 UTC
+                Time zone: Europe/Warsaw (CET, +0100)
+System clock synchronized: yes
+              NTP service: active
+Ubuntu 24.04.5 LTS
+7.0.0-44-generic
+--- service ---
+wazuh-agent active=active enabled=enabled
+MainPID=0
+Id=wazuh-agent.service
+ActiveEnterTimestamp=Fri 2026-12-25 12:44:24 CET
+wazuh-agent 4.14.10-1 hold ok installed
+--- daemon ---
+   1276 Fri Dec 25 12:44:22 2026 /var/ossec/bin/wazuh-agentd
+--- pid files ---
+-rw-r----- 1 wazuh wazuh 5 Dec 25 12:44 /var/ossec/var/run/wazuh-agentd-1276.pid
+-rw-r----- 1 root  wazuh 5 Dec 25 12:44 /var/ossec/var/run/wazuh-execd-1268.pid
+-rw-r----- 1 root  wazuh 5 Dec 25 12:44 /var/ossec/var/run/wazuh-logcollector-1413.pid
+-rw-r----- 1 root  root  5 Dec 25 12:44 /var/ossec/var/run/wazuh-modulesd-1420.pid
+-rw-r----- 1 root  wazuh 5 Dec 25 12:44 /var/ossec/var/run/wazuh-syscheckd-1398.pid
+stale_1266_present=no
+pid_1266_running=no
+--- agent state ---
+status='connected'
+last_keepalive='2026-12-25 14:16:55'
+last_ack='2026-12-25 14:16:55'
+msg_count='4569'
+msg_sent='4636'
+msg_buffer='0'
+--- connection ---
+ESTAB 0      0      192.168.122.208:40437 192.168.122.178:1514  users:(("wazuh-agentd",pid=[PID],fd=6))               
+--- network ---
+enp1s0           UP             192.168.122.208/24 fe80::5054:ff:fec9:dda8/64 
+default via 192.168.122.1 dev enp1s0 proto dhcp src 192.168.122.208 metric 100 
+192.168.122.0/24 dev enp1s0 proto kernel scope link src 192.168.122.208 metric 100 
+--- test event state ---
+test_user=unavailable-in-vm

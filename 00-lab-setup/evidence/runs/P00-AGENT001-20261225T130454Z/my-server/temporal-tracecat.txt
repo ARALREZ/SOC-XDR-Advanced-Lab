@@ -1,0 +1,120 @@
+=== Temporal and Tracecat verification 2026-12-25T13:08:46+00:00 ===
+--- container health ---
+api|state=running|health=healthy|restarts=0
+caddy|state=running|health=healthy|restarts=0
+migrations|state=exited|health=none|restarts=0
+minio|state=running|health=healthy|restarts=0
+postgres_db|state=running|health=healthy|restarts=0
+redis|state=running|health=healthy|restarts=0
+temporal|state=running|health=healthy|restarts=0
+temporal_postgres_db|state=running|health=healthy|restarts=0
+temporal_ui|state=running|health=healthy|restarts=0
+tracecat-agent-executor-1|state=running|health=none|restarts=0
+tracecat-agent-worker-1|state=running|health=none|restarts=0
+tracecat-background-worker-1|state=running|health=none|restarts=0
+tracecat-executor-1|state=running|health=none|restarts=0
+tracecat-litellm-1|state=running|health=healthy|restarts=0
+tracecat-mcp-1|state=exited|health=none|restarts=3
+tracecat-minio-init-1|state=exited|health=none|restarts=0
+tracecat-worker-1|state=running|health=none|restarts=0
+ui|state=running|health=healthy|restarts=0
+
+--- Temporal health ---
+SERVING
+  NamespaceInfo.Name                    temporal-system
+  NamespaceInfo.Description             Temporal internal system namespace
+  NamespaceInfo.State                   Registered
+  NamespaceInfo.Name                    default
+  NamespaceInfo.Description             Default namespace for Temporal Server.
+  NamespaceInfo.State                   Registered
+--- Temporal task queue describe tracecat-task-queue (default) ---
+    BuildID    TaskQueueType  ApproximateBacklogCount  ApproximateBacklogAge  BacklogIncreaseRate  TasksAddRate  TasksDispatchRate
+  UNVERSIONED  workflow                             0  0s                           1.2747943e-05    0.09150367        0.091490924
+  UNVERSIONED  activity                             0  0s                          -1.6078353e-05    0.09010287        0.090118945
+Pollers:
+    BuildID    TaskQueueType     Identity     LastAccessTime  RatePerSecond
+  UNVERSIONED  workflow       1@bc7f3d876e7d  8 seconds ago          100000
+  UNVERSIONED  activity       1@bc7f3d876e7d  8 seconds ago          100000
+--- Temporal workflow list (default namespace, recent 10) ---
+   Status                     WorkflowId                            Type             StartTime   
+  Completed  semantic-search-dispatch-2026-12-25T13:08:40Z  SearchIndexDispatcher  8 seconds ago 
+  Completed  semantic-search-dispatch-2026-12-25T13:08:30Z  SearchIndexDispatcher  18 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:08:20Z  SearchIndexDispatcher  28 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:08:10Z  SearchIndexDispatcher  38 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:08:00Z  SearchIndexDispatcher  48 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:07:50Z  SearchIndexDispatcher  58 seconds ago
+  Completed  semantic-search-dispatch-2026-12-25T13:07:40Z  SearchIndexDispatcher  1 minute ago  
+  Completed  semantic-search-dispatch-2026-12-25T13:07:30Z  SearchIndexDispatcher  1 minute ago  
+  Completed  semantic-search-dispatch-2026-12-25T13:07:20Z  SearchIndexDispatcher  1 minute ago  
+  Completed  semantic-search-dispatch-2026-12-25T13:07:10Z  SearchIndexDispatcher  1 minute ago  
+--- Temporal workflow count ---
+Total: 685
+--- Temporal PostgreSQL readiness ---
+/var/run/postgresql:5432 - accepting connections
+--- Temporal error counts (all retained logs) ---
+679343
+--- Temporal errors since 2026-12-25T11:40:00Z ---
+416
+--- Temporal recent error samples (sanitized/truncated) ---
+2026-12-25T13:00:16.847465988Z {"level":"error","ts":"2026-12-25T13:00:16.846Z","msg":"service failures","operation":"GetTaskQueueUserData","wf-namespace":"temporal-system","grpc_code":"Unavailable","error":"Failed to lock task queue. Error: context canceled","logging-call-at":"/home/runner/work/docker-builds/docker-bu
+2026-12-25T13:00:16.847476647Z {"level":"error","ts":"2026-12-25T13:00:16.846Z","msg":"error fetching user data from parent","component":"matching-engine","wf-task-queue-name":"temporal-sys-history-scanner-taskqueue-0","wf-task-queue-type":"Activity","wf-namespace":"temporal-system","error":"Failed to lock task queue. 
+2026-12-25T13:00:16.847765959Z {"level":"error","ts":"2026-12-25T13:00:16.847Z","msg":"error fetching user data from parent","component":"matching-engine","wf-task-queue-name":"f8481ab01315:3c22e36e-78fa-407f-b5bc-e85ab2f37b0e","wf-task-queue-type":"Workflow","wf-namespace":"temporal-system","error":"Failed to lock tas
+2026-12-25T13:00:16.847926277Z {"level":"error","ts":"2026-12-25T13:00:16.847Z","msg":"error fetching user data from parent","component":"matching-engine","wf-task-queue-name":"/_sys/temporal-sys-history-scanner-taskqueue-0/2","wf-task-queue-type":"Activity","wf-namespace":"temporal-system","error":"Failed to lock task
+2026-12-25T13:00:16.848931363Z {"level":"error","ts":"2026-12-25T13:00:16.848Z","msg":"error fetching user data from parent","component":"matching-engine","wf-task-queue-name":"/_sys/temporal-sys-history-scanner-taskqueue-0/3","wf-task-queue-type":"Activity","wf-namespace":"temporal-system","error":"Failed to lock task
+
+--- Tracecat PostgreSQL readiness ---
+/var/run/postgresql:5432 - accepting connections
+--- Redis ping ---
+PONG
+--- Tracecat health via Caddy ---
+caddy_8080_root=200
+{"status":"ok"}
+caddy_8080_api_health_http=200
+--- Tracecat worker container states ---
+tracecat-worker-1|state=running|health=none
+tracecat-background-worker-1|state=running|health=none
+tracecat-agent-worker-1|state=running|health=none
+tracecat-agent-executor-1|state=running|health=none
+tracecat-executor-1|state=running|health=none
+api|state=running|health=healthy
+ui|state=running|health=healthy
+tracecat-litellm-1|state=running|health=healthy
+--- Tracecat worker recent error counts (since 2026-12-25T11:40:00Z) ---
+api|error_line_count=0
+tracecat-worker-1|error_line_count=0
+tracecat-background-worker-1|error_line_count=0
+tracecat-agent-worker-1|error_line_count=0
+tracecat-agent-executor-1|error_line_count=0
+tracecat-executor-1|error_line_count=0
+tracecat-litellm-1|error_line_count=0
+--- Tracecat worker recent error sample (sanitized/truncated, max 3) ---
+
+--- Resource stats snapshot ---
+api|cpu=0.35%|mem=713.4MiB / 7.755GiB|memperc=8.98%
+caddy|cpu=0.00%|mem=20.07MiB / 7.755GiB|memperc=0.25%
+minio|cpu=0.00%|mem=76.28MiB / 7.755GiB|memperc=0.96%
+postgres_db|cpu=0.00%|mem=51.57MiB / 7.755GiB|memperc=0.65%
+redis|cpu=4.16%|mem=4.602MiB / 7.755GiB|memperc=0.06%
+temporal|cpu=4.20%|mem=160.8MiB / 7.755GiB|memperc=2.02%
+temporal_postgres_db|cpu=0.27%|mem=156.8MiB / 7.755GiB|memperc=1.97%
+temporal_ui|cpu=0.00%|mem=8.801MiB / 7.755GiB|memperc=0.11%
+tracecat-agent-executor-1|cpu=0.20%|mem=35.83MiB / 7.755GiB|memperc=0.45%
+tracecat-agent-worker-1|cpu=0.29%|mem=21.53MiB / 7.755GiB|memperc=0.27%
+tracecat-background-worker-1|cpu=0.00%|mem=34.91MiB / 7.755GiB|memperc=0.44%
+tracecat-executor-1|cpu=0.22%|mem=25.79MiB / 7.755GiB|memperc=0.32%
+tracecat-litellm-1|cpu=99.81%|mem=553.4MiB / 7.755GiB|memperc=6.97%
+tracecat-worker-1|cpu=0.01%|mem=75.09MiB / 7.755GiB|memperc=0.95%
+ui|cpu=0.00%|mem=151.1MiB / 7.755GiB|memperc=1.90%
+--- LiteLLM CPU usage specifically ---
+tracecat-litellm-1|cpu=70.16%|mem=598.7MiB / 7.755GiB
+
+--- MCP container state and failure evidence ---
+tracecat-mcp-1|ghcr.io/tracecathq/tracecat:1.3.0|Exited (1) 7 weeks ago
+name=/tracecat-mcp-1 status=exited exitcode=1 error= started=2026-10-30T14:22:46.127417286Z finished=2026-10-30T14:22:59.935211891Z
+mcp_issuer_url_must_be_https_count=12
+--- MCP last error lines (message only, truncated) ---
+                             development; deploy with HTTPS for                 
+[38;2;128;128;128m2026-10-30 14:22:55.752282Z [1] |[0m [33m[1mWARNING   [38;2;128;128;128m__main__:main:57 -[0m[33m[1m MCP server startup failed; retrying [38;2;128;128;128m|[0m[33m[1m {'attempt': 2, 'max_attempts': 3, 'retry_de
+Using non-secure cookies for development; deploy with HTTPS for production.
+                             development; deploy with HTTPS for                 
+[38;2;128;128;128m2026-10-30 14:22:58.153511Z [1] |[0m [31m[1mERROR     [38;2;128;128;128m__main__:main:51 -[0m[31m[1m MCP server failed to start after maximum startup attempts [38;2;128;128;128m|[0m[31m[1m {'attempts': 3, 'erro

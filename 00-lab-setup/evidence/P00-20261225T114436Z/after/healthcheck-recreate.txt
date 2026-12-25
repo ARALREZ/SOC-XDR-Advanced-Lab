@@ -1,0 +1,50 @@
+--- before recreate (container status) ---
+2026-12-25T11:47:12+00:00
+api|Up 4 minutes (healthy)
+caddy|Up 4 minutes
+minio|Up 4 minutes (healthy)
+postgres_db|Up 4 minutes (healthy)
+redis|Up 4 minutes (healthy)
+temporal_postgres_db|Up 4 minutes
+temporal_ui|Up 4 minutes
+temporal|Up 4 minutes (healthy)
+tracecat-agent-executor-1|Up 4 minutes
+tracecat-agent-worker-1|Up 4 minutes
+tracecat-background-worker-1|Up 4 minutes
+tracecat-executor-1|Up 4 minutes
+tracecat-litellm-1|Up 4 minutes (healthy)
+tracecat-worker-1|Up 4 minutes
+ui|Up 4 minutes
+--- recreate only 4 services ---
+ Container ui  Recreate
+ Container temporal_postgres_db  Recreate
+ Container temporal_ui  Recreate
+ Container caddy  Recreate
+ Container temporal_ui  Recreated
+ Container ui  Recreated
+ Container caddy  Recreated
+ Container temporal_postgres_db  Recreated
+ Container temporal_postgres_db  Starting
+ Container temporal_ui  Starting
+ Container caddy  Starting
+ Container ui  Starting
+ Container ui  Started
+ Container temporal_postgres_db  Started
+ Container caddy  Started
+ Container temporal_ui  Started
+--- after recreate immediate ---
+api|Up 4 minutes (healthy)
+caddy|Up Less than a second (health: starting)
+minio|Up 4 minutes (healthy)
+postgres_db|Up 4 minutes (healthy)
+redis|Up 4 minutes (healthy)
+temporal_postgres_db|Up Less than a second (health: starting)
+temporal_ui|Up Less than a second (health: starting)
+temporal|Up 4 minutes (healthy)
+tracecat-agent-executor-1|Up 4 minutes
+tracecat-agent-worker-1|Up 4 minutes
+tracecat-background-worker-1|Up 4 minutes
+tracecat-executor-1|Up 4 minutes
+tracecat-litellm-1|Up 4 minutes (healthy)
+tracecat-worker-1|Up 4 minutes
+ui|Up Less than a second (health: starting)

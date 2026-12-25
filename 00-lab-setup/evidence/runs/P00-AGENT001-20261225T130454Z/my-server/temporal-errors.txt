@@ -1,0 +1,6 @@
+=== Temporal error investigation 2026-12-25T13:12:32+00:00 ===
+--- error counts by UTC minute (logs 2026-12-25T11:40Z..now) ---
+      1 2026-12-25T11:42
+     34 2026-12-25T11:47
+    381 2026-12-25T13:00
+--- error msg categories since 11:40Z ---

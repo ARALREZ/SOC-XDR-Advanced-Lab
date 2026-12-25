@@ -1,0 +1,36 @@
+--- host ---
+my-agent
+2026-12-25T11:45:04+00:00
+Ubuntu 24.04.5 LTS
+7.0.0-44-generic
+ 12:45:04 up 0 min,  2 users,  load average: 1.02, 0.30, 0.11
+--- service ---
+active
+enabled
+--- wazuh-control ---
+Sorry, try again.
+
+sudo: no password was provided
+sudo: 1 incorrect password attempt
+--- processes ---
+   1268       1 Sl   /var/ossec/bin/wazuh-execd
+   1276       1 Sl   /var/ossec/bin/wazuh-agentd
+   1398       1 SNl  /var/ossec/bin/wazuh-syscheckd
+   1413       1 Sl   /var/ossec/bin/wazuh-logcollector
+   1420       1 Sl   /var/ossec/bin/wazuh-modulesd
+   3646    3628 Ss   bash -c  echo "--- host ---"; hostname; date -u --iso-8601=seconds; . /etc/os-release; echo "$PRETTY_NAME"; uname -r; uptime echo "--- service ---"; systemctl is-active wazuh-agent; systemctl is-enabled wazuh-agent 2>/dev/null echo "--- wazuh-control ---"; sudo -S -p "" /var/ossec/bin/wazuh-control status <<< "$SSHPASS" 2>&1 | head -12 echo "--- processes ---"; ps -eo pid,ppid,stat,cmd | grep "[w]azuh" | head -12 echo "--- pid files ---"; sudo -S -p "" ls -la /var/ossec/var/run/ <<< "$SSHPASS" 2>&1 | grep -E "wazuh-agentd|total" echo "--- state ---"; sudo -S -p "" grep -E "status=|last_keepalive=|last_ack=|msg_count=|msg_sent=" /var/ossec/var/run/wazuh-agentd.state <<< "$SSHPASS" 2>&1 echo "--- endpoint config (redacted) ---"; sudo -S -p "" grep -E "<address>|<port>|<protocol>|<notify_time>|<reconnect_time>|<auto_restart>|<enrollment>" /var/ossec/etc/ossec.conf <<< "$SSHPASS" 2>&1 | head -12 echo "--- conn 1514 ---"; sudo -S -p "" ss -tnp <<< "$SSHPASS" 2>&1 | grep 1514 || echo "no_1514_conn" echo "--- backup dir check ---"; ls -ld /var/backups/p00-remediation-* 2>&1 || true 
+--- pid files ---
+--- state ---
+Sorry, try again.
+
+sudo: no password was provided
+sudo: 1 incorrect password attempt
+--- endpoint config (redacted) ---
+Sorry, try again.
+
+sudo: no password was provided
+sudo: 1 incorrect password attempt
+--- conn 1514 ---
+no_1514_conn
+--- backup dir check ---
+ls: cannot access '/var/backups/p00-remediation-*': Permission denied

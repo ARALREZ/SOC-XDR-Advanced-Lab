@@ -1,0 +1,8 @@
+=== remote TCP reachability from my-agent 2026-12-25T13:01:57+00:00 to my-server ===
+port 443 open/reachable
+port 8080 open/reachable
+port 1514 open/reachable
+port 1515 open/reachable
+port 55000 closed/unreachable
+port 9200 closed/unreachable
+port 9300 closed/unreachable

@@ -1,0 +1,33 @@
+=== indexer exact test event check 2026-12-25T13:07:37+00:00 ===
+{"took":987,"timed_out":false,"_shards":{"total":114,"successful":114,"skipped":0,"failed":0},"hits":{"total":{"value":1,"relation":"eq"},"max_score":23.893837,"hits":[{"_index":"wazuh-alerts-4.x-2026.12.25","_id":"cAVPraIBPiAo1PebjYIv","_score":23.893837,"_source":{"agent":{"name":"my-agent","id":"001"},"rule":{"description":"sshd: Attempt to login using a non-existent user","id":"5710"},"location":"journald","id":"1798203999.1780893","full_log":"Dec 25 13:06:38 my-agent sshd[6629]: Invalid user p00-001-evt-20261225T130637Z from 192.168.122.1 port 41938","timestamp":"2026-12-25T13:06:39.722+0000"}}]}}
+--- wazuh api unauth (insecure local check) ---
+api_55000_unauth_http=401
+--- root-owned/credential-like filenames in /root (names only) ---
+authorized_keys
+.bash_history
+.bashrc
+configs.tar.gz
+held-packages.txt
+known_hosts
+known_hosts.old
+.lesshst
+local_internal_options.conf.backup
+local_rules.xml.backup-100005
+local_rules.xml.before-project01
+local_rules.xml.empty-after-project01
+ossec.conf
+ossec.conf.pre-p05-isolation-20261129T205646Z.bak
+ossec.conf.pre-project05-vt-20261129T195515Z.bak
+ossec-manager-before-project01-ar-2026-11-12-112816
+ossec-manager-before-project01-ar-2026-11-12-112823
+ossec-manager-project01-20261112-113705.conf
+packages.txt
+.profile
+SHA256SUMS
+trustdb.gpg
+wazuh-xml-backups-before-cleanup-20261217T175058Z.tar.gz
+--- /home/aralrez files on my-server (names only, relevant) ---
+/home/aralrez/wazuh-install-files.tar
+/home/aralrez/p05-vt-fixtures/vt-87106-api-timeout.json
+/home/aralrez/wazuh-install.sh
+/home/aralrez/p06-wazuh-063-064-live.jsonl

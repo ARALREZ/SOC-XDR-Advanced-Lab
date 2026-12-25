@@ -1,0 +1,22 @@
+=== firewall/exposure checks 2026-12-25T13:01:56+00:00 host=my-server ===
+--- ufw status ---
+Status: inactive
+--- firewalld ---
+inactive
+--- nft rule summary (counts only) ---
+table ip nat { | 	chain PREROUTING {
+table ip nat { | 	chain OUTPUT {
+table ip nat { | 	chain POSTROUTING {
+table ip filter { | 	chain FORWARD {
+table ip6 nat { | 	chain PREROUTING {
+table ip6 nat { | 	chain OUTPUT {
+table ip6 filter { | 	chain FORWARD {
+table ip raw { | 	chain PREROUTING {
+--- listeners ---
+LISTEN 0      4096              0.0.0.0:8080       0.0.0.0:*                   
+LISTEN 0      2048            127.0.0.1:55000      0.0.0.0:*                        
+LISTEN 0      128               0.0.0.0:1515       0.0.0.0:*                     
+LISTEN 0      128               0.0.0.0:1514       0.0.0.0:*                   
+LISTEN 0      511               0.0.0.0:443        0.0.0.0:*                            
+LISTEN 0      4096   [::ffff:127.0.0.1]:9200             *:*                           
+LISTEN 0      4096   [::ffff:127.0.0.1]:9300             *:*                           

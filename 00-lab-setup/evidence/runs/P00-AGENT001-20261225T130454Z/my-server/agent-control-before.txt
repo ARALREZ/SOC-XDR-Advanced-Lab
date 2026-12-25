@@ -1,0 +1,66 @@
+=== my-server agent status before validation 2026-12-25T13:05:23+00:00 ===
+my-server
+2026-12-25T13:05:23+00:00
+--- agent_control list ---
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: my-server (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: my-agent, IP: any, Active
+
+List of agentless devices:
+
+--- agent_control info 001 ---
+
+Wazuh agent_control. Agent information:
+   Agent ID:   001
+   Agent Name: my-agent
+   IP address: any
+   Status:     Active
+
+   Operating system:    Linux |my-agent |7.0.0-44-generic |#44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 |x86_64
+   Client version:      Wazuh v4.14.10
+   Configuration hash:  ab73af41699f13fdd81903b5f23d8d00
+   Shared file hash:    c8041f36ed7688dea0ab6ab17b2c94a2
+   Last keep alive:     1798203915
+
+   Syscheck last started at:  Fri Dec 25 11:44:23 2026
+   Syscheck last ended at:    Fri Dec 25 11:44:29 2026
+
+--- services ---
+wazuh-manager=active enabled=enabled
+wazuh-indexer=active enabled=enabled
+wazuh-dashboard=active enabled=enabled
+filebeat=active enabled=enabled
+docker=active enabled=enabled
+--- package versions ---
+filebeat 7.10.2-2 hold ok installed
+wazuh-dashboard 4.14.10-1 hold ok installed
+wazuh-indexer 4.14.10-1 hold ok installed
+wazuh-manager 4.14.10-1 hold ok installed
+--- listeners (selected) ---
+LISTEN 0      4096              0.0.0.0:8080       0.0.0.0:*                   
+LISTEN 0      2048            127.0.0.1:55000      0.0.0.0:*                        
+LISTEN 0      128               0.0.0.0:1515       0.0.0.0:*                     
+LISTEN 0      128               0.0.0.0:1514       0.0.0.0:*                   
+LISTEN 0      511               0.0.0.0:443        0.0.0.0:*                            
+LISTEN 0      4096   [::ffff:127.0.0.1]:9200             *:*                           
+LISTEN 0      4096   [::ffff:127.0.0.1]:9300             *:*                           
+--- manager cluster/agent state files ---
+-rw-r----- 1 wazuh wazuh    5 Dec 25 11:42 wazuh-remoted-3320.pid
+-rw-r--r-- 1 wazuh wazuh  800 Dec 25 13:05 wazuh-remoted.state
+--- recent agent 001 manager logs (selected, sanitized) ---
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent sshd[10480]: Accepted password for aralrez from 192.168.122.1 port 45350 ssh2
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent sshd[10480]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+2026/12/23 17:54:09 wazuh-remoted[53816] manager.c:490 at save_controlmsg(): DEBUG: save_controlmsg(): inserting 'Linux |my-agent |7.0.0-44-generic |#44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 |x86_64 [Ubuntu|ubuntu: 24.04.5 LTS (Noble Numbat)] - Wazuh v4.14.10 / ab73af41699f13fdd81903b5f23d8d00
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent systemd-logind[892]: New session 82 of user aralrez.
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent sshd[10523]: Received disconnect from 192.168.122.1 port 45350:11: disconnected by user
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent unknown[5680]: BlueZ system service is not available
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent sshd[10480]: pam_unix(sshd:session): session closed for user aralrez
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent sshd[10523]: Disconnected from user aralrez 192.168.122.1 port 45350
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent systemd-logind[892]: Session 82 logged out. Waiting for processes to exit.
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent systemd-logind[892]: Removed session 82.
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent systemd[1]: Started session-82.scope - Session 82 of User aralrez.
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:journald:Dec 23 17:54:09 my-agent systemd[1]: session-82.scope: Deactivated successfully.
+2026/12/23 17:54:09 wazuh-remoted[53816] msgs.c:227 at StoreCounter(): DEBUG: Updating rids_node for agent 001.
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:/opt/zeek/logs/current/dns.log:{"ts":1798048449.064399,"uid":"CkJ1Y62VHn6iajyCo7","id.orig_h":"192.168.122.208","id.orig_p":37008,"id.resp_h":"192.168.122.1","id.resp_p":53,"proto":"udp","trans_id":26117,"rtt":0.000261068344116211,"query":"208.122.168.192.in-addr.arpa","qclass":1,"qclass_name":"C_INTERNET","qtype":12,"qtype_name":"PTR","rcode":0,"rcode_name":"NOERROR","AA":true,"TC":false,"RD":true,"RA":true,"Z":0,"answers":["my-agent"],"TTLs":[0],"rejected":false,"opcode":0,"opcode_name":"query"}
+2026/12/23 17:54:09 wazuh-remoted[53816] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:/var/log/suricata/eve.json:{"timestamp":"2026-12-23T18:54:09.064662+0100","flow_id":558080694398515,"in_iface":"enp1s0","event_type":"dns","src_ip":"192.168.122.1","src_port":53,"dest_ip":"192.168.122.208","dest_port":37008,"proto":"UDP","ip_v":4,"pkt_src":"wire/pcap","community_id":"1:j+8gb5U3F0Pk4ZJ0dWMNqP6m28I=","dns":{"version":3,"type":"response","tx_id":1,"id":26117,"flags":"8580","qr":true,"aa":true,"rd":true,"ra":true,"opcode":0,"rcode":"NOERROR","queries":[{"rrname":"208.122.168.192.in-addr.arpa","rrtype":"PTR"}],"answers":[{"rrname":"208.122.168.192.in-addr.arpa","rrtype":"PTR","ttl":0,"rdata":"my-agent"}],"grouped":{"PTR":["my-agent"]}}}
