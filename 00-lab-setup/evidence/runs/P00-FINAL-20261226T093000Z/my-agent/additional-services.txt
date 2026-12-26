@@ -1,0 +1,32 @@
+=== my-agent additional service/listener evidence 2026-12-26T09:40:07+00:00 ===
+apache2 active=active
+apache2 enabled=enabled
+cups active=active
+cups enabled=enabled
+apache2	2.4.58-1ubuntu8.21
+apache2-bin	2.4.58-1ubuntu8.21
+cups	2.4.7-1.2ubuntu7.17
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1152,fd=3),("systemd",pid=1,fd=249))                              
+LISTEN 0      4096       127.0.0.1:631       0.0.0.0:*    users:(("cupsd",pid=1120,fd=7))                                                      
+LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1152,fd=4),("systemd",pid=1,fd=250))                              
+LISTEN 0      511                *:80              *:*    users:(("apache2",pid=1169,fd=4),("apache2",pid=1168,fd=4),("apache2",pid=1164,fd=4))
+LISTEN 0      4096           [::1]:631          [::]:*    users:(("cupsd",pid=1120,fd=6))                                                      
+--- log sources for apache/ssh ---
+219:    <log_format>journald</log_format>
+220:    <location>journald</location>
+225:    <location>/var/log/apache2/error.log</location>
+230:    <location>/var/log/apache2/access.log</location>
+292:    <location>/var/ossec/logs/network-health/network-health.jsonl</location>
+--- wazuh recent agent connectivity ---
+Dec 26 09:35:55 my-agent systemd[1]: wazuh-agent.service: Deactivated successfully.
+Dec 26 09:35:55 my-agent systemd[1]: Stopped wazuh-agent.service - Wazuh agent.
+Dec 26 09:35:55 my-agent systemd[1]: wazuh-agent.service: Consumed 35.195s CPU time, 909.3M memory peak, 0B memory swap peak.
+Dec 26 09:35:55 my-agent systemd[1]: Starting wazuh-agent.service - Wazuh agent...
+Dec 26 09:35:55 my-agent env[5832]: Starting Wazuh v4.14.10...
+Dec 26 09:35:55 my-agent env[5832]: Started wazuh-execd...
+Dec 26 09:35:56 my-agent env[5832]: Started wazuh-agentd...
+Dec 26 09:35:57 my-agent env[5832]: Started wazuh-syscheckd...
+Dec 26 09:35:57 my-agent env[5832]: Started wazuh-logcollector...
+Dec 26 09:35:57 my-agent env[5832]: Started wazuh-modulesd...
+Dec 26 09:35:59 my-agent env[5832]: Completed.
+Dec 26 09:35:59 my-agent systemd[1]: Started wazuh-agent.service - Wazuh agent.

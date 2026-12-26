@@ -1,0 +1,311 @@
+=== my-server rules and active-response inspection 2026-12-26T09:32:43+00:00 ===
+--- active-response/command blocks from ossec.conf ---
+<command>
+    <name>disable-account</name>
+    <executable>disable-account</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+<command>
+    <name>restart-wazuh</name>
+    <executable>restart-wazuh</executable>
+  </command>
+<command>
+    <name>firewall-drop</name>
+    <executable>firewall-drop</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+<command>firewall-drop</command>
+<command>firewall-drop</command>
+<command>firewall-drop</command>
+<command>
+    <name>p03-auto-quarantine-canary</name>
+    <executable>p03-auto-quarantine-canary.py</executable>
+    <timeout_allowed>no</timeout_allowed>
+  </command>
+<command>p03-auto-quarantine-canary</command>
+<command>
+    <name>host-deny</name>
+    <executable>host-deny</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+<command>
+    <name>route-null</name>
+    <executable>route-null</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+<command>
+    <name>win_route-null</name>
+    <executable>route-null.exe</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+<command>
+    <name>netsh</name>
+    <executable>netsh.exe</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+<command>df -P</command>
+<command>netstat -tulpn | sed 's/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]\-]*\).*/\1 \2 == \3 == \4 \5/' | sort -k 4 -g | sed 's/ == \(.*\) ==/:\1/' | sed 1,2d</command>
+<command>last -n 20</command>
+<command>
+  <name>p04-lock-test-account</name>
+  <executable>p04-lock-test-account.sh</executable>
+  <timeout_allowed>no</timeout_allowed>
+</command>
+<command>p04-lock-test-account</command>
+<command>
+    <name>p05-host-isolation</name>
+    <executable>p05-host-isolation.py</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+<command>p05-host-isolation</command>
+<command>firewall-drop</command>
+<active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>100002,100004</rules_id>
+    <timeout>600</timeout>
+  </active-response>
+<active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>100005</rules_id>
+    <timeout>600</timeout>
+  </active-response>
+<active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>100026,100027</rules_id>
+    <timeout>600</timeout>
+  </active-response>
+<active-response>
+    <disabled>no</disabled>
+    <command>p03-auto-quarantine-canary</command>
+    <location>local</location>
+    <rules_id>100038</rules_id>
+  </active-response>
+<active-response>
+    active-response options here
+  </active-response>
+<active-response>
+  <disabled>no</disabled>
+  <command>p04-lock-test-account</command>
+  <location>local</location>
+  <rules_id>100042</rules_id>
+</active-response>
+<active-response>
+    <disabled>no</disabled>
+    <command>p05-host-isolation</command>
+    <location>defined-agent</location>
+    <agent_id>001</agent_id>
+    <rules_id>100061</rules_id>
+    <timeout>45</timeout>
+  </active-response>
+<active-response>
+    <disabled>yes</disabled>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>100068</rules_id>
+    <timeout>45</timeout>
+  </active-response>
+<localfile>
+    <log_format>command</log_format>
+    <command>df -P</command>
+    <frequency>360</frequency>
+  </localfile>
+<localfile>
+    <log_format>full_command</log_format>
+    <command>netstat -tulpn | sed 's/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]\-]*\).*/\1 \2 == \3 == \4 \5/' | sort -k 4 -g | sed 's/ == \(.*\) ==/:\1/' | sed 1,2d</command>
+    <alias>netstat listening ports</alias>
+    <frequency>360</frequency>
+  </localfile>
+<localfile>
+    <log_format>full_command</log_format>
+    <command>last -n 20</command>
+    <frequency>360</frequency>
+  </localfile>
+<localfile>
+    <log_format>journald</log_format>
+    <location>journald</location>
+  </localfile>
+<localfile>
+    <log_format>syslog</log_format>
+    <location>/var/ossec/logs/active-responses.log</location>
+  </localfile>
+<localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/dpkg.log</location>
+  </localfile>
+<localfile>
+    <location>/var/ossec/logs/project05/correlation-events.jsonl</location>
+    <log_format>json</log_format>
+    <only-future-events>yes</only-future-events>
+  </localfile>
+<localfile>
+    <location>/var/ossec/logs/project05/vt-dashboard-synthetic.jsonl</location>
+    <log_format>json</log_format>
+    <only-future-events>yes</only-future-events>
+  </localfile>
+<remote>
+    <connection>secure</connection>
+    <port>1514</port>
+    <protocol>tcp</protocol>
+    <queue_size>131072</queue_size>
+  </remote>
+<global>
+    <jsonout_output>yes</jsonout_output>
+    <alerts_log>no</alerts_log>
+    <logall>no</logall>
+    <logall_json>no</logall_json>
+    <email_notification>no</email_notification>
+    <smtp_server>smtp.example.wazuh.com</smtp_server>
+    <email_from>wazuh@example.wazuh.com</email_from>
+    <email_to>recipient@example.wazuh.com</email_to>
+    <email_maxperhour>12</email_maxperhour>
+    <email_log_source>alerts.log</email_log_source>
+    <agents_disconnection_time>15m</agents_disconnection_time>
+    <agents_disconnection_alert_time>0</agents_disconnection_alert_time>
+    <update_check>yes</update_check>
+  </global>
+<global>
+    <white_list>127.0.0.1</white_list>
+    <white_list>^localhost.localdomain$</white_list>
+    <white_list>127.0.0.53</white_list>
+      <white_list>192.168.122.1</white_list>
+  </global>
+--- rule IDs in /var/ossec/etc/rules/*.xml ---
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:4:<rule id="100010"
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:12:<rule id="100011"
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:21:<rule id="100001"
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:33:<rule id="100002"
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:46:<rule id="100003"
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:57:<rule id="100004"
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:70:<rule id="100005"
+/var/ossec/etc/rules/02_web_attack_rules.xml:4:<rule id="100028"
+/var/ossec/etc/rules/02_web_attack_rules.xml:12:<rule id="100020"
+/var/ossec/etc/rules/02_web_attack_rules.xml:24:<rule id="100021"
+/var/ossec/etc/rules/02_web_attack_rules.xml:35:<rule id="100022"
+/var/ossec/etc/rules/02_web_attack_rules.xml:46:<rule id="100023"
+/var/ossec/etc/rules/02_web_attack_rules.xml:58:<rule id="100024"
+/var/ossec/etc/rules/02_web_attack_rules.xml:70:<rule id="100025"
+/var/ossec/etc/rules/02_web_attack_rules.xml:82:<rule id="100026"
+/var/ossec/etc/rules/02_web_attack_rules.xml:94:<rule id="100027"
+/var/ossec/etc/rules/02_web_attack_rules.xml:108:<rule id="100029"
+/var/ossec/etc/rules/03_fim_system_tampering_rules.xml:4:<rule id="100030"
+/var/ossec/etc/rules/03_fim_system_tampering_rules.xml:13:<rule id="100031"
+/var/ossec/etc/rules/03_fim_system_tampering_rules.xml:22:<rule id="100032"
+/var/ossec/etc/rules/03_fim_system_tampering_rules.xml:34:<rule id="100033"
+/var/ossec/etc/rules/03_fim_system_tampering_rules.xml:46:<rule id="100035"
+/var/ossec/etc/rules/03_fim_system_tampering_rules.xml:58:<rule id="100036"
+/var/ossec/etc/rules/03_fim_system_tampering_rules.xml:66:<rule id="100037"
+/var/ossec/etc/rules/03_fim_system_tampering_rules.xml:75:<rule id="100034"
+/var/ossec/etc/rules/03_fim_system_tampering_rules.xml:85:<rule id="100038"
+/var/ossec/etc/rules/04_linux_credential_access_rules.xml:3:<rule id="100040"
+/var/ossec/etc/rules/04_linux_credential_access_rules.xml:14:<rule id="100041"
+/var/ossec/etc/rules/04_linux_credential_access_rules.xml:24:<rule id="100042"
+/var/ossec/etc/rules/05_correlation_rules.xml:5:<rule id="100060"
+/var/ossec/etc/rules/05_host_isolation_test_rules.xml:2:<rule id="100061"
+/var/ossec/etc/rules/05_malware_rules.xml:4:<rule id="100051"
+/var/ossec/etc/rules/05_malware_rules.xml:12:<rule id="100052"
+/var/ossec/etc/rules/05_malware_rules.xml:20:<rule id="100053"
+/var/ossec/etc/rules/05_malware_rules.xml:28:<rule id="100050"
+/var/ossec/etc/rules/05_malware_rules.xml:36:<rule id="100054"
+/var/ossec/etc/rules/05_malware_rules.xml:44:<rule id="100055"
+/var/ossec/etc/rules/05_malware_rules.xml:51:<rule id="100056"
+/var/ossec/etc/rules/05_malware_rules.xml:58:<rule id="100057"
+/var/ossec/etc/rules/05_malware_rules.xml:65:<rule id="100058"
+/var/ossec/etc/rules/05_malware_rules.xml:76:<rule id="100059"
+/var/ossec/etc/rules/network_rules.xml:12:<rule id="100062"
+/var/ossec/etc/rules/network_rules.xml:37:<rule id="100063"
+/var/ossec/etc/rules/network_rules.xml:52:<rule id="100064"
+/var/ossec/etc/rules/network_rules.xml:66:<rule id="100065"
+/var/ossec/etc/rules/network_rules.xml:78:<rule id="100066"
+/var/ossec/etc/rules/network_rules.xml:90:<rule id="100067"
+/var/ossec/etc/rules/network_rules.xml:107:<rule id="100068"
+/var/ossec/etc/rules/network_rules.xml:119:<rule id="100070"
+/var/ossec/etc/rules/network_rules.xml:139:<rule id="100071"
+/var/ossec/etc/rules/network_rules.xml:166:<rule id="100069"
+--- ssh rules 100001-100005,100010,100011 ---
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-2-
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-3-  <!-- 100010: Trusted Fedora administrator -->
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:4:  <rule id="100010" level="3">
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-5-    <if_sid>5760</if_sid>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-6-    <srcip>192.168.122.1</srcip>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-7-    <description>Trusted IP: SSH authentication failure from $(srcip)</description>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-8-    <group>authentication_failed,trusted_source,</group>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-9-  </rule>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-10-
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-11-  <!-- 100011: Hidden SSH failure correlation anchor -->
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:12:  <rule id="100011" level="1">
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-13-    <if_sid>5760</if_sid>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-14-    <srcip negate="yes">192.168.122.1</srcip>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-15-    <options>no_log</options>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-16-    <description>SSH failed authentication correlation anchor</description>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-17-    <group>p01_ssh_failure_anchor,</group>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-18-  </rule>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-19-
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-20-  <!-- 100001: SSH Soft Detection - 3 failures / 120 seconds -->
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:21:  <rule id="100001" level="6" frequency="3" timeframe="120">
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-22-    <if_matched_sid>100011</if_matched_sid>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-23-    <same_srcip />
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-24-    <srcip negate="yes">192.168.122.1</srcip>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-25-    <description>SSH Soft Detection: Multiple authentication failures from $(srcip)</description>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-26-    <mitre>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-27-      <id>T1110.001</id>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-28-    </mitre>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-29-    <group>authentication_failed,ssh_brute_force,</group>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-30-  </rule>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-31-
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-32-  <!-- 100002: SSH Brute Force - 5 failures / 120 seconds -->
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:33:  <rule id="100002" level="10" frequency="4" timeframe="120">
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-34-    <if_matched_sid>100011</if_matched_sid>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-35-    <same_srcip />
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-36-    <same_user />
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-37-    <srcip negate="yes">192.168.122.1</srcip>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-38-    <description>SSH Brute Force: Confirmed attack from $(srcip)</description>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-39-    <mitre>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-40-      <id>T1110.001</id>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-41-    </mitre>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-42-    <group>authentication_failed,brute_force,ssh_brute_force,</group>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-43-  </rule>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-44-
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-45-  <!-- 100003: SSH Public Key Failure -->
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:46:  <rule id="100003" level="6">
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-47-    <if_sid>5716</if_sid>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-48-    <match>Failed publickey</match>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-49-    <description>SSH Public Key Authentication Failure from $(srcip)</description>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-50-    <mitre>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-51-      <id>T1110.001</id>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-52-    </mitre>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-53-    <group>authentication_failed,publickey_failure,ssh,</group>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-54-  </rule>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-55-
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-56-  <!-- 100004: SSH Password Spraying - 5 different users / 300 seconds -->
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:57:  <rule id="100004" level="10" frequency="5" timeframe="300">
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-58-    <if_matched_sid>100011</if_matched_sid>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-59-    <same_srcip />
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-60-    <different_user />
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-61-    <srcip negate="yes">192.168.122.1</srcip>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-62-    <description>SSH Password Spraying: Multiple accounts targeted from $(srcip)</description>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-63-    <mitre>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-64-      <id>T1110.003</id>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-65-    </mitre>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-66-    <group>authentication_failed,password_spraying,ssh,</group>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-67-  </rule>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-68-
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-69-<!-- 100005: Successful Login After Brute Force -->
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml:70:  <rule id="100005" level="14" frequency="2" timeframe="300">
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-71-    <if_group>authentication_success</if_group>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-72-    <if_matched_sid>100001</if_matched_sid>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-73-    <same_srcip />
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-74-    <same_user />
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-75-    <srcip negate="yes">192.168.122.1</srcip>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-76-    <description>CRITICAL: Successful SSH login after brute force from $(srcip)</description>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-77-    <mitre>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-78-      <id>T1110.001</id>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-79-      <id>T1078</id>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-80-      <id>T1021.004</id>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-81-    </mitre>
+/var/ossec/etc/rules/01_ssh_brute_force_rules.xml-82-    <group>authentication_success,brute_force,possible_compromise,</group>

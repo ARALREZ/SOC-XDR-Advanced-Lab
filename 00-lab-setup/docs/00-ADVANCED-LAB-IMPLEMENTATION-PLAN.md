@@ -4,7 +4,7 @@
 
 **Foundation repository:** [Wazuh-SOC-Lab](https://github.com/ARALREZ/Wazuh-SOC-Lab)
 
-**Document status:** IN PROGRESS — implementation partially verified live, **not accepted**  \n**Plan date:** 2026-12-09  \n**Reconciled:** 2026-12-25 (`P00-AGENT001-20261225T130454Z` read-only verification run; evidence under [../evidence/runs/P00-AGENT001-20261225T130454Z/](../evidence/runs/P00-AGENT001-20261225T130454Z/))  \n**Acceptance progress:** P00 checklist strict PASS **13/18 (72.2%)**, weighted **83.3%**; mandatory plan acceptance criteria (excluding optional AC-06/AC-09) strict PASS **4/10 (40.0%)**, weighted **50.0%** — see [checklist-status.md](checklist-status.md) and [acceptance-results.md](../evidence/runs/P00-AGENT001-20261225T130454Z/validation/acceptance-results.md)
+**Document status:** PARTIAL — NOT COMPLETE (virtual-lab mandatory criteria verified live; physical-server onboarding deferred per operator instruction; **not accepted**)  \n**Plan date:** 2026-12-09  \n**Reconciled:** 2026-12-26 (`P00-FINAL-20261226T093000Z` verification run; evidence under [../evidence/runs/P00-FINAL-20261226T093000Z/](../evidence/runs/P00-FINAL-20261226T093000Z/))  \n**Acceptance progress:** P00 checklist strict PASS **15/18 (83.3%)**, weighted **88.9%**; mandatory plan acceptance criteria (excluding optional AC-06/AC-09) **10/10 (100%)**; all 12 criteria **10/12 (83.3%)** with 2 optional `NOT RUN`; physical-server onboarding gate `DEFERRED / NOT VERIFIED` — see [checklist-status.md](checklist-status.md) and [acceptance-results.md](../evidence/runs/P00-FINAL-20261226T093000Z/validation/acceptance-results.md)
 
 **Scope:** Infrastructure, network observability, Wazuh integration, optional future Tracecat/SOAR workflows, operational reliability
 
@@ -47,7 +47,7 @@ The repositories have different responsibilities.
 
 ### Current version constraint
 
-The Foundation repository records Wazuh `4.14.10-1` (Manager, Indexer, Dashboard and Agent) and Filebeat `7.10.2-2` as its pinned platform baseline; live read-only checks on 2026-12-25 confirmed those versions and package holds on `my-server` and `my-agent` (`VERIFIED LIVE`). Older Advanced documents contained a Wazuh `4.9.2` and Suricata `7.0.3` entry; those values are historical and must not be used as an installation target. Foundation Project 06 (local working tree) records Zeek `9.0.2` and Suricata live `8.0.9` on `my-agent`; live checks on 2026-12-25 confirmed Suricata `8.0.9` active/enabled with fresh EVE, while Zeek `9.0.2` is `FAILED`/crashed with stale logs (Foundation P06-owned; not restarted). All of these are `DOCUMENTED FOUNDATION BASELINE` values except the rows explicitly marked `VERIFIED LIVE`. Do not upgrade or downgrade Wazuh merely to make two README files look consistent.
+The Foundation repository records Wazuh `4.14.10-1` (Manager, Indexer, Dashboard and Agent) and Filebeat `7.10.2-2` as its pinned platform baseline; live checks on 2026-12-26 confirmed those versions and package holds on `my-server` and `my-agent` (`VERIFIED LIVE`). Older Advanced documents contained a Wazuh `4.9.2` and Suricata `7.0.3` entry; those values are historical and must not be used as an installation target. Foundation Project 06 owns Zeek `9.0.2` and Suricata on `my-agent`; live checks on 2026-12-26 confirmed Suricata `8.0.9` active/enabled with fresh EVE, while Zeek `9.0.2` is `FAILED`/crashed with stale logs (not restarted). All of these are `DOCUMENTED FOUNDATION BASELINE` values except the rows explicitly marked `VERIFIED LIVE`. Do not upgrade or downgrade Wazuh merely to make two README files look consistent.
 
 ## 3. Lab host inventory and responsibilities
 
@@ -55,11 +55,12 @@ The addresses below are the currently recorded lab references, not a substitute 
 
 | Host | Recorded address | Main responsibility | Where work is performed |
 |---|---|---|---|
-| Fedora workstation / libvirt host | `192.168.200.56` on `wlp194s0` (`VERIFIED LIVE` 2026-12-25); prior recorded `172.16.62.231` is historical/unverified | Repository administration, VM/network administration, Wireshark/TShark, evidence review and operator workstation; `virbr0` `192.168.122.1/24` | Fedora terminal; local Git working copy |
-| VM gateway / trusted source observed by guests | `192.168.122.1` on Fedora `virbr0` | Libvirt default NAT gateway/host-side address observed from guests; not Fedora's management IP and not a separate physical host | Verified with `ip`, `virsh -c qemu:///system` and `ip route get` 2026-12-25 |
-| `my-server` | `192.168.122.178` | Ubuntu Server; existing Wazuh Manager, Indexer, Dashboard and API; separately, optional independent Tracecat/Temporal Docker Compose stack on `/opt/tracecat/docker-compose.yml` (`RUNNING — FUNCTIONALITY UNVERIFIED`; MCP failed; not a Wazuh dependency) | Manager terminal; inspect Compose projects read-only |
-| `my-agent` | `192.168.122.208` | Ubuntu endpoint; Wazuh Agent (Agent ID `001`), Foundation P06 Suricata active/fresh and Zeek crashed/stale; Auditd active | Agent terminal |
-| `kali` | `192.168.122.112` | Authorized test source, network diagnostics, controlled traffic generation and PCAP replay; internal state `UNVERIFIED`/`BLOCKED` (authenticated SSH attempt denied 2026-12-25; ping/TCP22 reachable from Fedora) | Kali terminal |
+| Fedora workstation / libvirt host | `192.168.200.56` on `wlp194s0` (`VERIFIED LIVE` 2026-12-26); prior recorded `172.16.62.231` is historical/unverified | Repository administration, VM/network administration, Wireshark/TShark, evidence review and operator workstation; `virbr0` `192.168.122.1/24` | Fedora terminal; local Git working copy |
+| VM gateway / trusted source observed by guests | `192.168.122.1` on Fedora `virbr0` | Libvirt default NAT gateway/host-side address observed from guests; not Fedora's management IP and not a separate physical host | Verified with `ip`, `virsh -c qemu:///system` and `ip route get` 2026-12-26 |
+| `my-server` (`Ubuntu-Server`) | `192.168.122.178` | Ubuntu 24.04.5; existing Wazuh Manager, Indexer, Dashboard and API; separately, optional independent Tracecat/Temporal Docker Compose stack on `/opt/tracecat/docker-compose.yml` (15 containers running, `RUNNING — FUNCTIONALITY UNVERIFIED`; MCP failed; not a Wazuh dependency) | Manager terminal; inspect Compose projects read-only |
+| `my-agent` (`ubuntu-desktop`) | `192.168.122.208` | Ubuntu 24.04.5 endpoint; Wazuh Agent (Agent ID `001`), Apache2 `*:80` and CUPS loopback; Foundation P06 Suricata active/fresh and Zeek crashed/stale; Auditd active | Agent terminal |
+| `kali` (`Kali`) | `192.168.122.112` | Kali Rolling 2026.4; authorized test source, network diagnostics, controlled traffic generation and PCAP replay; authenticated internal inventory `VERIFIED LIVE` 2026-12-26 (`mtr` absent; other tools present) | Kali terminal |
+| Physical server (intended SSH target) | Not onboarded | Intended primary SSH incident target in the new architecture | `DEFERRED / NOT VERIFIED` per operator instruction 2026-12-26; closeout gate |
 
 ### Host responsibilities
 
@@ -168,21 +169,24 @@ Do not create empty evidence directories merely to make the tree look complete. 
 
 ## 6. Implementation phases
 
-Phase results as of the 2026-12-25 read-only verification run (`PASS` only where the
-phase's expected evidence is retained and reviewed; optional/unrun work is never
-promoted to PASS). No installation or configuration change was made in that run.
+Phase results as of the 2026-12-26 verification run (`PASS` only where the phase's
+expected evidence is retained and reviewed; optional/unrun work is never promoted to
+PASS). The run made two reviewed additive changes with backups/rollback (network-health
+collector/localfile on `my-agent`; alert-only rule `100100` on `my-server`).
 
-| Phase | Status 2026-12-25 | Basis / remaining gap |
+| Phase | Status 2026-12-26 | Basis / remaining gap |
 |---|---|---|
-| 00.0 Discovery and safety baseline | **PARTIAL** | Fedora, `my-server`, `my-agent` OS/kernel/addresses/routes/time, package versions, services, Docker inventory, Suricata/Zeek state and Git status captured. Kali internal inventory blocked (SSH auth denied). |
-| 00.1 Network topology and route baseline | **PARTIAL** | Fedora `qemu:///system` NAT network, `virbr0`, `vnet7/9/10` mapping, interfaces/routes and reachability matrix verified; ping/TCP probes captured. Full traceroute/MTR/DNS baseline and bounded packet-capture visibility proof (`P00-AC-04`) NOT RUN. |
-| 00.2 Wazuh foundation verification | **PASS** | `VERIFIED LIVE` services/versions/holds, Agent `001` identity/connection, API loopback security, Filebeat output and one correlated real event (1 alert, 1 Indexer hit, no duplicate). Limitation: Dashboard authenticated visual UI login not performed. |
+| 00.0 Discovery and safety baseline | **PASS** (virtual lab) | Fedora, `my-server`, `my-agent` and Kali OS/kernel/addresses/routes/time, package versions, services, Docker inventory, Suricata/Zeek/Apache/CUPS/Auditd state and Git status verified live. Physical server deferred/unverified (separate closeout gate). |
+| 00.1 Network topology and route baseline | **PASS** (virtual lab) | Fedora `qemu:///system` NAT network, `virbr0`, dynamic `vnet0/1/2` mapping, interfaces/routes/reachability verified; ping/traceroute/MTR/DNS baseline from four vantage points; bounded packet-capture proof (`P00-AC-04`) with sanitized 7-packet PCAP and hash. |
+| 00.2 Wazuh foundation verification | **PASS** | `VERIFIED LIVE` services/versions/holds, Agent `001` identity/connection, API loopback security and failure paths, Filebeat output, post-change health and live network-health event (1 alert, 1 Indexer hit). Limitation: Dashboard authenticated visual UI login not performed. |
 | 00.3 Optional Tracecat/Wazuh integration | **NOT RUN** (`PLANNED`) | Optional extension; no integration accounts/secrets/workflows created or tested. |
-| 00.4 Network health telemetry | **NOT RUN** (`PLANNED`) | Schema/collector/ingestion not implemented or tested. |
+| 00.4 Network health telemetry | **PASS** | Versioned schema `1.0`, collector, additive Agent localfile; schema validation 0 errors; event `P00-NH-20261226T093700Z` traced to Manager rule `100100` and exactly one Indexer hit. |
 | 00.5 Operational workflows and notifications | **NOT RUN** (`PLANNED`) | Optional workflows not implemented/tested; `approved-response` disabled. |
-| 00.6 Backup, recovery and reliability | **PARTIAL** | Prior Compose backup recorded outside Git; policies/documentation retained; no new host change/backup in 2026-12-25 run; Advanced backup/restore test (`P00-AC-10`) NOT RUN; stale PID file auto-removed before run with no pre-deletion backup (documented gap); optional-stack Temporal error bursts/LiteLLM CPU noted. |
+| 00.6 Backup, recovery and reliability | **PARTIAL** | Exact on-host backups with SHA-256 and isolated restore/hash/XML/tar verification passed (`P00-AC-10`); post-change health verified; OSSEC log had pre-existing JSON-decoder error lines (filtered); not full DR/HA; single Manager/Indexer point of failure; optional-stack Temporal error bursts/LiteLLM CPU/5 missing healthchecks noted. |
 
 Change a phase to PASS only after its acceptance evidence is stored and reviewed.
+Physical-server onboarding remains `DEFERRED / NOT VERIFIED` and is required before
+overall Project 00 can be marked COMPLETE.
 
 ### Phase 00.0 — Discovery and safety baseline
 
@@ -385,46 +389,45 @@ A later project must not claim that a tool is installed merely because it appear
 
 ## 10. Current status and next action
 
-**Overall Project 00 status: IN PROGRESS — NOT ACCEPTED** (reconciled 2026-12-25).
+**Overall Project 00 status: PARTIAL — NOT COMPLETE / NOT ACCEPTED** (reconciled 2026-12-26).
 
-The 2026-12-25 read-only verification run confirmed Agent `001` had already
-auto-recovered before the session (stale `wazuh-agentd-1266.pid` cleaned up by
-`wazuh-control` during the 12:44 CET VM boot; `wazuh-agentd` PID `1276` connected);
-no manual repair was applied. It also proved live endpoint-to-Manager event delivery
-(one harmless failed SSH login for user `p00-001-evt-20261225T130637Z` → one
-Manager alert rule `5710`, alert ID `1798203999.1780893` → one Indexer hit, no
-duplicate), verified Wazuh Manager/Indexer/Dashboard/Filebeat/API health and package
-holds, and captured live Fedora, `my-server`, `my-agent` host/libvirt/exposure state.
-Sanitized evidence and `SHA256SUMS` are retained under
+The 2026-12-26 live run `P00-FINAL-20261226T093000Z` verified Fedora, `my-server`,
+`my-agent` and Kali; completed the route/DNS baseline and a bounded sanitized
+packet-capture proof; tested Wazuh API failure paths; implemented and traced a
+versioned network-health path (collector → additive Agent localfile → Manager
+alert-only rule `100100` → exactly one Indexer hit); and passed a hash-verified
+isolated backup/restore check. Evidence and `SHA256SUMS` are under
+[../evidence/runs/P00-FINAL-20261226T093000Z/](../evidence/runs/P00-FINAL-20261226T093000Z/);
+prior 2026-12-25 evidence remains at
 [../evidence/runs/P00-AGENT001-20261225T130454Z/](../evidence/runs/P00-AGENT001-20261225T130454Z/).
 
-Progress: P00 checklist strict PASS **13/18 = 72.2%** (weighted 83.3%; 4 PARTIAL,
-1 optional NOT RUN); mandatory acceptance criteria (P00-AC-01..10 excluding optional
-AC-06/AC-09) strict PASS **4/10 = 40.0%** (weighted 50.0%; 2 PARTIAL, 4 NOT RUN).
-Remaining mandatory gaps: Kali authenticated internal inventory (`BLOCKED`),
-traceroute/MTR/DNS route baseline completeness (`PARTIAL`), bounded packet-capture
-visibility proof (`NOT RUN`), failure-path test matrix (`NOT RUN`), network-health
-telemetry (`NOT RUN`), Advanced backup/restore test (`NOT RUN`). Optional extensions
-(Tracecat–Wazuh integration/workflows) are `PLANNED`/`NOT RUN` and not required for
-the Wazuh foundation; the optional stack is `RUNNING — FUNCTIONALITY UNVERIFIED`
-(MCP `FAILED`/`Issuer URL must be HTTPS`; LiteLLM high CPU; 5 worker containers
-lack healthchecks; Temporal error bursts observed; see [../STATUS.md](../STATUS.md)).
-The previous diagnostic credential exposure is recorded as open security finding
-S-01 with an approval-gated rotation proposal; no credentials were rotated.
-Zeek `9.0.2` remains crashed/stale under Foundation Project 06 ownership; not
-restarted. No host/firewall/Caddy/Wazuh/Docker/credential change was made.
+Progress: P00 checklist strict PASS **15/18 (83.3%)**, weighted **88.9%** (2 PARTIAL
+P00-09/P00-14, 1 optional `NOT RUN` P00-13); mandatory acceptance criteria
+(P00-AC-01..05, 07, 08, 10..12) **10/10 PASS (100%)**; all 12 criteria **10/12
+(83.3%)** with optional AC-06/AC-09 `NOT RUN`. Core Wazuh Foundation checklist subset
+`P00-02..06`, `P00-12`: **6/6 PASS**.
+
+Blocking gap: **physical-server onboarding is `DEFERRED / NOT VERIFIED`** per
+operator instruction (no inventory or enrollment collected); it is a required
+closeout gate and keeps overall Project 00 PARTIAL. Other recorded items:
+Project 01 README still names `my-agent` rather than the physical server as target
+(documented, not edited; ADV-01 not started); Active Response rule `100005` /
+`firewall-drop` reviewed read-only and not executed; optional Tracecat stack is
+`RUNNING — FUNCTIONALITY UNVERIFIED` with MCP failed/LiteLLM CPU/5 missing
+healthchecks; Zeek `9.0.2` crashed/stale (Foundation P06-owned, not restarted);
+credential exposure S-01 rotation proposal pending; `my-agent` Apache `*:80` and
+CUPS loopback exposed as documented; DNS behavior differs by vantage point.
 
 ### Immediate next action
 
-Approve and schedule the remaining Phase 00.0/00.1 baseline items: resolve
-authenticated read-only Kali access (or formally document it as unavailable for this
-cycle), complete traceroute/MTR/DNS route baseline from Fedora/Kali/Manager/Agent,
-and perform a separately approved bounded capture-point visibility test. In parallel,
-review the credential-rotation proposal and decide whether the optional
-Tracecat/Temporal stack is adopted. Only then implement network-health telemetry and
-the Advanced backup/restore test and revisit acceptance. Do not reinstall Wazuh,
-recreate Tracecat containers, rotate credentials or enable new Active Response
-without separate approval.
+When separately authorized, execute
+[physical-server/PHYSICAL-SERVER-ONBOARDING.md](physical-server/PHYSICAL-SERVER-ONBOARDING.md)
+to capture actual inventory, recovery, network, Manager connectivity, Agent enrollment
+and SSH telemetry evidence, then update Project 00 status. Reconcile the Project 01
+target-architecture discrepancy before starting ADV-01. Decide optional Tracecat
+adoption and credential rotation separately. Do not reinstall Wazuh, recreate
+Tracecat containers, rotate credentials or enable/execute Active Response without
+separate approval.
 
 See [../STATUS.md](../STATUS.md), [checklist-status.md](checklist-status.md),
 [security-review-2026-12-25.md](security-review-2026-12-25.md),
@@ -432,7 +435,7 @@ See [../STATUS.md](../STATUS.md), [checklist-status.md](checklist-status.md),
 [../architecture/network-architecture.md](../architecture/network-architecture.md),
 [infrastructure-verification.md](infrastructure-verification.md),
 [../inventory/hosts.md](../inventory/hosts.md) and
-[../evidence/runs/P00-AGENT001-20261225T130454Z/](../evidence/runs/P00-AGENT001-20261225T130454Z/)
+[../evidence/runs/P00-FINAL-20261226T093000Z/](../evidence/runs/P00-FINAL-20261226T093000Z/)
 for the reconciled baseline, proposals and verification evidence.
 
 ---

@@ -1,0 +1,4 @@
+schema_file=configs/network/network-health.schema.json
+event_file=validation/network-health-event.jsonl
+schema_validation_errors=0 required_fields=15 extra_fields=0
+validated_test_id=P00-NH-20261226T093700Z schema_version=1.0 timestamp_utc=2026-12-26T09:36:50Z

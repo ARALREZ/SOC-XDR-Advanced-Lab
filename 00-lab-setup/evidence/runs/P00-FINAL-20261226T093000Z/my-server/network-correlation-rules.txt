@@ -1,0 +1,203 @@
+<group name="local,suricata,p06,">
+
+  <!--
+    P06-100062
+    Suricata SID 1001001
+    Threshold: 8 TCP SYN packets / 30 seconds / source IP
+    Network behavior only, not proof of SSH authentication brute force.
+    Trusted infrastructure sources are excluded.
+    Active Response: DISABLED.
+  -->
+
+  <rule id="100062" level="7">
+
+    <if_sid>86601</if_sid>
+
+    <field name="alert.signature_id" type="pcre2">^1001001$</field>
+
+    <field name="proto" type="pcre2">(?i)^TCP$</field>
+
+    <field name="dest_port" type="pcre2">^22$</field>
+
+    <field name="src_ip" type="pcre2" negate="yes">^(?:192\.168\.122\.1|192\.168\.122\.178|192\.168\.122\.208)$</field>
+
+    <description>
+      Suricata detected SSH SYN burst (8 SYN/30s) from $(src_ip) to $(dest_ip).
+    </description>
+
+    <group>p06,suricata,ssh_syn_burst,network_recon,</group>
+
+  </rule>
+
+
+  <!-- P06-100063: ET SSH network scan.
+       Source SID 2001219, informational / medium confidence.
+       Alert only. -->
+
+  <rule id="100063" level="5">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id" type="pcre2">^2001219$</field>
+    <field name="proto" type="pcre2">(?i)^TCP$</field>
+    <field name="dest_port" type="pcre2">^22$</field>
+    <field name="src_ip" type="pcre2" negate="yes">^(?:192\.168\.122\.1|192\.168\.122\.178|192\.168\.122\.208)$</field>
+    <description>ET detected potential SSH network scan from $(src_ip) to $(dest_ip).</description>
+    <group>p06,suricata,ssh_scan,network_recon,</group>
+  </rule>
+
+  <!-- P06-100064: Suricata high-rate SSH activity.
+       Source SID 1001004, count 10 / 60 seconds / source IP.
+       Does not prove authentication brute force.
+       Trusted infrastructure excluded. Alert only. -->
+
+  <rule id="100064" level="6">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id" type="pcre2">^1001004$</field>
+    <field name="proto" type="pcre2">(?i)^TCP$</field>
+    <field name="dest_port" type="pcre2">^22$</field>
+    <field name="src_ip" type="pcre2" negate="yes">^(?:192\.168\.122\.1|192\.168\.122\.178|192\.168\.122\.208)$</field>
+    <description>Suricata detected high-rate SSH activity from $(src_ip) to $(dest_ip).</description>
+    <group>p06,suricata,ssh_activity_burst,network_recon,</group>
+  </rule>
+
+
+  <!-- P06-100065: Zeek DNS NXDOMAIN base event.
+       Internal correlation rule. No standalone alert. -->
+
+  <rule id="100065" level="1">
+    <decoded_as>json</decoded_as>
+    <field name="rcode_name" type="pcre2">^NXDOMAIN$</field>
+    <options>no_log</options>
+    <description>Zeek DNS NXDOMAIN event from $(id.orig_h) for $(query).</description>
+    <group>p06,zeek,dns,nxdomain,</group>
+  </rule>
+
+  <!-- P06-100066: DNS NXDOMAIN burst.
+       8 events within 120 seconds, same source IP.
+       Alert only. Active Response disabled. -->
+
+  <rule id="100066" level="8" frequency="8" timeframe="120" ignore="120">
+    <if_matched_sid>100065</if_matched_sid>
+    <same_field>id.orig_h</same_field>
+    <description>Zeek detected an NXDOMAIN burst from $(id.orig_h): 8 events within 120 seconds.</description>
+    <group>p06,zeek,dns,nxdomain_burst,</group>
+  </rule>
+
+  <!-- P06-100067: HTTP 404 base event.
+       GET requests to the monitored Agent.
+       Trusted infrastructure sources excluded.
+       Internal correlation rule. No standalone alert. -->
+
+  <rule id="100067" level="1">
+    <decoded_as>json</decoded_as>
+    <field name="status_code" type="pcre2">^404$</field>
+    <field name="method" type="pcre2">^GET$</field>
+    <field name="id.resp_h" type="pcre2">^192\.168\.122\.208$</field>
+    <field name="id.orig_h" type="pcre2" negate="yes">^(?:192\.168\.122\.1|192\.168\.122\.178|192\.168\.122\.208)$</field>
+    <options>no_log</options>
+    <description>Zeek HTTP 404 event from $(id.orig_h) to $(id.resp_h), URI $(uri).</description>
+    <group>p06,zeek,http,http_404,</group>
+  </rule>
+
+  <!-- P06-100068: HTTP 404 probing / enumeration.
+       8 HTTP GET 404 events within 120 seconds, same source IP, targeting
+       the monitored Agent, with at least two distinct URI values.
+       Wazuh different_field=uri is not an exact cardinality count of eight
+       unique URIs. Alert only. Active Response disabled. -->
+
+  <rule id="100068" level="9" frequency="8" timeframe="120" ignore="120">
+    <if_matched_sid>100067</if_matched_sid>
+    <same_field>id.orig_h</same_field>
+    <different_field>uri</different_field>
+    <description>Potential HTTP 404 enumeration: $(id.orig_h) generated 8 HTTP 404 events with differing URI values within 120 seconds against $(id.resp_h).</description>
+    <group>p06,zeek,http,http_enumeration,</group>
+  </rule>
+
+
+  <!-- P06-100070: Zeek SSH connection base event.
+       Internal correlation rule. No standalone alert. -->
+
+  <rule id="100070" level="1">
+    <decoded_as>json</decoded_as>
+
+    <field name="id.orig_h" type="pcre2">.+</field>
+    <field name="id.orig_p" type="pcre2">^[0-9]{1,5}$</field>
+    <field name="id.resp_h" type="pcre2">.+</field>
+    <field name="id.resp_p" type="pcre2">^22$</field>
+    <field name="id.orig_h" type="pcre2" negate="yes">^(?:192\.168\.122\.1|192\.168\.122\.178|192\.168\.122\.208)$</field>
+    <field name="proto" type="pcre2">(?i)^tcp$</field>
+    <field name="community_id" type="pcre2">^1:[A-Za-z0-9+/=]+$</field>
+
+    <options>no_log</options>
+
+    <description>Zeek SSH connection base event for cross-sensor correlation.</description>
+    <group>p06,zeek,ssh_connection,correlation_base,</group>
+  </rule>
+
+  <!-- P06-100071: Suricata SSH base event.
+       Internal correlation rule. No standalone alert. -->
+
+  <rule id="100071" level="1">
+    <if_sid>86600</if_sid>
+    <decoded_as>json</decoded_as>
+
+    <field name="event_type" type="pcre2">^ssh$</field>
+    <field name="src_ip" type="pcre2">.+</field>
+    <field name="src_port" type="pcre2">^[0-9]{1,5}$</field>
+    <field name="dest_ip" type="pcre2">.+</field>
+    <field name="dest_port" type="pcre2">^22$</field>
+    <field name="src_ip" type="pcre2" negate="yes">^(?:192\.168\.122\.1|192\.168\.122\.178|192\.168\.122\.208)$</field>
+    <field name="proto" type="pcre2">(?i)^tcp$</field>
+    <field name="community_id" type="pcre2">^1:[A-Za-z0-9+/=]+$</field>
+
+    <options>no_log</options>
+
+    <description>Suricata SSH protocol event base for cross-sensor correlation.</description>
+    <group>p06,suricata,ssh,correlation_base,</group>
+  </rule>
+
+
+
+
+  <!-- P06-100069: Zeek + Suricata SSH cross-sensor correlation.
+       Live processing order is Suricata (100071) first, then Zeek (100070) conn.log.
+       Requires identical Community ID within 120 seconds.
+       Alert only. Active Response disabled. -->
+
+  <rule id="100069" level="5" frequency="2" timeframe="120">
+
+    <if_sid>100070</if_sid>
+    <if_matched_sid>100071</if_matched_sid>
+
+    <same_field>community_id</same_field>
+
+    <description>Cross-sensor correlation: Zeek and Suricata observed the same SSH flow. Community ID: $(community_id).</description>
+
+    <group>p06,cross_sensor,zeek,suricata,ssh_correlation,</group>
+
+  </rule>
+
+
+
+</group>
+
+===05_correlation===
+<group name="local,project05,">
+  <!-- Project 05: correlated FIM + YARA + VirusTotal evidence.
+       Alert-only: decision=manual_review, response_eligible=false.
+       Never attach an Active Response to rule 100060. -->
+  <rule id="100060" level="12">
+    <decoded_as>json</decoded_as>
+    <location>correlation-events.jsonl$</location>
+    <field name="project">^wazuh-soc-lab-project05$</field>
+    <field name="event_type">^correlation_incident$</field>
+    <field name="decision">^manual_review$</field>
+    <field name="response_eligible">^false$</field>
+    <field name="response_action">^none$</field>
+    <field name="agent_id">^001$</field>
+    <field name="yara_classification" type="pcre2">^(test_only|malware|ransomware|trojan|worm|rootkit)$</field>
+    <field name="yara_confidence">^high$</field>
+    <field name="vt_positives" type="pcre2">^(?:[5-9]|[1-9][0-9]+)$</field>
+    <description>Project 05 CORRELATION: Correlated FIM/YARA/VirusTotal evidence for $(file_path) (SHA-256 $(sha256), YARA $(yara_classification), test_only=$(test_only)). Manual analyst review required; no automatic response.</description>
+    <group>project05,correlation,manual_review,</group>
+  </rule>
+</group>

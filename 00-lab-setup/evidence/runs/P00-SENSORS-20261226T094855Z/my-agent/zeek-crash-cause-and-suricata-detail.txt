@@ -1,0 +1,60 @@
+=== Zeek crash cause and Suricata alert detail (read-only) 2026-12-26T09:49:30+00:00 ===
+--- zeek crash diag Dec 23 ---
+
+No core file found.
+
+Zeek 9.0.2
+Linux 7.0.0-44-generic
+
+Zeek plugins: (none found)
+
+==== No reporter.log
+
+==== stderr.log
+listening on enp1s0
+
+
+==== stdout.log
+max memory size             (kbytes, -m) unlimited
+data seg size               (kbytes, -d) unlimited
+virtual memory              (kbytes, -v) unlimited
+core file size              (blocks, -c) unlimited
+
+==== .cmdline
+-i enp1s0 -U .status -p zeekctl -p zeekctl-live -p standalone -p local -p zeek policy/frameworks/cluster/backend/zeromq local.zeek zeekctl zeekctl/standalone zeekctl/auto --no-checksums
+
+==== .env_vars
+PATH=/opt/zeek/bin:/opt/zeek/share/zeekctl/scripts:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+ZEEKPATH=/opt/zeek/spool/installed-scripts-do-not-touch/site::/opt/zeek/spool/installed-scripts-do-not-touch/auto:/opt/zeek/share/zeek:/opt/zeek/share/zeek/policy:/opt/zeek/share/zeek/site:/opt/zeek/share/zeek/builtin-plugins
+CLUSTER_NODE=
+
+==== .status
+RUNNING [run_loop]
+
+==== No prof.log
+
+==== No packet_filter.log
+
+==== No loaded_scripts.log
+--- zeek state ---
+### /opt/zeek/spool/zeek/.status
+RUNNING [run_loop]
+
+### /opt/zeek/spool/zeek/.pid
+6078
+
+### /opt/zeek/spool/zeek/.startup
+1798047242
+Wed Dec 23 06:34:02 PM CET 2026
+26-12-23_18.34.02
+
+### /opt/zeek/spool/zeek/.cmdline
+-i enp1s0 -U .status -p zeekctl -p zeekctl-live -p standalone -p local -p zeek policy/frameworks/cluster/backend/zeromq local.zeek zeekctl zeekctl/standalone zeekctl/auto --no-checksums
+
+--- dmesg recent oom/segfault/zeek (last 200) ---
+[    7.003909] systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+--- zeek crash post-terminate backtrace files head ---
+22:-i enp1s0 -U .status -p zeekctl -p zeekctl-live -p standalone -p local -p zeek policy/frameworks/cluster/backend/zeromq local.zeek zeekctl zeekctl/standalone zeekctl/auto --no-checksums
+--- Suricata sample alert JSON (sanitized selected fields) ---
+{"alert": {"action": "allowed", "category": "Generic Protocol Command Decode", "gid": 1, "rev": 1, "severity": 3, "signature": "SURICATA Ethertype unknown", "signature_id": 2200121}, "event_type": "alert", "in_iface": "enp1s0", "pkt_src": "wire/pcap", "timestamp": "2026-12-26T10:49:29.721988+0100"}
+--- Suricata stats latest counters (selected) ---

@@ -1,0 +1,3 @@
+=== Manager recent sensor alerts (last 60 min) 2026-12-26T09:49:50+00:00 ===
+total_sensor_alerts_last60m 816 first 2026-12-26T09:23:19.439+0000 last 2026-12-26T09:49:48.824+0000
+  ('86601', '/var/log/suricata/eve.json') 816

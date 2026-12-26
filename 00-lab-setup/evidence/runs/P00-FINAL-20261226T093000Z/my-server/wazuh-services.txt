@@ -1,0 +1,56 @@
+=== my-server Wazuh services 2026-12-26T09:32:14+00:00 ===
+wazuh-manager active=active
+wazuh-manager enabled=enabled
+wazuh-indexer active=active
+wazuh-indexer enabled=enabled
+wazuh-dashboard active=active
+wazuh-dashboard enabled=enabled
+filebeat active=active
+filebeat enabled=enabled
+--- versions ---
+  
+  
+  
+  
+--- holds ---
+filebeat
+wazuh-dashboard
+wazuh-indexer
+wazuh-manager
+--- listeners ---
+State  Recv-Q Send-Q      Local Address:Port  Peer Address:PortProcess                                                 
+LISTEN 0      4096              0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=20058,fd=3),("systemd",pid=1,fd=92))
+LISTEN 0      511               0.0.0.0:443        0.0.0.0:*    users:(("node",pid=745,fd=19))                         
+LISTEN 0      128               0.0.0.0:1515       0.0.0.0:*    users:(("wazuh-authd",pid=3224,fd=6))                  
+LISTEN 0      128               0.0.0.0:1514       0.0.0.0:*    users:(("wazuh-remoted",pid=3621,fd=4))                
+LISTEN 0      2048            127.0.0.1:55000      0.0.0.0:*    users:(("python3",pid=3009,fd=47))                     
+LISTEN 0      4096        127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=636,fd=15))              
+LISTEN 0      4096           127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=636,fd=17))              
+LISTEN 0      4096            127.0.0.1:35881      0.0.0.0:*    users:(("containerd",pid=765,fd=12))                   
+LISTEN 0      4096              0.0.0.0:8080       0.0.0.0:*    users:(("docker-proxy",pid=2686,fd=7))                 
+LISTEN 0      4096                 [::]:22            [::]:*    users:(("sshd",pid=20058,fd=4),("systemd",pid=1,fd=93))
+LISTEN 0      4096   [::ffff:127.0.0.1]:9200             *:*    users:(("java",pid=915,fd=622))                        
+LISTEN 0      4096   [::ffff:127.0.0.1]:9300             *:*    users:(("java",pid=915,fd=620))                        
+--- agent_control -lc ---
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: my-server (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: my-agent, IP: any, Active
+
+--- agent_control -i 001 ---
+
+Wazuh agent_control. Agent information:
+   Agent ID:   001
+   Agent Name: my-agent
+   IP address: any
+   Status:     Active
+
+   Operating system:    Linux |my-agent |7.0.0-44-generic |#44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 |x86_64
+   Client version:      Wazuh v4.14.10
+   Configuration hash:  ab73af41699f13fdd81903b5f23d8d00
+   Shared file hash:    c8041f36ed7688dea0ab6ab17b2c94a2
+   Last keep alive:     1798277522
+
+   Syscheck last started at:  Sat Dec 26 09:22:43 2026
+   Syscheck last ended at:    Sat Dec 26 09:23:08 2026
+

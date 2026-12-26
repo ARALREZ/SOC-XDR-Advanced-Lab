@@ -1,0 +1,9 @@
+=== Sensor rate detail 2026-12-26T09:49:49+00:00 ===
+window_records 1169 alerts 739
+alert_first_ts 2026-12-26T10:25:57.738675+0100 alert_last_ts 2026-12-26T10:49:48.657818+0100
+top_signatures [((2200121, 'SURICATA Ethertype unknown'), 716), ((1001004, 'CUSTOM SSH: High rate of SSH connections'), 10), ((2100366, 'GPL ICMP PING *NIX'), 8), ((2001219, 'ET SCAN Potential SSH Scan'), 5)]
+alerts_involving_port22 15
+top_src_ip [(None, 716), ('192.168.122.1', 18), ('192.168.122.112', 3), ('192.168.122.178', 2)]
+--- last stats.log line keys ---
+tail_lines 528
+flow.memuse                                                  | Total                     | 7154304

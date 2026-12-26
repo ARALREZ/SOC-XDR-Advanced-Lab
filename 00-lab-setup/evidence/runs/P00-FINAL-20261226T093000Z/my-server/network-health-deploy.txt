@@ -1,0 +1,40 @@
+=== my-server network-health rule deployment backup+change 2026-12-26T09:36:10+00:00 ===
+rules_backup_path=/var/backups/p00-final-20261226T093000Z/my-server/manager-rules-before-network-health.tar.gz
+rules_backup_sha256=7b24bbf4afd46a9fb17c8b61eab5871c050cc020b13c1f99c7bb5413063fbb20
+rule_file_sha256=e0505acf93a1a2dc96d8de0f6ef8dc800fd037072fc1ec1504664fc928c467f6
+xml_validation=ok rule_ids=100100
+rule_100100_duplicates=1
+--- restart wazuh-manager ---
+wazuh-manager active=active
+wazuh-indexer active=active
+wazuh-dashboard active=active
+filebeat active=active
+--- agent_control ---
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: my-server (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: my-agent, IP: any, Active
+
+--- ossec.log rule load errors / recent ---
+2026/12/26 09:36:38 wazuh-analysisd[32473] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:36:38 wazuh-analysisd[32473] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:36:38 wazuh-analysisd[32473] state.c:283 at w_analysisd_write_state(): DEBUG: Updating state file.
+2026/12/26 09:36:40 wazuh-analysisd[32473] json_decoder.c:424 at JSON_Decoder_Exec(): DEBUG: Decoding JSON: '{"timestamp":"2026-12-26T10:36:3'
+2026/12/26 09:36:40 sca: INFO: Evaluation finished for policy '/var/ossec/ruleset/sca/cis_ubuntu24-04.yml'
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:222 at DecodeSCA(): DEBUG: Got summary event: '{"type":"summary","scan_id":1746913700,"name":"CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0.","policy_id":"cis_ubuntu24-04","file":"cis_ubuntu24-04.yml","description":"This document provides prescriptive guidance for establishing a secure configuration posture for Ubuntu Linux 24.04 LTS based on CIS benchmark for Ubuntu Linux 24.04 LTS.","references":"https://www.cisecurity.org/cis-benchmarks/","passed":119,"failed":118,"invalid":42,"total_checks":279,"score":50.2109718322754,"start_time":1798277793,"end_time":1798277797,"hash":"7cd29347b53a198fafcbab94f90e69cc45421e8d75479997385ab12af1154c6c","hash_file":"b796f6e2bad9a8b15dad9bdfc27450ab40ca471e5ce8d2fd821e506bd6c7c182","first_scan":1}'
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:1064 at HandleScanInfo(): DEBUG: Retrieving sha256 hash for policy id: cis_ubuntu24-04
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:322 at FindScanInfo(): DEBUG: Find scan information for policy id: cis_ubuntu24-04
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:646 at SaveScanInfo(): DEBUG: Saving scan info for policy id 'cis_ubuntu24-04', agent id '000'
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:437 at FindPolicyInfo(): DEBUG: Find policies IDs for policy 'cis_ubuntu24-04', agent id '000'
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:473 at FindPolicySHA256(): DEBUG: Find sha256 for policy 'cis_ubuntu24-04', agent id '000'
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:360 at FindCheckResults(): DEBUG: Find check results for policy id: cis_ubuntu24-04
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:1195 at HandleScanInfo(): DEBUG: Scan result integrity failed for policy 'cis_ubuntu24-04'. Hash from DB: '0c003c2f2dc6b54843182f2d1e68919fb60540a0bcf4c64523f21de5bd41d221', hash from summary: '7cd29347b53a198fafcbab94f90e69cc45421e8d75479997385ab12af1154c6c'. Requesting DB dump.
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:1826 at PushDumpRequest(): DEBUG: Requesting dump for policy: cis_ubuntu24-04
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:116 at RequestDBThread(): DEBUG: Database dump request for agent: 000
+2026/12/26 09:36:40 wazuh-analysisd[32473] mq_op.c:52 at StartMQWithSpecificOwnerAndPerms(): DEBUG: Connected succesfully to 'queue/alerts/cfgaq' after 0 attempts
+2026/12/26 09:36:40 wazuh-analysisd[32473] mq_op.c:53 at StartMQWithSpecificOwnerAndPerms(): DEBUG: (unix_domain) Maximum send buffer set to: '212992'.
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:236 at DecodeSCA(): DEBUG: Got policies event: '{"type":"policies","policies":["cis_ubuntu24-04"]}'
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:1488 at HandlePoliciesInfo(): DEBUG: Checking policy JSON fields.
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:1497 at HandlePoliciesInfo(): DEBUG: Retrieving policies from database.
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:399 at FindPoliciesIds(): DEBUG: Find policies IDs for agent id: 000
+2026/12/26 09:36:40 wazuh-analysisd[32473] security_configuration_assessment.c:1516 at HandlePoliciesInfo(): DEBUG: Comparing policy: 'cis_ubuntu24-04' 'cis_ubuntu24-04'

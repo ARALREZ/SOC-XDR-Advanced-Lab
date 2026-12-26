@@ -1,0 +1,28 @@
+=== AC-04 packet visibility test 2026-12-26T09:40:36+00:00 ===
+Vantage: my-agent network capture via Linux cooked v1 (-i any -y LINUX_SLL). Traffic arrives via my-agent's only non-loopback interface enp1s0.
+Sanitization: source link-layer address bytes in the SLL header zeroed in the retained PCAP; original capture not retained.
+Filter: host 192.168.122.112 and host 192.168.122.208 and tcp port 22 ; duration: 10s timeout ; flow: Kali 192.168.122.112 -> my-agent 192.168.122.208:22 one TCP connect (nc -vz)
+--- harmless flow from Kali at 2026-12-26T09:40:38+00:00 ---
+my-agent [192.168.122.208] 22 (ssh) open
+--- capture stderr ---
+tcpdump: data link type LINUX_SLL
+tcpdump: listening on any, link-type LINUX_SLL (Linux cooked v1), snapshot length 262144 bytes
+7 packets captured
+7 packets received by filter
+0 packets dropped by kernel
+--- pcap verification (tcpdump -nn -r on Fedora) ---
+reading from file /home/aralrez/Projects/SOC-XDR-Advanced-Lab/00-lab-setup/evidence/runs/P00-FINAL-20261226T093000Z/validation/packet-visibility-my-agent.pcap, link-type LINUX_SLL (Linux cooked v1), snapshot length 262144
+10:40:39.441522 IP 192.168.122.112.47874 > 192.168.122.208.22: Flags [S], seq 2861739126, win 64240, options [mss 1460,sackOK,TS val 1191987818 ecr 0,nop,wscale 9], length 0
+10:40:39.441629 IP 192.168.122.208.22 > 192.168.122.112.47874: Flags [S.], seq 3393748288, ack 2861739127, win 65160, options [mss 1460,sackOK,TS val 1602476822 ecr 1191987818,nop,wscale 10], length 0
+10:40:39.441960 IP 192.168.122.112.47874 > 192.168.122.208.22: Flags [.], ack 1, win 126, options [nop,nop,TS val 1191987818 ecr 1602476822], length 0
+10:40:39.442747 IP 192.168.122.112.47874 > 192.168.122.208.22: Flags [F.], seq 1, ack 1, win 126, options [nop,nop,TS val 1191987819 ecr 1602476822], length 0
+10:40:39.442992 IP 192.168.122.208.22 > 192.168.122.112.47874: Flags [.], ack 2, win 64, options [nop,nop,TS val 1602476824 ecr 1191987819], length 0
+10:40:39.460222 IP 192.168.122.208.22 > 192.168.122.112.47874: Flags [P.], seq 1:44, ack 2, win 64, options [nop,nop,TS val 1602476841 ecr 1191987819], length 43: SSH: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+10:40:39.460601 IP 192.168.122.112.47874 > 192.168.122.208.22: Flags [R], seq 2861739128, win 0, length 0
+--- link-layer check (-e header output; sanitized SLL address, no hardware MAC) ---
+reading from file /home/aralrez/Projects/SOC-XDR-Advanced-Lab/00-lab-setup/evidence/runs/P00-FINAL-20261226T093000Z/validation/packet-visibility-my-agent.pcap, link-type LINUX_SLL (Linux cooked v1), snapshot length 262144
+10:40:39.441522  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 76: 192.168.122.112.47874 > 192.168.122.208.22: Flags [S], seq 2861739126, win 64240, options [mss 1460,sackOK,TS val 1191987818 ecr 0,nop,wscale 9], length 0
+10:40:39.441629 Out 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 76: 192.168.122.208.22 > 192.168.122.112.47874: Flags [S.], seq 3393748288, ack 2861739127, win 65160, options [mss 1460,sackOK,TS val 1602476822 ecr 1191987818,nop,wscale 10], length 0
+--- pcap file info ---
+-rw-r--r--. 1 aralrez aralrez 659 Dec 26 10:41 /home/aralrez/Projects/SOC-XDR-Advanced-Lab/00-lab-setup/evidence/runs/P00-FINAL-20261226T093000Z/validation/packet-visibility-my-agent.pcap
+380a2284093aa6136ec5d9fe22e5ea49936955cd6534df85d6546f26c079cdbd  /home/aralrez/Projects/SOC-XDR-Advanced-Lab/00-lab-setup/evidence/runs/P00-FINAL-20261226T093000Z/validation/packet-visibility-my-agent.pcap

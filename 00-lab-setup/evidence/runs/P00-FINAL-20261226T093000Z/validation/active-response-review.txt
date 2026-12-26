@@ -1,0 +1,50 @@
+=== Project 01 Active Response applicability review 2026-12-26T09:37:34+00:00 ===
+--- live Manager blocks (command + active-response) ---
+<command>
+    <name>firewall-drop</name>
+    <executable>firewall-drop</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+<active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>100002,100004</rules_id>
+    <timeout>600</timeout>
+  </active-response>
+<active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>100005</rules_id>
+    <timeout>600</timeout>
+  </active-response>
+<active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>100026,100027</rules_id>
+    <timeout>600</timeout>
+  </active-response>
+<active-response>
+    <disabled>yes</disabled>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>100068</rules_id>
+    <timeout>45</timeout>
+  </active-response>
+--- my-agent firewall backend/tooling (captured earlier in sensors-logs-firewall.txt; read-only) ---
+iptables v1.8.10 (nf_tables)
+nftables v1.0.9 (Old Doc Yak #3)
+/usr/sbin/iptables
+/usr/sbin/nft
+/usr/sbin/ufw
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+nft_lines=0
+--- interpretation ---
+Rule 100005 uses command=firewall-drop, location=local, timeout=600, disabled=no, with no agent_id restriction.
+firewall-drop binary (ELF) uses iptables; my-agent has iptables v1.8.10 (nf_tables), default ACCEPT, 0 nft lines.
+A new physical server is NOT onboarded/verified; if enrolled, location=local would target the triggering agent, but its firewall backend/console recovery/rollback are unverified.
+Active Response NOT executed during Project 00; add/DROP/blocked/delete/recovery belongs to separately authorized ADV-01.

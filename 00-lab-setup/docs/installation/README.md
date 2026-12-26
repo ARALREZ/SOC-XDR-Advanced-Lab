@@ -1,10 +1,11 @@
 # Installation and Upgrade References — Project 00
 
-**Reconciled:** 2026-12-25
+**Reconciled:** 2026-12-26
 
 **Status:** pointer only — no Advanced installation instructions are maintained here.
-The 2026-12-25 read-only verification run confirmed the live pinned platform baseline
-(Wazuh Manager/Indexer/Dashboard/Agent `4.14.10-1` and Filebeat `7.10.2-2`, all held)
+The 2026-12-26 live verification run re-confirmed the pinned platform baseline
+(Wazuh Manager/Indexer/Dashboard/Agent `4.14.10-1` and Filebeat `7.10.2-2`, all held;
+see [../../evidence/runs/P00-FINAL-20261226T093000Z/](../../evidence/runs/P00-FINAL-20261226T093000Z/))
 and confirmed optional Tracecat/Temporal containers are present/running on `my-server`
 with core health passing (`RUNNING — FUNCTIONALITY UNVERIFIED`; MCP failed; not a
 Wazuh dependency). No installation or upgrade is proposed here.

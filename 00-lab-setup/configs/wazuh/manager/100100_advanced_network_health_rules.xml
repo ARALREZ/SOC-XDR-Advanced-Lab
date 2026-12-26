@@ -1,0 +1,19 @@
+<group name="local,advanced,network_health,">
+
+  <!-- Project 00 (Advanced): network-health telemetry event v1.0.
+       Alert-only; no Active Response mapping. Rule ID 100100 allocated above the
+       existing Foundation/Advanced custom range 100001-100071 after live inspection. -->
+  <rule id="100100" level="5">
+    <decoded_as>json</decoded_as>
+    <location>network-health.jsonl$</location>
+    <field name="event_type">^network_health$</field>
+    <field name="schema_version">^1\.0$</field>
+    <field name="project">^soc-xdr-advanced-lab$</field>
+    <field name="test_id" type="pcre2">^P00-NH-[A-Za-z0-9-]+$</field>
+    <field name="source_host">^\S+$</field>
+    <field name="destination">^\S+$</field>
+    <description>Advanced network-health event: $(source_host) -> $(destination) reachable=$(reachable) rtt_ms=$(ping.rtt_ms) test=$(test_id)</description>
+    <group>advanced,network_health,project00,</group>
+  </rule>
+
+</group>

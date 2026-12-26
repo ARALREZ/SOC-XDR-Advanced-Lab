@@ -1,0 +1,12 @@
+=== my-server sensor alert/Wazuh visibility check 2026-12-26T09:49:13+00:00 ===
+--- Wazuh services ---
+wazuh-manager active=active
+wazuh-indexer active=active
+wazuh-dashboard active=active
+filebeat active=active
+--- recent local alerts for suricata/zeek rules (alerts.json, last 300 lines, sanitized counts) ---
+recent_window_sensor_rule_counts:
+  ('86601', '/var/log/suricata/eve.json') 796 last= ('2026-12-26T09:49:12.524+0000', 'Suricata: Alert - SURICATA Ethertype unknown', 'my-agent')
+--- Wazuh agent localfile logcollector errors mentioning missing/stale files ---
+2026/12/26 09:49:12 wazuh-remoted[32657] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:/var/log/suricata/eve.json:{"timestamp":"2026-12-26T10:49:11.739955+0100","in_iface":"enp1s0","event_type":"alert","pkt_src":"wire/pcap","alert":{"action":"allowed","gid":1,"signature_id":2200121,"rev":1,"signature":"SURICATA Ethertype unknown","category":"Generic Protocol Command Decode","severity":3}}
+2026/12/26 09:49:12 wazuh-remoted[32657] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:/var/log/suricata/eve.json:{"timestamp":"2026-12-26T10:49:12.655703+0100","flow_id":228324705815753,"in_iface":"enp1s0","event_type":"ssh","src_ip":"192.168.122.1","src_port":55650,"dest_ip":"192.168.122.208","dest_port":22,"proto":"TCP","ip_v":4,"pkt_src":"wire/pcap","community_id":"1:BwIdy++a3OLZAGM7T3GF6lAV6Qc=","ssh":{"client":{"proto_version":"2.0","software_version":"OpenSSH_10.6"},"server":{"proto_version":"2.0","software_version":"OpenSSH_9.6p1"}}}

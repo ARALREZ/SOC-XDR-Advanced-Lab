@@ -1,0 +1,82 @@
+=== my-agent identity/network/time 2026-12-26T09:33:07+00:00 ===
+ Static hostname: my-agent
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: <REDACTED>
+         Boot ID: <REDACTED>
+  Virtualization: kvm
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 7.0.0-44-generic
+    Architecture: x86-64
+ Hardware Vendor: <REDACTED>
+  Hardware Model: <REDACTED>
+Firmware Version: <REDACTED>
+   Firmware Date: Tue 2026-11-17
+    Firmware Age: 1month 1w 1d
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+Linux my-agent 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+ 10:33:07 up 10 min,  3 users,  load average: 0.00, 0.07, 0.07
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       1.4Gi       3.9Gi        29Mi       2.7Gi       6.3Gi
+Swap:          4.0Gi          0B       4.0Gi
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vda2      ext4   78G   14G   60G  19% /
+--- time ---
+2026-12-26T09:33:07+00:00
+               Local time: Sat 2026-12-26 10:33:08 CET
+           Universal time: Sat 2026-12-26 09:33:08 UTC
+                 RTC time: Sat 2026-12-26 09:33:07
+                Time zone: Europe/Warsaw (CET, +0100)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+--- links ---
+lo               UNKNOWN        <MAC-REDACTED> <LOOPBACK,UP,LOWER_UP> 
+enp1s0           UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+--- addrs ---
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp1s0           UP             192.168.122.208/24 <IPV6-LINKLOCAL-REDACTED>/64 
+--- routes ---
+default via 192.168.122.1 dev enp1s0 proto dhcp src 192.168.122.208 metric 100 
+192.168.122.0/24 dev enp1s0 proto kernel scope link src 192.168.122.208 metric 100 
+--- route gets ---
+192.168.122.178 dev enp1s0 src 192.168.122.208 uid 0 
+    cache 
+192.168.122.112 dev enp1s0 src 192.168.122.208 uid 0 
+    cache 
+--- resolv ---
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .

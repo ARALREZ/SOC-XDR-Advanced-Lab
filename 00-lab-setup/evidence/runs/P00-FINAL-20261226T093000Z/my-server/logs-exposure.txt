@@ -1,0 +1,112 @@
+=== my-server logs / events / exposure 2026-12-26T09:32:43+00:00 ===
+--- ossec.log tail 50 ---
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] json_decoder.c:220 at fillData(): ERROR: Too many fields for JSON decoder.
+2026/12/26 09:32:37 wazuh-analysisd[3504] state.c:283 at w_analysisd_write_state(): DEBUG: Updating state file.
+2026/12/26 09:32:39 wazuh-analysisd[3504] json_decoder.c:424 at JSON_Decoder_Exec(): DEBUG: Decoding JSON: '{"timestamp":"2026-12-26T10:32:3'
+2026/12/26 09:32:39 wazuh-remoted[3599] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:/var/log/suricata/eve.json:{"timestamp":"2026-12-26T10:32:37.865304+0100","in_iface":"enp1s0","event_type":"alert","pkt_src":"wire/pcap","alert":{"action":"allowed","gid":1,"signature_id":2200121,"rev":1,"signature":"SURICATA Ethertype unknown","category":"Generic Protocol Command Decode","severity":3}}
+2026/12/26 09:32:41 wazuh-remoted[3599] secure.c:511 at rem_keyupdate_main(): DEBUG: Checking for keys file changes.
+2026/12/26 09:32:41 wazuh-remoted[3599] secure.c:1047 at router_message_forward(): DEBUG: 001 message not recognized 1:/var/log/suricata/eve.json:{"timestamp":"2026-12-26T10:32:39.843900+0100","in_iface":"enp1s0","event_type":"alert","pkt_src":"wire/pcap","alert":{"action":"allowed","gid":1,"signature_id":2200121,"rev":1,"signature":"SURICATA Ethertype unknown","category":"Generic Protocol Command Decode","severity":3}}
+2026/12/26 09:32:41 wazuh-analysisd[3504] json_decoder.c:424 at JSON_Decoder_Exec(): DEBUG: Decoding JSON: '{"timestamp":"2026-12-26T10:32:3'
+2026/12/26 09:32:41 wazuh-remoted[3599] manager.c:921 at c_files(): DEBUG: Updating shared files.
+2026/12/26 09:32:41 wazuh-remoted[3599] manager.c:943 at c_files(): DEBUG: End updating shared files.
+2026/12/26 09:32:41 wazuh-remoted[3599] state.c:159 at rem_write_state(): DEBUG: Updating state file.
+2026/12/26 09:32:42 wazuh-remoted[3599] secure.c:846 at HandleSecureMessage(): DEBUG: TCP socket 26 already in keystore. Updating...
+2026/12/26 09:32:42 wazuh-remoted[3599] manager.c:490 at save_controlmsg(): DEBUG: save_controlmsg(): inserting 'Linux |my-agent |7.0.0-44-generic |#44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 |x86_64 [Ubuntu|ubuntu: 24.04.5 LTS (Noble Numbat)] - Wazuh v4.14.10 / ab73af41699f13fdd81903b5f23d8d00
+c8041f36ed7688dea0ab6ab17b2c94a2 merged.mg
+#"_agent_ip":192.168.122.208
+'
+2026/12/26 09:32:42 wazuh-remoted[3599] manager.c:1572 at lookfor_agent_group(): DEBUG: Agent '001' group is 'default'
+2026/12/26 09:32:42 wazuh-analysisd[3504] state.c:283 at w_analysisd_write_state(): DEBUG: Updating state file.
+--- alerts.json tail 3 ---
+{"timestamp":"2026-12-26T09:32:37.563+0000","rule":{"level":3,"description":"Suricata: Alert - SURICATA Ethertype unknown","id":"86601","firedtimes":285,"mail":false,"groups":["ids","suricata"]},"agent":{"id":"001","name":"my-agent","ip":"192.168.122.208"},"manager":{"name":"my-server"},"id":"1798277557.300773","decoder":{"name":"json"},"data":{"timestamp":"2026-12-26T10:32:35.888509+0100","in_iface":"enp1s0","event_type":"alert","pkt_src":"wire/pcap","alert":{"action":"allowed","gid":"1","signature_id":"2200121","rev":"1","signature":"SURICATA Ethertype unknown","category":"Generic Protocol Command Decode","severity":"3"}},"location":"/var/log/suricata/eve.json"}
+{"timestamp":"2026-12-26T09:32:39.569+0000","rule":{"level":3,"description":"Suricata: Alert - SURICATA Ethertype unknown","id":"86601","firedtimes":286,"mail":false,"groups":["ids","suricata"]},"agent":{"id":"001","name":"my-agent","ip":"192.168.122.208"},"manager":{"name":"my-server"},"id":"1798277559.301446","decoder":{"name":"json"},"data":{"timestamp":"2026-12-26T10:32:37.865304+0100","in_iface":"enp1s0","event_type":"alert","pkt_src":"wire/pcap","alert":{"action":"allowed","gid":"1","signature_id":"2200121","rev":"1","signature":"SURICATA Ethertype unknown","category":"Generic Protocol Command Decode","severity":"3"}},"location":"/var/log/suricata/eve.json"}
+{"timestamp":"2026-12-26T09:32:41.575+0000","rule":{"level":3,"description":"Suricata: Alert - SURICATA Ethertype unknown","id":"86601","firedtimes":287,"mail":false,"groups":["ids","suricata"]},"agent":{"id":"001","name":"my-agent","ip":"192.168.122.208"},"manager":{"name":"my-server"},"id":"1798277561.302119","decoder":{"name":"json"},"data":{"timestamp":"2026-12-26T10:32:39.843900+0100","in_iface":"enp1s0","event_type":"alert","pkt_src":"wire/pcap","alert":{"action":"allowed","gid":"1","signature_id":"2200121","rev":"1","signature":"SURICATA Ethertype unknown","category":"Generic Protocol Command Decode","severity":"3"}},"location":"/var/log/suricata/eve.json"}
+--- api binding check ---
+curl: (52) Empty reply from server
+http_code=000
+--- dashboard https head ---
+http_code=302 redirect=https://127.0.0.1:443/app/login
+--- firewall ---
+Status: inactive
+inactive
+table ip nat {
+	chain DOCKER {
+		iifname != "br-c3d6850b8e72" tcp dport 8080 counter packets 1 bytes 60 dnat to 172.18.0.10:8080
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 28 bytes 1728 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr != 127.0.0.0/8 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 172.17.0.0/16 oifname != "docker0" counter packets 0 bytes 0 masquerade
+		ip saddr 172.18.0.0/16 oifname != "br-c3d6850b8e72" counter packets 103 bytes 6184 masquerade
+		ip saddr 172.20.0.0/16 oifname != "br-849533760e6a" counter packets 0 bytes 0 masquerade
+	}
+}
+table ip filter {
+	chain DOCKER {
+		ip daddr 172.18.0.10 iifname != "br-c3d6850b8e72" oifname "br-c3d6850b8e72" tcp dport 8080 counter packets 1 bytes 60 accept
+		iifname != "br-849533760e6a" oifname "br-849533760e6a" counter packets 0 bytes 0 drop
+		iifname != "br-c3d6850b8e72" oifname "br-c3d6850b8e72" counter packets 0 bytes 0 drop
+		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+	}
+
+nft_lines=136
+--- docker ps ---
+NAMES                          STATUS
+temporal_postgres_db           Up 10 minutes (healthy)
+caddy                          Up 10 minutes (healthy)
+temporal_ui                    Up 10 minutes (healthy)
+ui                             Up 10 minutes (healthy)
+tracecat-worker-1              Up 10 minutes
+tracecat-background-worker-1   Up 10 minutes
+tracecat-agent-executor-1      Up 10 minutes
+tracecat-litellm-1             Up 10 minutes (healthy)
+api                            Up 10 minutes (healthy)
+tracecat-agent-worker-1        Up 10 minutes
+tracecat-executor-1            Up 10 minutes
+temporal                       Up 10 minutes (healthy)
+minio                          Up 10 minutes (healthy)
+redis                          Up 10 minutes (healthy)
+postgres_db                    Up 10 minutes (healthy)

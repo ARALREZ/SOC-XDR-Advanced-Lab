@@ -1,0 +1,68 @@
+=== my-agent network-health deployment backup+change 2026-12-26T09:35:53+00:00 ===
+backup_path=/var/backups/p00-final-20261226T093000Z/my-agent/ossec.conf.before-network-health
+before_sha256=5c1b7c2fee9c1580bb62102c2331bbeaf80efff86e8375d945acc097fe74b9a8
+backup_sha256=5c1b7c2fee9c1580bb62102c2331bbeaf80efff86e8375d945acc097fe74b9a8
+collector_sha256=0ad552907db8482f1e6f4c7139b7b0fc1350af14fe08946da415200dfe7a6e00
+xml_change=inserted_one_localfile
+xml_validation=ok
+after_sha256=dfbdc342cb468445dac1d8fd5620b88a1341f1d211dffa9c75064db9f5a9fa21
+diff_lines=13
+--- diff ---
+--- /var/backups/p00-final-20261226T093000Z/my-agent/ossec.conf.before-network-health	2026-12-24 15:00:52.282029039 +0100
++++ /var/ossec/etc/ossec.conf	2026-12-26 10:35:53.833556113 +0100
+@@ -286,4 +286,10 @@
+     <log_format>json</log_format>
+     <only-future-events>yes</only-future-events>
+   </localfile>
++  <!-- Project 00 additive network-health localfile; backup/rollback in /var/backups/p00-final-20261226T093000Z/ -->
++  <localfile>
++    <log_format>json</log_format>
++    <location>/var/ossec/logs/network-health/network-health.jsonl</location>
++    <only-future-events>yes</only-future-events>
++  </localfile>
+ </ossec_config>
+--- restart agent ---
+active
+wazuh-modulesd is running...
+wazuh-logcollector is running...
+wazuh-syscheckd is running...
+wazuh-agentd is running...
+wazuh-execd is running...
+--- ss established 1514 ---
+ESTAB 0      0      192.168.122.208:45527 192.168.122.178:1514  users:(("wazuh-agentd",pid=5862,fd=6))               
+--- logcollector tail ---
+2026/12/26 10:35:57 wazuh-modulesd:osquery: INFO: Module disabled. Exiting...
+2026/12/26 10:35:57 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+2026/12/26 10:35:57 wazuh-modulesd:ciscat: INFO: Module disabled. Exiting...
+2026/12/26 10:35:57 wazuh-modulesd:control: INFO: Starting control thread.
+2026/12/26 10:35:57 sca: INFO: Module started.
+2026/12/26 10:35:57 sca: INFO: Loaded policy '/var/ossec/ruleset/sca/cis_ubuntu24-04.yml'
+2026/12/26 10:35:57 sca: INFO: Starting Security Configuration Assessment scan.
+2026/12/26 10:35:57 wazuh-modulesd:syscollector: INFO: Module started.
+2026/12/26 10:35:57 wazuh-modulesd:syscollector: INFO: Starting evaluation.
+2026/12/26 10:35:57 sca: INFO: Starting evaluation of policy: '/var/ossec/ruleset/sca/cis_ubuntu24-04.yml'
+2026/12/26 10:35:57 wazuh-logcollector: INFO: Monitoring output of command(360): df -P
+2026/12/26 10:35:57 wazuh-logcollector: INFO: Monitoring full output of command(360): netstat -tulpn | sed 's/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]\-]*\).*/\1 \2 == \3 == \4 \5/' | sort -k 4 -g | sed 's/ == \(.*\) ==/:\1/' | sed 1,2d
+2026/12/26 10:35:57 wazuh-logcollector: INFO: Monitoring full output of command(360): last -n 20
+2026/12/26 10:35:57 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/apache2/error.log'.
+2026/12/26 10:35:57 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/apache2/access.log'.
+2026/12/26 10:35:57 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/audit/audit.log'.
+2026/12/26 10:35:57 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/ossec/logs/active-responses.log'.
+2026/12/26 10:35:57 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/dpkg.log'.
+2026/12/26 10:35:57 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/ossec/logs/project05/scan-results.jsonl'.
+2026/12/26 10:35:57 wazuh-logcollector: INFO: (1950): Analyzing file: '/opt/zeek/logs/current/conn.log'.
+2026/12/26 10:35:57 wazuh-logcollector: INFO: (1950): Analyzing file: '/opt/zeek/logs/current/http.log'.
+2026/12/26 10:35:57 wazuh-logcollector: INFO: (1950): Analyzing file: '/opt/zeek/logs/current/dns.log'.
+2026/12/26 10:35:57 wazuh-logcollector: INFO: (1950): Analyzing file: '/opt/zeek/logs/current/ssl.log'.
+2026/12/26 10:35:58 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/suricata/eve.json'.
+2026/12/26 10:35:58 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/p05-vt-dashboard-fixtures.jsonl'.
+2026/12/26 10:35:58 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/ossec/logs/network-health/network-health.jsonl'.
+2026/12/26 10:35:58 wazuh-logcollector: INFO: Started (pid: 5897).
+2026/12/26 10:35:58 wazuh-modulesd:syscollector: INFO: Evaluation finished.
+2026/12/26 10:36:00 wazuh-logcollector: INFO: (9203): Monitoring journal entries.
+2026/12/26 10:36:00 wazuh-syscheckd: INFO: (6009): File integrity monitoring scan ended.
+2026/12/26 10:36:00 wazuh-syscheckd: INFO: FIM sync module started.
+2026/12/26 10:36:00 wazuh-syscheckd: INFO: (6012): Real-time file integrity monitoring started.
+2026/12/26 10:36:00 wazuh-syscheckd: INFO: (6019): File integrity monitoring real-time Whodata engine started.
+2026/12/26 10:36:03 sca: INFO: Evaluation finished for policy '/var/ossec/ruleset/sca/cis_ubuntu24-04.yml'
+2026/12/26 10:36:03 sca: INFO: Security Configuration Assessment scan finished. Duration: 6 seconds.

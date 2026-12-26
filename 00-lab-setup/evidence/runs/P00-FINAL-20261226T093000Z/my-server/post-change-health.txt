@@ -1,0 +1,23 @@
+=== my-server post-change foundation health 2026-12-26T09:40:06+00:00 ===
+dashboard_https_root=302
+indexer_http=200 cluster_status=green number_of_nodes=1 active_shards=149 unassigned_shards=0
+---
+Config OK
+---
+elasticsearch: https://127.0.0.1:9200...
+  parse url... OK
+  connection...
+    parse host... OK
+    dns lookup... OK
+    addresses: 127.0.0.1
+    dial up... OK
+  TLS...
+    security: server's certificate chain verification is enabled
+    handshake... OK
+    TLS version: TLSv1.2
+    dial up... OK
+  talk to server... OK
+  version: 7.10.2
+---
+-rw------- 1 root root 0 2026-12-26 09:40:06.200446119 +0000 /var/lib/filebeat/registry/filebeat/log.json
+---

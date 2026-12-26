@@ -1,0 +1,78 @@
+=== my-agent services/agent 2026-12-26T09:33:08+00:00 ===
+wazuh-agent active=active
+wazuh-agent enabled=enabled
+ssh.service active=active
+ssh.service enabled=enabled
+sshd.service active=active
+sshd.service enabled=alias
+suricata active=active
+suricata enabled=enabled
+zeek active=inactive
+zeek enabled=not-found
+auditd active=active
+auditd enabled=enabled
+--- versions ---
+auditd	1:3.1.2-2.1ubuntu0.1
+suricata	1:8.0.9-0ubuntu0
+wazuh-agent	4.14.10-1
+/opt/zeek/bin/zeek version 9.0.2
+wazuh-agent
+--- listeners ---
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                                               
+udp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=692,fd=16))                                            
+udp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=692,fd=14))                                            
+udp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=835,fd=12))                                               
+udp   UNCONN 0      0            0.0.0.0:60384      0.0.0.0:*    users:(("avahi-daemon",pid=835,fd=14))                                               
+udp   UNCONN 0      0               [::]:5353          [::]:*    users:(("avahi-daemon",pid=835,fd=13))                                               
+udp   UNCONN 0      0               [::]:43146         [::]:*    users:(("avahi-daemon",pid=835,fd=15))                                               
+tcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1152,fd=3),("systemd",pid=1,fd=249))                              
+tcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=692,fd=15))                                            
+tcp   LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=692,fd=17))                                            
+tcp   LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*    users:(("cupsd",pid=1120,fd=7))                                                      
+tcp   LISTEN 0      4096            [::]:22            [::]:*    users:(("sshd",pid=1152,fd=4),("systemd",pid=1,fd=250))                              
+tcp   LISTEN 0      511                *:80               *:*    users:(("apache2",pid=1169,fd=4),("apache2",pid=1168,fd=4),("apache2",pid=1164,fd=4))
+tcp   LISTEN 0      4096           [::1]:631           [::]:*    users:(("cupsd",pid=1120,fd=6))                                                      
+--- wazuh agent status ---
+wazuh-modulesd is running...
+wazuh-logcollector is running...
+wazuh-syscheckd is running...
+wazuh-agentd is running...
+wazuh-execd is running...
+--- agent process ---
+root        1287       1  0 10:22 ?        00:00:00 /var/ossec/bin/wazuh-execd
+wazuh       1295       1  0 10:22 ?        00:00:01 /var/ossec/bin/wazuh-agentd
+root        1416       1  2 10:22 ?        00:00:16 /var/ossec/bin/wazuh-syscheckd
+root        1431       1  0 10:22 ?        00:00:01 /var/ossec/bin/wazuh-logcollector
+--- agent socket/connection ---
+ESTAB 0      0      192.168.122.208:54973 192.168.122.178:1514  users:(("wazuh-agentd",pid=1295,fd=6))
+--- wazuh log tail ---
+2026/12/26 10:22:45 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/apache2/access.log'.
+2026/12/26 10:22:45 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/audit/audit.log'.
+2026/12/26 10:22:45 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/ossec/logs/active-responses.log'.
+2026/12/26 10:22:45 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/dpkg.log'.
+2026/12/26 10:22:45 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/ossec/logs/project05/scan-results.jsonl'.
+2026/12/26 10:22:45 wazuh-logcollector: INFO: (1950): Analyzing file: '/opt/zeek/logs/current/conn.log'.
+2026/12/26 10:22:45 wazuh-logcollector: INFO: (1950): Analyzing file: '/opt/zeek/logs/current/http.log'.
+2026/12/26 10:22:45 wazuh-logcollector: INFO: (1950): Analyzing file: '/opt/zeek/logs/current/dns.log'.
+2026/12/26 10:22:45 wazuh-logcollector: INFO: (1950): Analyzing file: '/opt/zeek/logs/current/ssl.log'.
+2026/12/26 10:22:46 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/suricata/eve.json'.
+2026/12/26 10:22:46 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/p05-vt-dashboard-fixtures.jsonl'.
+2026/12/26 10:22:46 wazuh-logcollector: INFO: Started (pid: 1431).
+2026/12/26 10:22:46 wazuh-modulesd:syscollector: INFO: Evaluation finished.
+2026/12/26 10:22:48 wazuh-logcollector: INFO: (9203): Monitoring journal entries.
+2026/12/26 10:22:51 wazuh-agentd: INFO: Trying to connect to server ([192.168.122.178]:1514/tcp).
+2026/12/26 10:22:51 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.122.178]:1514/tcp': 'Transport endpoint is not connected'.
+2026/12/26 10:23:01 wazuh-agentd: INFO: Trying to connect to server ([192.168.122.178]:1514/tcp).
+2026/12/26 10:23:01 wazuh-agentd: INFO: (4102): Connected to the server ([192.168.122.178]:1514/tcp).
+2026/12/26 10:23:01 sca: INFO: Evaluation finished for policy '/var/ossec/ruleset/sca/cis_ubuntu24-04.yml'
+2026/12/26 10:23:01 sca: INFO: Security Configuration Assessment scan finished. Duration: 18 seconds.
+2026/12/26 10:23:01 wazuh-modulesd: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/26 10:23:03 rootcheck: INFO: Starting rootcheck scan.
+2026/12/26 10:23:03 wazuh-syscheckd: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/26 10:23:08 wazuh-syscheckd: INFO: (6009): File integrity monitoring scan ended.
+2026/12/26 10:23:08 wazuh-syscheckd: INFO: FIM sync module started.
+2026/12/26 10:23:08 wazuh-syscheckd: INFO: (6012): Real-time file integrity monitoring started.
+2026/12/26 10:23:08 wazuh-syscheckd: INFO: (6019): File integrity monitoring real-time Whodata engine started.
+2026/12/26 10:23:59 wazuh-syscheckd: INFO: netstat not available. Skipping port check.
+2026/12/26 10:24:04 rootcheck: INFO: Ending rootcheck scan.
+2026/12/26 10:30:19 wazuh-logcollector: INFO: (9204): 'Journald' timestamp was refreshed due to rotation.

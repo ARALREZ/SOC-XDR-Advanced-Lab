@@ -1,0 +1,66 @@
+=== FINAL VERIFICATION Fedora 2026-12-26T09:38:37+00:00 ===
+
+    Operating System: Fedora Linux 45 (Workstation Edition)
+              Kernel: Linux 7.3.9-300.fc45.x86_64
+2026-12-26T09:38:37+00:00
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: yes
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wlp194s0         UP             192.168.200.56/24 <IPV6-LINKLOCAL-REDACTED>/64 
+enp195s0         DOWN           
+docker0          DOWN           172.17.0.1/16 
+br-699208df5812  DOWN           172.18.0.1/16 
+virbr0           UP             192.168.122.1/24 
+vnet0            UNKNOWN        <IPV6-LINKLOCAL-REDACTED>/64 
+vnet1            UNKNOWN        <IPV6-LINKLOCAL-REDACTED>/64 
+vnet2            UNKNOWN        <IPV6-LINKLOCAL-REDACTED>/64 
+default via 192.168.200.1 dev wlp194s0 proto dhcp src 192.168.200.56 metric 600 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-699208df5812 proto kernel scope link src 172.18.0.1 linkdown 
+192.168.122.0/24 dev virbr0 proto kernel scope link src 192.168.122.1 
+192.168.200.0/24 dev wlp194s0 proto kernel scope link src 192.168.200.56 metric 600 
+192.168.122.178 dev virbr0 src 192.168.122.1 uid 1000 
+192.168.122.208 dev virbr0 src 192.168.122.1 uid 1000 
+192.168.122.112 dev virbr0 src 192.168.122.1 uid 1000 
+--- libvirt ---
+ Id   Name             State
+---------------------------------
+ 1    Kali             running
+ 2    ubuntu-desktop   running
+ 3    Ubuntu-Server    running
+ -    fedora           shut off
+
+Name:           default
+UUID:           <UUID-REDACTED>
+Active:         yes
+Persistent:     yes
+Autostart:      yes
+Bridge:         virbr0
+
+[Ubuntu-Server]
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+ vnet2       network   default   virtio   <MAC-REDACTED>
+
+[Kali]
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+ vnet0       network   default   virtio   <MAC-REDACTED>
+
+[ubuntu-desktop]
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+ vnet1       network   default   virtio   <MAC-REDACTED>
+
+--- reachability ---
+192.168.122.178 ping=ok
+192.168.122.208 ping=ok
+192.168.122.112 ping=ok
+192.168.122.178:22 reachable
+192.168.122.178:443 reachable
+192.168.122.178:1514 reachable
+192.168.122.178:1515 reachable
+192.168.122.178:55000 unreachable
+192.168.122.208:22 reachable
+192.168.122.112:22 reachable

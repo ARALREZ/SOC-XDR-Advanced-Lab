@@ -1,0 +1,7 @@
+<!-- Project 00 additive Agent localfile fragment (merge only; never replace ossec.conf).
+     Dedicated single new JSONL source; does not duplicate journald or auth.log inputs. -->
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/ossec/logs/network-health/network-health.jsonl</location>
+  <only-future-events>yes</only-future-events>
+</localfile>

@@ -1,0 +1,11 @@
+=== my-server API/firewall checks 2026-12-26T09:38:18+00:00 ===
+api_https_unauth=401
+---
+api_yaml: host: ['127.0.0.1']
+---
+/var/ossec/active-response/bin/firewall-drop: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, stripped
+iptables
+---
+Status: inactive
+inactive
+nft_lines=136

@@ -1,0 +1,12 @@
+=== AC-07 Wazuh baseline failure-path validation 2026-12-26T09:34:58+00:00 ===
+Failure-path tests against Wazuh API https://127.0.0.1:55000 @ 2026-12-26T09:34:58Z UTC
+test=invalid_credentials http_status=401 handled=True message={"title": "Unauthorized", "detail": "Invalid credentials"}
+test=malformed_input http_status=401 handled=True message={"title": "Unauthorized", "detail": "Invalid credentials"}
+test=valid_auth_for_empty_result http_status=200 token_received=True
+test=empty_result http_status=200 returned_items=0 total=0 handled=True
+control_known_agent_001 http_status=200 items=1 id=001 name=my-agent status=active
+test=invalid_token http_status=401 handled=True
+test=timeout controlled_local_listener port=37343 result=TimeoutError elapsed_s=2.03 handled=True
+=== AC-07 additional authenticated malformed-input tests 2026-12-26T09:40:06+00:00 ===
+authenticated_malformed_query_limit http_status=400 handled=True message=Bad Request | 'not-an-int' is not of type 'integer'. Failed validating 'type' in schema: {'default': 500, 'format': 'int32', 'maximum': 100000, 'minimum': 1, 'type': 'integer'}. On
+authenticated_malformed_query_select http_status=400 handled=True message=Bad Request | Not a valid select field: Allowed select fields: configSum, dateAdd, disconnection_time, group, group_config_status, id, ip, lastKeepAlive, manager, mergedSum, name, 

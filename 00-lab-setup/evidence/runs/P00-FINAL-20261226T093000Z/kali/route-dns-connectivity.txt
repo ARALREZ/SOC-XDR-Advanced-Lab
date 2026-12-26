@@ -1,0 +1,51 @@
+=== kali route baseline 2026-12-26T09:33:39+00:00 ===
+### target 192.168.122.178
+--- ping ---
+PING 192.168.122.178 (192.168.122.178) 56(84) bytes of data.
+64 bytes from 192.168.122.178: icmp_seq=1 ttl=64 time=0.300 ms
+64 bytes from 192.168.122.178: icmp_seq=2 ttl=64 time=0.451 ms
+
+--- 192.168.122.178 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1014ms
+rtt min/avg/max/mdev = 0.300/0.375/0.451/0.075 ms
+--- traceroute ---
+traceroute to 192.168.122.178 (192.168.122.178), 5 hops max, 60 byte packets
+ 1  192.168.122.178  0.327 ms
+--- mtr ---
+absent
+### target 192.168.122.208
+--- ping ---
+PING 192.168.122.208 (192.168.122.208) 56(84) bytes of data.
+64 bytes from 192.168.122.208: icmp_seq=1 ttl=64 time=0.242 ms
+64 bytes from 192.168.122.208: icmp_seq=2 ttl=64 time=0.370 ms
+
+--- 192.168.122.208 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1015ms
+rtt min/avg/max/mdev = 0.242/0.306/0.370/0.064 ms
+--- traceroute ---
+traceroute to 192.168.122.208 (192.168.122.208), 5 hops max, 60 byte packets
+ 1  192.168.122.208  0.325 ms
+--- mtr ---
+absent
+--- DNS ---
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 9032
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;my-server.			IN	A
+
+;; ANSWER SECTION:
+my-server.		0	IN	A	192.168.122.178
+
+192.168.122.178 my-server
+192.168.122.208 my-agent
+::1             localhost ip6-localhost ip6-loopback
+--- TCP checks ---
+192.168.122.178:1514 reachable
+192.168.122.178:1515 reachable
+192.168.122.178:443 reachable
+192.168.122.208:22 reachable
+192.168.122.208:80 reachable

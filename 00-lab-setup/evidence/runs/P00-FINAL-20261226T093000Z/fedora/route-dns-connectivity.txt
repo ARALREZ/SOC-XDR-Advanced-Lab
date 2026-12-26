@@ -1,0 +1,135 @@
+=== Fedora route baseline 2026-12-26T09:31:08+00:00 ===
+### target 192.168.122.178
+--- ping ---
+PING 192.168.122.178 (192.168.122.178) 56(84) bytes of data.
+64 bytes from 192.168.122.178: icmp_seq=1 ttl=64 time=0.242 ms
+64 bytes from 192.168.122.178: icmp_seq=2 ttl=64 time=0.488 ms
+
+--- 192.168.122.178 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1009ms
+rtt min/avg/max/mdev = 0.242/0.365/0.488/0.123 ms
+--- traceroute ---
+traceroute to 192.168.122.178 (192.168.122.178), 5 hops max, 60 byte packets
+ 1  192.168.122.178  0.208 ms
+--- mtr ---
+Start: 2026-12-26T10:31:10+0100
+HOST: fedora          Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.178  0.0%     2    0.2   0.2   0.2   0.3   0.1
+### target 192.168.122.208
+--- ping ---
+PING 192.168.122.208 (192.168.122.208) 56(84) bytes of data.
+64 bytes from 192.168.122.208: icmp_seq=1 ttl=64 time=0.269 ms
+64 bytes from 192.168.122.208: icmp_seq=2 ttl=64 time=0.228 ms
+
+--- 192.168.122.208 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1023ms
+rtt min/avg/max/mdev = 0.228/0.248/0.269/0.020 ms
+--- traceroute ---
+traceroute to 192.168.122.208 (192.168.122.208), 5 hops max, 60 byte packets
+ 1  192.168.122.208  0.272 ms
+--- mtr ---
+Start: 2026-12-26T10:31:18+0100
+HOST: fedora          Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.208  0.0%     2    0.4   0.3   0.3   0.4   0.1
+### target 192.168.122.112
+--- ping ---
+PING 192.168.122.112 (192.168.122.112) 56(84) bytes of data.
+64 bytes from 192.168.122.112: icmp_seq=1 ttl=64 time=0.266 ms
+64 bytes from 192.168.122.112: icmp_seq=2 ttl=64 time=0.280 ms
+
+--- 192.168.122.112 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1035ms
+rtt min/avg/max/mdev = 0.266/0.273/0.280/0.007 ms
+--- traceroute ---
+traceroute to 192.168.122.112 (192.168.122.112), 5 hops max, 60 byte packets
+ 1  192.168.122.112  0.247 ms
+--- mtr ---
+Start: 2026-12-26T10:31:26+0100
+HOST: fedora          Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.112  0.0%     2    0.4   0.4   0.3   0.4   0.1
+### DNS diagnostics
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 32713
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;my-server.			IN	A
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 31676
+;; flags: qr aa rd ra ad; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;example.invalid.		IN	A
+
+--- getent ---
+::1             localhost localhost.localdomain localhost6 localhost6.localdomain6
+--- resolvectl ---
+Global
+       Protocols: LLMNR=resolve -mDNS -DNSOverTLS DNSSEC=no/unsupported
+resolv.conf mode: stub
+
+Link 7 (vnet0)
+    Current Scopes: LLMNR/IPv6
+         Protocols: -DefaultRoute LLMNR=resolve -mDNS -DNSOverTLS
+                    DNSSEC=no/unsupported
+     Default Route: no
+
+Link 3 (enp195s0)
+    Current Scopes: none
+         Protocols: -DefaultRoute LLMNR=resolve -mDNS -DNSOverTLS
+                    DNSSEC=no/unsupported
+     Default Route: no
+
+Link 9 (vnet2)
+    Current Scopes: LLMNR/IPv6
+         Protocols: -DefaultRoute LLMNR=resolve -mDNS -DNSOverTLS
+                    DNSSEC=no/unsupported
+     Default Route: no
+
+Link 2 (wlp194s0)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute LLMNR=resolve -mDNS -DNSOverTLS
+                    DNSSEC=no/unsupported
+Current DNS Server: 192.168.200.1
+       DNS Servers: 192.168.200.1
+     Default Route: yes
+
+Link 4 (docker0)
+    Current Scopes: none
+         Protocols: -DefaultRoute LLMNR=resolve -mDNS -DNSOverTLS
+                    DNSSEC=no/unsupported
+     Default Route: no
+
+Link 5 (br-699208df5812)
+    Current Scopes: none
+         Protocols: -DefaultRoute LLMNR=resolve -mDNS -DNSOverTLS
+                    DNSSEC=no/unsupported
+     Default Route: no
+
+Link 6 (virbr0)
+    Current Scopes: LLMNR/IPv4
+         Protocols: -DefaultRoute LLMNR=resolve -mDNS -DNSOverTLS
+                    DNSSEC=no/unsupported
+     Default Route: no
+
+Link 8 (vnet1)
+    Current Scopes: LLMNR/IPv6
+         Protocols: -DefaultRoute LLMNR=resolve -mDNS -DNSOverTLS
+                    DNSSEC=no/unsupported
+     Default Route: no
+### TCP port matrix
+192.168.122.178:22 reachable
+192.168.122.178:443 reachable
+192.168.122.178:8080 reachable
+192.168.122.178:1514 reachable
+192.168.122.178:1515 reachable
+192.168.122.178:55000 unreachable
+192.168.122.178:9200 unreachable
+192.168.122.178:9300 unreachable
+192.168.122.208:22 reachable
+192.168.122.112:22 reachable

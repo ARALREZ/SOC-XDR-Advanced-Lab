@@ -1,0 +1,50 @@
+=== my-server route baseline 2026-12-26T09:32:12+00:00 ===
+### target 192.168.122.208
+--- ping ---
+PING 192.168.122.208 (192.168.122.208) 56(84) bytes of data.
+64 bytes from 192.168.122.208: icmp_seq=1 ttl=64 time=0.299 ms
+64 bytes from 192.168.122.208: icmp_seq=2 ttl=64 time=0.358 ms
+
+--- 192.168.122.208 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1033ms
+rtt min/avg/max/mdev = 0.299/0.328/0.358/0.029 ms
+--- traceroute ---
+absent
+--- mtr ---
+Start: 2026-12-26T09:32:14+0000
+HOST: my-server       Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.208  0.0%     2    0.4   0.4   0.4   0.4   0.0
+### target 192.168.122.112
+--- ping ---
+PING 192.168.122.112 (192.168.122.112) 56(84) bytes of data.
+64 bytes from 192.168.122.112: icmp_seq=1 ttl=64 time=0.544 ms
+64 bytes from 192.168.122.112: icmp_seq=2 ttl=64 time=0.308 ms
+
+--- 192.168.122.112 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 0.308/0.426/0.544/0.118 ms
+--- traceroute ---
+absent
+--- mtr ---
+Start: 2026-12-26T09:32:23+0000
+HOST: my-server       Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.122.112  0.0%     2    0.5   0.4   0.4   0.5   0.0
+--- tools ---
+traceroute: absent
+mtr: /usr/bin/mtr
+ping: /usr/bin/ping
+dig: /usr/bin/dig
+nc: /usr/bin/nc
+tcpdump: /usr/bin/tcpdump
+--- DNS ---
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 54888
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;my-agent.			IN	A
+
+127.0.1.1       my-server
+127.0.0.1       localhost

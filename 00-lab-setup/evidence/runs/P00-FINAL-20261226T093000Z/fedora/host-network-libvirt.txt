@@ -1,0 +1,231 @@
+=== Fedora evidence 2026-12-26T09:31:08+00:00 ===
+--- hostnamectl ---
+  Transient hostname: fedora
+     Static hostname: (unset)
+           Icon name: computer-laptop
+             Chassis: laptop 💻
+          Machine ID: <REDACTED>
+             Boot ID: <REDACTED>
+    Operating System: Fedora Linux 45 (Workstation Edition)
+         CPE OS Name: cpe:/o:fedoraproject:fedora:45
+      OS Support End: Wed 2027-12-08
+OS Support Remaining: 11month 1w 4d
+              Kernel: Linux 7.3.9-300.fc45.x86_64
+        Architecture: x86-64
+     Hardware Vendor: <REDACTED>
+      Hardware Model: <REDACTED>
+        Hardware SKU: <REDACTED>
+    Hardware Version: <REDACTED>
+    Firmware Version: <REDACTED>
+       Firmware Date: Tue 2026-09-22
+        Firmware Age: 3month 4d
+--- os-release ---
+NAME="Fedora Linux"
+VERSION="45 (Workstation Edition)"
+RELEASE_TYPE=stable
+ID=fedora
+VERSION_ID=45
+VERSION_CODENAME=""
+PRETTY_NAME="Fedora Linux 45 (Workstation Edition)"
+ANSI_COLOR="0;38;2;60;110;180"
+LOGO=fedora-logo-icon
+CPE_NAME="cpe:/o:fedoraproject:fedora:45"
+DEFAULT_HOSTNAME="fedora"
+HOME_URL="https://fedoraproject.org/"
+DOCUMENTATION_URL="https://docs.fedoraproject.org/en-US/fedora/f45/"
+SUPPORT_URL="https://ask.fedoraproject.org/"
+BUG_REPORT_URL="https://bugzilla.redhat.com/"
+REDHAT_BUGZILLA_PRODUCT="Fedora"
+REDHAT_BUGZILLA_PRODUCT_VERSION=45
+REDHAT_SUPPORT_PRODUCT="Fedora"
+REDHAT_SUPPORT_PRODUCT_VERSION=45
+SUPPORT_END=2027-12-08
+VARIANT="Workstation Edition"
+VARIANT_ID=workstation
+--- uname ---
+Linux fedora 7.3.9-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Dec 14 15:21:30 UTC 2026 x86_64 GNU/Linux
+--- resources ---
+ 10:31:09 up  1:37,  1 user,  load average: 2.59, 2.59, 1.81
+               total        used        free      shared  buff/cache   available
+Mem:            61Gi        19Gi        34Gi        72Mi       9.0Gi        42Gi
+Swap:          8.0Gi       4.5Mi       8.0Gi
+Filesystem                                            Type   Size  Used Avail Use% Mounted on
+/dev/mapper/luks-<UUID-REDACTED> btrfs  259G  197G   61G  77% /
+/dev/sda1                                             ext4   469G  189G  257G  43% /mnt/SOC-LAB
+NAME                                            SIZE TYPE  FSTYPE      MOUNTPOINTS  MODEL
+sda                                           476.9G disk                           <DISK-MODEL-REDACTED>
+└─sda1                                        476.9G part  ext4        /mnt/SOC-LAB 
+zram0                                             8G disk  swap        [SWAP]       
+nvme0n1                                       476.9G disk                           <DISK-MODEL-REDACTED>
+├─nvme0n1p1                                     384M part  vfat        /boot/efi    
+├─nvme0n1p2                                     128M part                           
+├─nvme0n1p3                                   213.1G part  BitLocker                
+├─nvme0n1p4                                     990M part  ntfs                     
+├─nvme0n1p5                                     1.6G part  ntfs                     
+├─nvme0n1p6                                       2G part  ext4        /boot        
+└─nvme0n1p7                                   258.7G part  crypto_LUKS              
+  └─luks-<UUID-REDACTED> 258.7G crypt btrfs       /home        
+                                                                       /            
+--- time ---
+2026-12-26T09:31:09+00:00
+               Local time: Sat 2026-12-26 10:31:09 CET
+           Universal time: Sat 2026-12-26 09:31:09 UTC
+                 RTC time: Sat 2026-12-26 10:31:08
+                Time zone: Europe/Warsaw (CET, +0100)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: yes
+ 
+Warning: The system is configured to read the RTC time in the local time zone.
+         This mode cannot be fully supported. It will create various problems
+         with time zone changes and daylight saving time adjustments. The RTC
+         time is never updated, it relies on external facilities to maintain it.
+         If at all possible, use RTC in UTC by calling
+         'timedatectl set-local-rtc 0'.
+Reference ID    : C119DE88 (s.complex.net.pl)
+Stratum         : 3
+Ref time (UTC)  : Sat Dec 26 09:29:34 2026
+System time     : 0.000883212 seconds fast of NTP time
+Last offset     : +0.000866234 seconds
+RMS offset      : 0.012853553 seconds
+Frequency       : 21.641 ppm slow
+Residual freq   : +0.187 ppm
+Skew            : 15.654 ppm
+Root delay      : 0.045456156 seconds
+Root dispersion : 0.009637084 seconds
+Update interval : 129.6 seconds
+Leap status     : Normal
+--- links ---
+lo               UNKNOWN        <MAC-REDACTED> <LOOPBACK,UP,LOWER_UP> 
+wlp194s0         UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp195s0         DOWN           <MAC-REDACTED> <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+docker0          DOWN           <MAC-REDACTED> <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+br-699208df5812  DOWN           <MAC-REDACTED> <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+virbr0           UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vnet0            UNKNOWN        <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vnet1            UNKNOWN        <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vnet2            UNKNOWN        <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+--- addrs ---
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wlp194s0         UP             192.168.200.56/24 <IPV6-LINKLOCAL-REDACTED>/64 
+enp195s0         DOWN           
+docker0          DOWN           172.17.0.1/16 
+br-699208df5812  DOWN           172.18.0.1/16 
+virbr0           UP             192.168.122.1/24 
+vnet0            UNKNOWN        <IPV6-LINKLOCAL-REDACTED>/64 
+vnet1            UNKNOWN        <IPV6-LINKLOCAL-REDACTED>/64 
+vnet2            UNKNOWN        <IPV6-LINKLOCAL-REDACTED>/64 
+--- routes ---
+default via 192.168.200.1 dev wlp194s0 proto dhcp src 192.168.200.56 metric 600 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-699208df5812 proto kernel scope link src 172.18.0.1 linkdown 
+192.168.122.0/24 dev virbr0 proto kernel scope link src 192.168.122.1 
+192.168.200.0/24 dev wlp194s0 proto kernel scope link src 192.168.200.56 metric 600 
+--- route gets ---
+ip route get 192.168.122.178
+192.168.122.178 dev virbr0 src 192.168.122.1 uid 1000 
+    cache 
+ip route get 192.168.122.208
+192.168.122.208 dev virbr0 src 192.168.122.1 uid 1000 
+    cache 
+ip route get 192.168.122.112
+192.168.122.112 dev virbr0 src 192.168.122.1 uid 1000 
+    cache 
+--- resolv ---
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+--- libvirt net-list ---
+ Name      State    Autostart   Persistent
+--------------------------------------------
+ default   active   yes         yes
+
+--- libvirt net-info default ---
+Name:           default
+UUID:           <UUID-REDACTED>
+Active:         yes
+Persistent:     yes
+Autostart:      yes
+Bridge:         virbr0
+
+--- libvirt net-dumpxml default ---
+<network connections='3'>
+  <name>default</name>
+  <uuid><UUID-REDACTED></uuid>
+  <forward mode='nat'>
+    <nat>
+      <port start='1024' end='65535'/>
+    </nat>
+  </forward>
+  <bridge name='virbr0' stp='on' delay='0'/>
+  <mac address='<MAC-REDACTED>'/>
+  <ip address='192.168.122.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.122.2' end='192.168.122.254'/>
+    </dhcp>
+  </ip>
+</network>
+
+--- libvirt list ---
+ Id   Name             State
+---------------------------------
+ 1    Kali             running
+ 2    ubuntu-desktop   running
+ 3    Ubuntu-Server    running
+ -    fedora           shut off
+
+--- domiflist Ubuntu-Server ---
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+ vnet2       network   default   virtio   <MAC-REDACTED>
+
+--- domiflist Kali ---
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+ vnet0       network   default   virtio   <MAC-REDACTED>
+
+--- domiflist ubuntu-desktop ---
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+ vnet1       network   default   virtio   <MAC-REDACTED>
+
+--- bridge link ---
+7: vnet0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbr0 state forwarding priority 32 cost 2 
+8: vnet1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbr0 state forwarding priority 32 cost 2 
+9: vnet2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbr0 state forwarding priority 32 cost 2 
+--- virbr0 members ---
+vnet0
+vnet1
+vnet2
+--- tools ---
+ip: /usr/bin/ip
+traceroute: /usr/bin/traceroute
+mtr: /usr/bin/mtr
+ping: /usr/bin/ping
+dig: /usr/bin/dig
+nc: /usr/bin/nc
+tcpdump: /usr/bin/tcpdump
+tshark: /usr/bin/tshark
+wireshark: /usr/bin/wireshark
+sshpass: /usr/bin/sshpass
+virsh: /usr/bin/virsh

@@ -1,0 +1,163 @@
+=== my-server identity/network/time 2026-12-26T09:32:12+00:00 ===
+ Static hostname: my-server
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: <REDACTED>
+         Boot ID: <REDACTED>
+  Virtualization: kvm
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 6.8.0-155-generic
+    Architecture: x86-64
+ Hardware Vendor: <REDACTED>
+  Hardware Model: <REDACTED>
+Firmware Version: <REDACTED>
+   Firmware Date: Tue 2025-06-10
+    Firmware Age: 1y 6month 2w 2d
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+Linux my-server 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+ 09:32:14 up 9 min,  2 users,  load average: 1.49, 2.20, 1.68
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       5.5Gi       192Mi        55Mi       2.4Gi       2.3Gi
+Swap:          4.0Gi       1.2Gi       2.8Gi
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vda2      ext4   98G   37G   57G  40% /
+NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+sr0                                                                           
+vda                                                                           
+├─vda1                                                                        
+└─vda2 ext4   1.0         <UUID-REDACTED>   56.2G    37% /
+--- time ---
+2026-12-26T09:32:14+00:00
+               Local time: Sat 2026-12-26 09:32:14 UTC
+           Universal time: Sat 2026-12-26 09:32:14 UTC
+                 RTC time: Sat 2026-12-26 09:32:13
+                Time zone: Etc/UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+--- links ---
+lo               UNKNOWN        <MAC-REDACTED> <LOOPBACK,UP,LOWER_UP> 
+enp1s0           UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-553ea9f1dfee  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-849533760e6a  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+docker0          DOWN           <MAC-REDACTED> <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+br-a5c9126a82bc  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-c3d6850b8e72  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethf527bc6@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethae9b1a1@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth1eb18b5@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth3a8b86b@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethb32a066@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethd2fa96f@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth0821a22@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth26f929f@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth209a558@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth8dc8ed3@if3  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth27f7a31@if3  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethcda5b5a@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethf4cbc92@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethb674069@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth6d9b714@if4  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethb7f2d52@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethbf04b20@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth64f3f1d@if3  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethab4db05@if3  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethc0b66d9@if3  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethaae86a6@if2  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth7d4043e@if4  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethf313330@if3  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth6f1c068@if4  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethb7749d8@if4  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth41ddc70@if3  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth40888ef@if3  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth41a6343@if3  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth068c20e@if4  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth4b9bbdd@if4  UP             <MAC-REDACTED> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+--- addrs ---
+lo               UNKNOWN        127.0.0.1/8 
+enp1s0           UP             192.168.122.178/24 metric 100 <IPV6-LINKLOCAL-REDACTED>/64 
+br-553ea9f1dfee  UP             172.19.0.1/16 
+br-849533760e6a  UP             172.20.0.1/16 
+docker0          DOWN           172.17.0.1/16 
+br-a5c9126a82bc  UP             172.21.0.1/16 
+br-c3d6850b8e72  UP             172.18.0.1/16 
+vethf527bc6@if2  UP             
+vethae9b1a1@if2  UP             
+veth1eb18b5@if2  UP             
+veth3a8b86b@if2  UP             
+vethb32a066@if2  UP             
+vethd2fa96f@if2  UP             
+veth0821a22@if2  UP             
+veth26f929f@if2  UP             
+veth209a558@if2  UP             
+veth8dc8ed3@if3  UP             
+veth27f7a31@if3  UP             
+vethcda5b5a@if2  UP             
+vethf4cbc92@if2  UP             
+vethb674069@if2  UP             
+veth6d9b714@if4  UP             
+vethb7f2d52@if2  UP             
+vethbf04b20@if2  UP             
+veth64f3f1d@if3  UP             
+vethab4db05@if3  UP             
+vethc0b66d9@if3  UP             
+vethaae86a6@if2  UP             
+veth7d4043e@if4  UP             
+vethf313330@if3  UP             
+veth6f1c068@if4  UP             
+vethb7749d8@if4  UP             
+veth41ddc70@if3  UP             
+veth40888ef@if3  UP             
+veth41a6343@if3  UP             
+veth068c20e@if4  UP             
+veth4b9bbdd@if4  UP             
+--- routes ---
+default via 192.168.122.1 dev enp1s0 proto dhcp src 192.168.122.178 metric 100 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-c3d6850b8e72 proto kernel scope link src 172.18.0.1 
+172.19.0.0/16 dev br-553ea9f1dfee proto kernel scope link src 172.19.0.1 
+172.20.0.0/16 dev br-849533760e6a proto kernel scope link src 172.20.0.1 
+172.21.0.0/16 dev br-a5c9126a82bc proto kernel scope link src 172.21.0.1 
+192.168.122.0/24 dev enp1s0 proto kernel scope link src 192.168.122.178 metric 100 
+192.168.122.1 dev enp1s0 proto dhcp scope link src 192.168.122.178 metric 100 
+--- route gets ---
+192.168.122.208 dev enp1s0 src 192.168.122.178 uid 0 
+    cache 
+192.168.122.112 dev enp1s0 src 192.168.122.178 uid 0 
+    cache 
+--- resolv ---
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .

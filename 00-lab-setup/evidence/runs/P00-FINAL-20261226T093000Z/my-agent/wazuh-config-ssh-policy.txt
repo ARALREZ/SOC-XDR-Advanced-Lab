@@ -1,0 +1,181 @@
+=== my-agent Wazuh config (filtered) and SSH policy 2026-12-26T09:33:08+00:00 ===
+<client>
+    <server>
+      <address>192.168.122.178</address>
+      <port>1514</port>
+      <protocol>tcp</protocol>
+    </server>
+    <config-profile>ubuntu, ubuntu24, ubuntu24.04</config-profile>
+    <notify_time>20</notify_time>
+    <time-reconnect>60</time-reconnect>
+    <auto_restart>yes</auto_restart>
+    <crypto_method>aes</crypto_method>
+    <enrollment>
+      <enabled>yes</enabled>
+      <agent_name>my-agent</agent_name>
+      <authorization_pass_path>etc/authd.pass</authorization_pass_path>
+    </enrollment>
+  </client>
+<localfile>
+    <log_format>command</log_format>
+    <command>df -P</command>
+    <frequency>360</frequency>
+  </localfile>
+<localfile>
+    <log_format>full_command</log_format>
+    <command>netstat -tulpn | sed 's/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]\-]*\).*/\1 \2 == \3 == \4 \5/' | sort -k 4 -g | sed 's/ == \(.*\) ==/:\1/' | sed 1,2d</command>
+    <alias>netstat listening ports</alias>
+    <frequency>360</frequency>
+  </localfile>
+<localfile>
+    <log_format>full_command</log_format>
+    <command>last -n 20</command>
+    <frequency>360</frequency>
+  </localfile>
+<localfile>
+    <log_format>journald</log_format>
+    <location>journald</location>
+  </localfile>
+<localfile>
+    <log_format>apache</log_format>
+    <location>/var/log/apache2/error.log</location>
+  </localfile>
+<localfile>
+    <log_format>apache</log_format>
+    <location>/var/log/apache2/access.log</location>
+  </localfile>
+<localfile>
+    <log_format>audit</log_format>
+    <location>/var/log/audit/audit.log</location>
+  </localfile>
+<localfile>
+    <log_format>syslog</log_format>
+    <location>/var/ossec/logs/active-responses.log</location>
+  </localfile>
+<localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/dpkg.log</location>
+  </localfile>
+<localfile>
+    <log_format>json</log_format>
+    <location>/var/ossec/logs/project05/scan-results.jsonl</location>
+  </localfile>
+<localfile>
+    <log_format>json</log_format>
+    <location>/opt/zeek/logs/current/conn.log</location>
+  </localfile>
+<localfile>
+    <log_format>json</log_format>
+    <location>/opt/zeek/logs/current/http.log</location>
+  </localfile>
+<localfile>
+    <log_format>json</log_format>
+    <location>/opt/zeek/logs/current/dns.log</location>
+  </localfile>
+<localfile>
+    <log_format>json</log_format>
+    <location>/opt/zeek/logs/current/ssl.log</location>
+  </localfile>
+<localfile>
+    <location>/var/log/suricata/eve.json</location>
+    <log_format>json</log_format>
+    <only-future-events>yes</only-future-events>
+  </localfile>
+<localfile>
+    <location>/var/log/p05-vt-dashboard-fixtures.jsonl</location>
+    <log_format>json</log_format>
+    <only-future-events>yes</only-future-events>
+  </localfile>
+<syscheck>
+    <disabled>no</disabled>
+
+    <!-- Frequency that syscheck is executed default every 12 hours -->
+    <frequency>43200</frequency>
+
+    <scan_on_start>yes</scan_on_start>
+
+    <!-- Directories to check  (perform all possible verifications) -->
+
+
+<!-- Project 03: System configuration -->
+<directories check_all="yes" whodata="yes">/etc</directories>
+
+<!-- Core system binaries -->
+<directories check_all="yes">/usr/bin,/usr/sbin</directories>
+<directories check_all="yes">/bin,/sbin,/boot</directories>
+
+<!-- SSH keys: lab user -->
+<directories check_all="yes" whodata="yes">/home/aralrez/.ssh</directories>
+
+<!-- User cron persistence -->
+<directories check_all="yes" whodata="yes">/var/spool/cron/crontabs</directories>
+
+<!-- Controlled FIM laboratory -->
+<directories check_all="yes"
+             whodata="yes"
+             report_changes="yes">/opt/wazuh-fim-lab/watch</directories>
+
+    <whodata>
+      <provider>audit</provider>
+      <restart_audit>yes</restart_audit>
+      <startup_healthcheck>yes</startup_healthcheck>
+    </whodata>
+
+    <!-- Files/directories to ignore -->
+    <ignore>/etc/mtab</ignore>
+    <ignore>/etc/hosts.deny</ignore>
+    <ignore>/etc/mail/statistics</ignore>
+    <ignore>/etc/random-seed</ignore>
+    <ignore>/etc/random.seed</ignore>
+    <ignore>/etc/adjtime</ignore>
+    <ignore>/etc/httpd/logs</ignore>
+    <ignore>/etc/utmpx</ignore>
+    <ignore>/etc/wtmpx</ignore>
+    <ignore>/etc/cups/certs</ignore>
+    <ignore>/etc/dumpdates</ignore>
+    <ignore>/etc/svc/volatile</ignore>
+
+    <!-- File types to ignore -->
+    <ignore type="sregex">.log$|.swp$</ignore>
+
+    <!-- Check the file, but never compute the diff -->
+    <nodiff type="sregex">^/etc/ssl/private/|^/etc/pki/tls/private/</nodiff>
+    <nodiff>/etc/shadow</nodiff>
+    <nodiff>/etc/shadow-</nodiff>
+    <nodiff>/etc/gshadow</nodiff>
+    <nodiff>/etc/gshadow-</nodiff>
+
+    <skip_nfs>yes</skip_nfs>
+    <skip_dev>yes</skip_dev>
+    <skip_proc>yes</skip_proc>
+    <skip_sys>yes</skip_sys>
+
+    <!-- Nice value for Syscheck process -->
+    <process_priority>10</process_priority>
+
+    <!-- Maximum output throughput -->
+    <max_eps>50</max_eps>
+
+    <!-- Database synchronization settings -->
+    <synchronization>
+      <enabled>yes</enabled>
+      <interval>5m</interval>
+      <max_eps>10</max_eps>
+    </synchronization>
+    <!-- Project 05: malware-analysis inbox -->
+    <directories check_all="yes" realtime="yes">/opt/wazuh-malware-lab/incoming</directories>
+  </syscheck>
+--- client.keys present/stat (not content) ---
+-rw-r----- 1 wazuh wazuh 82 Nov 10 21:04 /var/ossec/etc/client.keys
+--- auth.log duplicate check ---
+219:    <log_format>journald</log_format>
+220:    <location>journald</location>
+--- sshd config effective ---
+port 22
+listenaddress [::]:22
+listenaddress 0.0.0.0:22
+usepam yes
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication yes
+permitemptypasswords no

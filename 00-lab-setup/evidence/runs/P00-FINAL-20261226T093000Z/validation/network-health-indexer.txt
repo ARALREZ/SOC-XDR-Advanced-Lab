@@ -1,0 +1,17 @@
+=== AC-08 Indexer confirmation for network-health test 2026-12-26T09:37:41+00:00 ===
+time 2026-12-26T09:37:42Z
+indexer_http=200 total_hits=75
+hit_index=wazuh-alerts-4.x-2026.12.26 hit_id=KVa1saIBxLFp34Yo8s-T timestamp=2026-12-26T09:36:59.002+0000 rule_id=5402 agent=000
+hit_index=wazuh-alerts-4.x-2026.12.26 hit_id=GFa1saIBxLFp34Yo089P timestamp=2026-12-26T09:36:50.660+0000 rule_id=5402 agent=001
+hit_index=wazuh-alerts-4.x-2026.12.26 hit_id=D1a1saIBxLFp34Yo089P timestamp=2026-12-26T09:36:50.493+0000 rule_id=100100 agent=001
+hit_index=wazuh-alerts-4.x-2026.12.25 hit_id=RFaqsaIBxLFp34Yo0b2X timestamp=2026-12-25T11:46:08.912+0000 rule_id=5710 agent=001
+hit_index=wazuh-alerts-4.x-2026.12.25 hit_id=mwUFraIBPiAo1PebzYDM timestamp=2026-12-25T11:46:06.912+0000 rule_id=5710 agent=001
+hit_index=wazuh-alerts-4.x-2026.12.25 hit_id=FFaqsaIBxLFp34Yo07-n timestamp=2026-12-25T13:06:39.722+0000 rule_id=5710 agent=001
+hit_index=wazuh-alerts-4.x-2026.12.25 hit_id=cq1grqIBIgLpCIPC5Sxs timestamp=2026-12-25T11:46:06.912+0000 rule_id=5710 agent=001
+hit_index=wazuh-alerts-4.x-2026.12.25 hit_id=QVaqsaIBxLFp34Yo0b2X timestamp=2026-12-25T11:46:06.912+0000 rule_id=5710 agent=001
+hit_index=wazuh-alerts-4.x-2026.12.25 hit_id=da1grqIBIgLpCIPC5Sxs timestamp=2026-12-25T11:46:08.912+0000 rule_id=5710 agent=001
+hit_index=wazuh-alerts-4.x-2026.12.25 hit_id=Ra1grqIBIgLpCIPC5y53 timestamp=2026-12-25T13:06:39.722+0000 rule_id=5710 agent=001
+=== AC-08 Indexer exact confirmation for network-health test 2026-12-26T09:37:50+00:00 ===
+query=match_phrase_test_id http=200 total_hits=1
+  index=wazuh-alerts-4.x-2026.12.26 id=D1a1saIBxLFp34Yo089P timestamp=2026-12-26T09:36:50.493+0000 rule_id=100100 rule_level=5 agent_id=001 test_id=P00-NH-20261226T093700Z
+query=term_test_id_keyword http=200 total_hits=0

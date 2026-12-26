@@ -1,0 +1,9 @@
+=== Physical server onboarding evidence status 2026-12-26T09:30:00Z ===
+Status: DEFERRED / NOT VERIFIED per operator instruction for this verification cycle.
+Live inventory collected: none.
+Reason: operator instructed to focus on the existing VMs and ignore the physical server.
+Evidence files created: none (no fabricated or inferred inventory).
+Not verified: OS/hardware, network placement, console recovery, firewall,
+Wazuh Agent enrollment/connectivity, SSH telemetry, Active Response applicability.
+Project 00 overall status remains PARTIAL / NOT ACCEPTED until this host is onboarded
+with actual live evidence. Advanced Project 01 (ADV-01) has not been started.

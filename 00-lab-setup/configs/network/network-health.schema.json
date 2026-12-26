@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ARALREZ/SOC-XDR-Advanced-Lab/00-lab-setup/configs/network/network-health.schema.json",
+  "title": "Project 00 network-health event v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_type",
+    "project",
+    "test_id",
+    "timestamp_utc",
+    "source_host",
+    "destination",
+    "destination_hostname",
+    "tool",
+    "duration_ms",
+    "route",
+    "dns",
+    "ping",
+    "reachable",
+    "exit_status"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "event_type": { "const": "network_health" },
+    "project": { "const": "soc-xdr-advanced-lab" },
+    "test_id": { "type": "string", "pattern": "^P00-NH-[A-Za-z0-9-]+$" },
+    "timestamp_utc": { "type": "string", "format": "date-time" },
+    "source_host": { "type": "string", "minLength": 1 },
+    "destination": { "type": "string", "minLength": 1 },
+    "destination_hostname": { "type": "string", "minLength": 1 },
+    "tool": { "type": "string", "minLength": 1 },
+    "duration_ms": { "type": "number", "minimum": 0 },
+    "route": { "type": "string" },
+    "dns": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "resolved", "addresses"],
+      "properties": {
+        "name": { "type": "string" },
+        "resolved": { "type": "boolean" },
+        "addresses": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["packets_sent", "packets_received", "loss_percent", "rtt_ms"],
+      "properties": {
+        "packets_sent": { "type": "integer", "minimum": 1 },
+        "packets_received": { "type": "integer", "minimum": 0 },
+        "loss_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "rtt_ms": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "reachable": { "type": "boolean" },
+    "exit_status": { "type": "integer" }
+  }
+}

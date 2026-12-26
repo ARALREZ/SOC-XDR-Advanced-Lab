@@ -1,0 +1,18 @@
+=== FINAL VERIFICATION kali 2026-12-26T09:38:41+00:00 ===
+kali
+Operating System: Kali GNU/Linux Rolling
+          Kernel: Linux 7.2.15+kali-amd64
+2026-12-26T09:38:41+00:00
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             192.168.122.112/24 <IPV6-LINKLOCAL-REDACTED>/64 
+default via 192.168.122.1 dev eth0 proto dhcp src 192.168.122.112 metric 100 
+192.168.122.0/24 dev eth0 proto kernel scope link src 192.168.122.112 metric 100 
+192.168.122.178 dev eth0 src 192.168.122.112 uid 0 
+192.168.122.208 dev eth0 src 192.168.122.112 uid 0 
+192.168.122.178 ping=ok
+192.168.122.208 ping=ok
+my-agent [192.168.122.208] 22 (ssh) open
+my-server [192.168.122.178] 1514 (?) open

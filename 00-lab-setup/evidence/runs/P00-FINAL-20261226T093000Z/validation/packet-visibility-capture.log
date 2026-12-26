@@ -1,0 +1,5 @@
+tcpdump: data link type LINUX_SLL
+tcpdump: listening on any, link-type LINUX_SLL (Linux cooked v1), snapshot length 262144 bytes
+7 packets captured
+7 packets received by filter
+0 packets dropped by kernel

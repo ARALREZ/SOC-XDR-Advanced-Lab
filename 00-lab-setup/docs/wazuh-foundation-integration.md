@@ -1,8 +1,17 @@
 # Wazuh Foundation Integration — Project 00
 
-**Reconciled:** 2026-12-25 (live read-only verification run
-`P00-AGENT001-20261225T130454Z`; evidence under
+**Reconciled:** 2026-12-26 (live verification run
+`P00-FINAL-20261226T093000Z`; evidence under
+[../evidence/runs/P00-FINAL-20261226T093000Z/](../evidence/runs/P00-FINAL-20261226T093000Z/);
+prior 2026-12-25 run retained under
 [../evidence/runs/P00-AGENT001-20261225T130454Z/](../evidence/runs/P00-AGENT001-20261225T130454Z/))
+
+**2026-12-26 update:** the same Wazuh baseline was re-verified live (services active,
+holds intact, Indexer cluster `green` with 1 node/149 active shards/0 unassigned,
+Agent `001` connected). Two reviewed additive Project 00 changes were made with exact
+backups: network-health JSON localfile on `my-agent` and alert-only Manager rule
+`100100`; end-to-end event delivery was proven (1 alert, 1 Indexer hit). Physical
+server onboarding remains `DEFERRED / NOT VERIFIED`.
 
 **Basis:** Project 00 does not install or operate a second Wazuh stack. It references
 and verifies the existing Foundation Wazuh deployment. Core platform health and real
@@ -14,11 +23,11 @@ items not retested.
 
 | Component | Host | Version | Role | Status |
 |---|---|---|---|---|
-| Wazuh Manager | `my-server` (`192.168.122.178`) | `4.14.10-1` (held) | Event reception TCP/1514, enrollment TCP/1515, analysis/rules, API loopback TCP/55000 | `VERIFIED LIVE` 2026-12-25 (active/enabled; Manager daemons running) |
-| Wazuh Indexer | `my-server` | `4.14.10-1` (held) | Alert/event indexing/search; REST TCP/9200, transport TCP/9300 loopback-only | `VERIFIED LIVE` 2026-12-25 (cluster `green`, 1 node, 146 active shards, 0 unassigned, pending tasks 0) |
-| Wazuh Dashboard | `my-server` | `4.14.10-1` (held) | Web UI HTTPS TCP/443; points to local API `https://127.0.0.1:55000` | `VERIFIED LIVE` 2026-12-25 (HTTPS 302 local and on `192.168.122.178:443`; authenticated visual UI login not performed) |
-| Filebeat | `my-server` | `7.10.2-2` (held) | Ships Wazuh alerts to Indexer; separate version scheme compatible with Indexer 4.14.10 | `VERIFIED LIVE` 2026-12-25 (active/enabled; config/output tests OK; registry fresh; no recent errors) |
-| Wazuh Agent `001` | `my-agent` (`192.168.122.208`) | `4.14.10-1` (held) | Endpoint collection/delivery to Manager `192.168.122.178:1514/TCP` | `VERIFIED LIVE` 2026-12-25 (active/enabled; PID `1276`; state `connected`; stale PID absent) |
+| Wazuh Manager | `my-server` (`192.168.122.178`) | `4.14.10-1` (held) | Event reception TCP/1514, enrollment TCP/1515, analysis/rules, API loopback TCP/55000 | `VERIFIED LIVE` 2026-12-26 (active/enabled; Manager daemons running) |
+| Wazuh Indexer | `my-server` | `4.14.10-1` (held) | Alert/event indexing/search; REST TCP/9200, transport TCP/9300 loopback-only | `VERIFIED LIVE` 2026-12-26 (cluster `green`, 1 node, 149 active shards, 0 unassigned) |
+| Wazuh Dashboard | `my-server` | `4.14.10-1` (held) | Web UI HTTPS TCP/443; points to local API `https://127.0.0.1:55000` | `VERIFIED LIVE` 2026-12-26 (HTTPS 302 local and on `192.168.122.178:443`; authenticated visual UI login not performed) |
+| Filebeat | `my-server` | `7.10.2-2` (held) | Ships Wazuh alerts to Indexer; separate version scheme compatible with Indexer 4.14.10 | `VERIFIED LIVE` 2026-12-26 (active/enabled; config/output tests OK; live alert indexed) |
+| Wazuh Agent `001` | `my-agent` (`192.168.122.208`) | `4.14.10-1` (held) | Endpoint collection/delivery to Manager `192.168.122.178:1514/TCP` | `VERIFIED LIVE` 2026-12-26 (active/enabled; all Agent daemons running; established TCP to Manager; Active on Manager) |
 
 Historical Wazuh `4.9.2` references in old Advanced files are obsolete.
 
@@ -102,7 +111,7 @@ References:
 |---|---|---|---|
 | SSH authentication events | `my-agent` | Existing `journald` input → Wazuh Agent with built-in rules (`5710`, `5503` observed historically; `5710` verified live 2026-12-25) | `VERIFIED OPERATIONAL` 2026-12-25. Do **not** add `/var/log/auth.log` as a second input; selected existing `<localfile>` config confirms journald, Suricata, Zeek, audit etc. and no `/var/log/auth.log` input |
 | File integrity monitoring (FIM) | `my-agent` | Syscheck/Whodata on `/opt/wazuh-fim-lab/watch` (rule `100030`, Project 03) | `DOCUMENTED FOUNDATION BASELINE` (Foundation P00 2026-12-17; not retested) |
-| Suricata EVE | `my-agent` (`enp1s0`) | `/var/log/suricata/eve.json` | `VERIFIED LIVE` 2026-12-25: Suricata `8.0.9` active/enabled, EVE fresh `14:18 CET`. Foundation P06-owned |
+| Suricata EVE | `my-agent` (`enp1s0`) | `/var/log/suricata/eve.json` | `VERIFIED LIVE` 2026-12-26: Suricata `8.0.9` active/enabled, EVE fresh `10:38 CET`. Foundation P06-owned |
 | Zeek logs | `my-agent` (`enp1s0`) | `/opt/zeek/logs/current/conn.log` (symlink to spool), `http.log`, `dns.log`, `ssl.log` JSON | `FAILED`: Zeek `9.0.2` `zeekctl status` crashed; no process; logs stale since `2026-12-23 18:54 CET`. Foundation P06-owned; not restarted |
 | Optional Tracecat/Temporal Docker stack | `my-server` | Independent Compose `/opt/tracecat/docker-compose.yml`; not Wazuh-managed telemetry and not a dependency | `RUNNING — FUNCTIONALITY UNVERIFIED` 2026-12-25 (core health verified; MCP failed; LiteLLM high CPU; worker healthchecks missing) |
 

@@ -1,56 +1,74 @@
 # Infrastructure Verification — Project 00
 
-**Created:** 2026-12-24 (updated 2026-12-25)
+**Created:** 2026-12-24 (updated 2026-12-26)
 
-**Run status:** **PARTIAL** — live read-only verification was performed 2026-12-25
-under run `P00-AGENT001-20261225T130454Z` for Fedora/`my-server`/`my-agent` (and
-Kali reachability only). Agent `001` was already auto-recovered before the run; no
-host/configuration/service/container/firewall change was applied. Evidence is under
+**Run status:** **PARTIAL — NOT COMPLETE.** The 2026-12-26 live run
+`P00-FINAL-20261226T093000Z` verified Fedora, `my-server`, `my-agent` and Kali live
+and completed the mandatory virtual-lab checks: route/DNS baseline, bounded
+packet-capture proof, Wazuh API failure paths, network-health telemetry end-to-end,
+hash-verified backup/isolated restore check and documentation reconciliation.
+Evidence is under
+[../evidence/runs/P00-FINAL-20261226T093000Z/](../evidence/runs/P00-FINAL-20261226T093000Z/).
+A supplemental read-only Zeek/Suricata recheck is recorded under
+[../evidence/runs/P00-SENSORS-20261226T094855Z/](../evidence/runs/P00-SENSORS-20261226T094855Z/).
+The **physical server was deliberately deferred per operator instruction** and
+remains unverified; overall Project 00 cannot be marked COMPLETE until it is
+onboarded with real evidence. Optional Tracecat–Wazuh integration/workflow criteria
+(`P00-AC-06`, `P00-AC-09`) remain `NOT RUN` and are not required for the Wazuh
+foundation. Prior 2026-12-25 evidence is retained at
 [../evidence/runs/P00-AGENT001-20261225T130454Z/](../evidence/runs/P00-AGENT001-20261225T130454Z/).
-Remaining unverified items: Kali authenticated internal inventory (SSH auth denied),
-full traceroute/MTR/DNS route baseline, bounded packet-capture visibility proof,
-network-health telemetry, Advanced backup/restore test, optional Tracecat–Wazuh
-integration/workflows.
 
-**Purpose:** provide a concise, repeatable, read-only baseline check for the shared
-Advanced infrastructure and record results with provenance. This is not a replacement
-for the Foundation validation scripts; it complements them.
+**Purpose:** provide a concise, repeatable baseline check for the shared Advanced
+infrastructure and record results with provenance. This complements the Foundation
+validation scripts and does not replace them.
 
-## 1. Status summary
+## 1. Status summary — 2026-12-26
 
-| Check area | Status | Evidence |
+| Check area | Status | Evidence (under latest run unless noted) |
 |---|---|---|
-| Live host identity/OS/kernel/memory/disk on Fedora, `my-server`, `my-agent`, Kali | `VERIFIED LIVE` for Fedora/`my-server`/`my-agent`; Kali `BLOCKED`/`UNVERIFIED` (SSH auth denied; ping/TCP22 reachable) | `metadata/host-baseline.md`, `metadata/fedora-libvirt-time.txt`, `my-server/host-state.txt`, `my-agent/agent-after.txt`, `validation/kali-readonly-check.txt` |
-| Interface, address, route and time sync | Fedora/`my-server`/`my-agent` `VERIFIED LIVE` (all synchronized, NTP active; Fedora RTC local-time warning); Kali `UNVERIFIED` | `metadata/fedora-libvirt-time.txt`, `my-server/host-state.txt`, `my-agent/agent-after.txt` |
-| Fedora libvirt network/bridge/tap inventory | `VERIFIED LIVE` 2026-12-25 (`qemu:///system`: NAT default, `virbr0 192.168.122.1/24`, `vnet7/9/10` ↔ 3 running domains) | `metadata/fedora-libvirt-time.txt` |
-| Wazuh service/version/Agent `001` health | `VERIFIED LIVE` 2026-12-25 (services active/enabled; held; Agent `001` Active/connected PID 1276; stale PID absent; auto-recovered before run) | `my-server/wazuh-health.txt`, `my-server/agent-control-before.txt`, `my-server/agent-control-after.txt`, `my-agent/agent-before.txt`, `my-agent/agent-after.txt`, `my-agent/pid-state-before.txt` |
-| Real endpoint-to-Manager event delivery | `VERIFIED OPERATIONAL` 2026-12-25 (1 journald event → 1 alert rule `5710` → 1 Indexer hit; no duplicate) | `my-agent/event-generation.txt`, `my-agent/agent-logs.txt`, `my-server/event-receipt.txt`, `my-server/indexer-event-check.txt` |
-| Filebeat output | `VERIFIED LIVE` 2026-12-25 (config/output OK, registry fresh, no recent errors) | `my-server/wazuh-health.txt` |
-| Wazuh API loopback binding and remote refusal | `VERIFIED LIVE` 2026-12-25 (`127.0.0.1:55000`, unauth 401, remote TCP/55000 unreachable; authenticated read-only API 200 with secrets in memory only) | `my-server/exposure.txt`, `my-server/wazuh-api-auth.txt`, `metadata/fedora-libvirt-time.txt` |
-| Optional Tracecat/Temporal stack inventory/health | `VERIFIED LIVE` inventory; `RUNNING — FUNCTIONALITY UNVERIFIED` for function (15 running containers, API/UI 200, Postgres/Redis/MinIO healthy, Temporal SERVING/752 workflows, error bursts, MCP failed, LiteLLM high CPU, 5 worker healthchecks missing) | `my-server/docker-inventory.txt`, `my-server/docker-networks-volumes-health.txt`, `my-server/temporal-tracecat-focused.txt`, `my-server/temporal-tracecat.txt`, `my-server/temporal-errors.txt`, `my-server/litellm-mcp-temporal-recent.txt` |
-| Tracecat/Temporal authenticated integration and Wazuh workflows | `UNVERIFIED` / `NOT RUN` (optional extension; not attempted) | — |
-| Caddy/exposure/host firewall | `VERIFIED LIVE` 2026-12-25 (my-server 0.0.0.0:443/8080/1514/1515; loopback 55000/9200/9300; UFW/firewalld inactive, 136 nft lines Docker tables; my-agent UFW inactive, 0 nft lines; Fedora reachability matrix captured) | `my-server/exposure.txt`, `my-agent/adv01-readiness.txt`, `metadata/fedora-libvirt-time.txt` |
-| Packet-capture visibility proof | `UNVERIFIED` / NOT RUN | — |
-| Control-known-test flow from Kali to Agent | `UNVERIFIED` / NOT RUN (Kali internal access blocked; no PCAP) | — |
+| Live host identity/OS/kernel/memory/disk on Fedora, `my-server`, `my-agent`, Kali | `VERIFIED LIVE` 2026-12-26 | `fedora/host-network-libvirt.txt`, `my-server/host-network-time.txt`, `my-agent/host-network-time.txt`, `kali/host-network-time.txt`, `*/final-verification.txt` |
+| Interface, address, route and time sync | `VERIFIED LIVE` 2026-12-26 (all four hosts NTP synchronized/active; Fedora RTC local-time warning) | same host files |
+| Fedora libvirt network/bridge/tap inventory | `VERIFIED LIVE` 2026-12-26 (`qemu:///system`: NAT default, `virbr0 192.168.122.1/24`, `vnet0/1/2` ↔ 3 running domains) | `fedora/host-network-libvirt.txt`, `fedora/final-verification.txt` |
+| Route/DNS baseline | `PASS` 2026-12-26 (ping/traceroute/MTR/DNS from four hosts; tool absence recorded; DNS behavior documented) | `fedora/route-dns-connectivity.txt`, `my-server/route-dns-connectivity.txt`, `my-agent/route-dns-connectivity.txt`, `kali/route-dns-connectivity.txt` |
+| Packet-capture visibility | `PASS` 2026-12-26 (7 packets, 0 drops; sanitized Linux cooked PCAP) | `validation/packet-visibility.txt`, `validation/packet-visibility-my-agent.pcap` |
+| Wazuh service/version/Agent `001` health | `VERIFIED LIVE` 2026-12-26 (Manager/Indexer/Dashboard `4.14.10-1`, Filebeat `7.10.2-2`, all held and active/enabled; Agent `001` Active/connected) | `my-server/wazuh-services.txt`, `my-server/package-versions.txt`, `my-server/final-verification.txt`, `my-agent/services-wazuh.txt`, `my-agent/final-verification.txt` |
+| Real endpoint-to-Manager event delivery | `VERIFIED OPERATIONAL` 2026-12-26 (network-health rule `100100`, 1 alert, 1 Indexer hit); prior SSH `5710` delivery retained 2026-12-25 | `validation/network-health-e2e.txt`, `validation/network-health-indexer.txt`; prior run files |
+| Filebeat output | `VERIFIED LIVE` 2026-12-26 (`test config` OK, `test output` OK, server `7.10.2`) | `my-server/post-change-health.txt`, `my-server/wazuh-services.txt` |
+| Wazuh API loopback binding and remote refusal | `VERIFIED LIVE` 2026-12-26 (`127.0.0.1:55000`, unauth 401, remote unreachable) | `my-server/final-verification.txt`, `my-server/api-firewall-checks.txt` |
+| Wazuh API failure paths (`P00-AC-07`) | `PASS` 2026-12-26 (invalid creds 401, malformed input 401/400, invalid token 401, empty result 200/0 items, controlled timeout 2.03 s) | `validation/failure-path-api.txt` |
+| Network-health collector/schema/ingestion (`P00-AC-08`) | `PASS` 2026-12-26 (schema 1.0 validation 0 errors; collector → Agent JSONL → Manager alert → 1 Indexer hit) | `validation/network-health-e2e.txt`, `validation/network-health-schema-validation.txt`, `validation/network-health-indexer.txt` |
+| Backup and isolated restore (`P00-AC-10`) | `PASS` 2026-12-26 (exact backups with SHA-256; isolated restore hash/XML check; Manager rules tar extract/compare unchanged; live config not overwritten) | `validation/backup-restore-test.txt`, `my-agent/network-health-deploy.txt`, `my-server/network-health-deploy.txt` |
+| Active Response applicability review | `REVIEWED — NOT EXECUTED` (rule `100005` → `firewall-drop`, local, 600 s; `my-agent` iptables `v1.8.10 (nf_tables)`, 0 nft rules; physical server unverified) | `validation/active-response-review.txt` |
+| Sensor state (`my-agent`) | Suricata `8.0.9` `VERIFIED LIVE` (active/enabled, AF_PACKET `enp1s0`, EVE fresh `2026-12-26T09:48:55Z`; high-volume SID `2200121` observed, unchanged); Zeek `9.0.2` `FAILED` (crashed, no process/systemd unit, stale logs since 2026-12-23; Foundation P06-owned; not restarted) | `my-agent/sensors-logs-firewall.txt`, `my-agent/final-verification.txt`; supplemental `evidence/runs/P00-SENSORS-20261226T094855Z/my-agent/zeek-suricata.txt`, `zeek-diagnostics.txt` |
+| Additional `my-agent` services | Apache2 `2.4.58-1ubuntu8.21` active/enabled on `*:80`; CUPS `2.4.7-1.2ubuntu7.17` active on loopback `631` | `my-agent/additional-services.txt`, `my-agent/tool-firewall-inventory.txt` |
+| Optional Tracecat/Temporal stack inventory/health | Inventory 15 running containers; `RUNNING — FUNCTIONALITY UNVERIFIED`; MCP failed; LiteLLM high CPU; 5 workers lack healthchecks (2026-12-25 functional detail retained) | `my-server/logs-exposure.txt`; prior run files |
+| Tracecat/Temporal authenticated integration and Wazuh workflows | `NOT RUN` / `PLANNED` (optional; not required) | — |
+| Physical-server onboarding | `DEFERRED / NOT VERIFIED` per operator instruction | `physical-server/not-verified.txt` |
 
-Acceptance result fields used: `PASS`, `FAIL`, `BLOCKED`, `NOT RUN` (plus `PARTIAL`
-for mixed evidence in [checklist-status.md](checklist-status.md)). Never convert
-`NOT RUN` or a configuration file into `PASS`.
+Result labels: `PASS`, `FAIL`, `BLOCKED`, `NOT RUN` (plus `PARTIAL` for mixed
+evidence in [checklist-status.md](checklist-status.md)). Never convert `NOT RUN` or a
+configuration file into `PASS`.
 
 ## 2. Safety preconditions
 
 Before running any check:
 
 - Confirm this is the owned isolated lab; never target third-party systems.
-- Run read-only commands only. Do not install, restart, reconfigure or change firewall
-  or network state.
-- Record UTC timestamps (`date -u --iso-8601=seconds`) and the host/vantage point.
-- Sanitize output: no passwords, tokens, agent keys (`client.keys`), private keys or
-  unredacted captures.
+- Start read-only. Any approved configuration change requires an exact backup with
+  SHA-256, a minimal additive edit (never overwrite full `ossec.conf`), validation,
+  one controlled restart of only the affected service, post-change health checks and a
+  documented rollback path.
+- Record UTC timestamps (`date -u --iso-8601=seconds`) and host/vantage point.
+- Sanitize output: no passwords, tokens, agent keys (`client.keys`), private keys,
+  API passwords or unredacted captures. Redact MAC addresses, hardware identifiers,
+  UUIDs and IPv6 link-local addresses from retained evidence.
 - Do not run `docker system prune`, volume/network deletion or broad cleanup.
-- Preserve existing uncommitted work in both repositories.
+- Preserve existing uncommitted work in both repositories; do not stage/commit/push
+  without authorization.
+- Do not restart Zeek (Foundation P06-owned) or unrelated services.
+- Do not execute Active Response or start ADV-01 from Project 00.
 
-## 3. Per-host read-only discovery (Phase 00.0)
+## 3. Per-host discovery commands
 
 Run on each Linux host (Fedora, `my-server`, `my-agent`, Kali) as appropriate:
 
@@ -70,137 +88,124 @@ df -hT
 free -h
 ```
 
-Record: hostname, OS/kernel, interfaces, addresses, default gateway, route selection
-and source address, DNS resolver configuration, timezone/NTP sync state and disk/memory.
+Record hostname, OS/kernel, interfaces/addresses, default gateway, route selection and
+source address, DNS resolver configuration, timezone/NTP sync state and disk/memory.
 
 ### Fedora / libvirt (read-only)
 
 ```bash
-virsh net-list --all
-virsh list --all
+virsh -c qemu:///system net-list --all
+virsh -c qemu:///system list --all
+virsh -c qemu:///system net-dumpxml default
+for d in Kali ubuntu-desktop Ubuntu-Server; do virsh -c qemu:///system domiflist "$d"; done
 ip -br link
 ```
 
-For each libvirt network, inspect `virsh net-dumpxml <network>` read-only and record
-bridge name, forward mode (NAT/routed/isolated), DHCP range and any host routes.
-Do not modify networks.
+Record bridge, forward mode (NAT/routed/isolated), DHCP range, vnet mapping and host
+routes. Use `qemu:///system`; the default `qemu:///session` does not show lab domains.
+Do not modify networks. Redact domain UUIDs and MAC addresses from retained evidence.
 
 ### `my-server`
 
 ```bash
 systemctl is-active wazuh-manager wazuh-indexer wazuh-dashboard filebeat
 systemctl is-enabled wazuh-manager wazuh-indexer wazuh-dashboard filebeat
-dpkg-query -W -f='${binary:Package} ${Version} ${Status}\n' \
-  wazuh-manager wazuh-indexer wazuh-dashboard filebeat
+dpkg-query -W -f='${Package} ${Version}\n' \
+  wazuh-manager wazuh-indexer wazuh-dashboard wazuh-agent filebeat 2>/dev/null
 apt-mark showhold | sort
-sudo ss -lntup | grep -E ':(443|1514|1515|55000|9200|9300)\b'
-sudo cat /var/ossec/api/configuration/api.yaml   # verify host: ['127.0.0.1']; sanitize credentials if any
+sudo ss -lntup
+sudo grep -nE 'host:|port:' /var/ossec/api/configuration/api.yaml
+curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1:55000/
 docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
 docker network ls
 docker volume ls
 ```
 
-Record the Wazuh versions/holds/listeners and the optional independent Tracecat/Temporal
-Docker inventory without modifying it. Do not display secrets or API credentials.
-The 2026-12-25 read-only check observed 15 running containers and 3 exited in the
-`tracecat` Compose project; this is presence evidence only, not health/integration
-acceptance.
-
 ### `my-agent`
 
 ```bash
-systemctl is-active wazuh-agent ssh suricata
-systemctl is-enabled wazuh-agent ssh suricata 2>/dev/null
-dpkg-query -W -f='${binary:Package} ${Version}\n' wazuh-agent suricata 2>/dev/null
-/opt/zeek/bin/zeek --version 2>/dev/null || record "Zeek not present/available"
+systemctl is-active wazuh-agent ssh suricata apache2 cups auditd
+systemctl is-enabled wazuh-agent ssh suricata apache2 cups auditd 2>/dev/null
+dpkg-query -W -f='${Package} ${Version}\n' \
+  wazuh-agent suricata apache2 apache2-bin cups auditd 2>/dev/null
+/opt/zeek/bin/zeek --version 2>/dev/null || echo 'Zeek not available'
+sudo /opt/zeek/bin/zeekctl status 2>/dev/null || true
 apt-mark showhold | sort
-sudo ss -lntup | head
-sudo grep -E '<address>|<port>|<protocol>' /var/ossec/etc/ossec.conf
-sudo grep -E 'log_format|localfile' /var/ossec/etc/ossec.conf | head -40
-systemctl is-active auditd 2>/dev/null || true
+sudo ss -lntp
+sudo grep -nE '<address>|<port>|<protocol>|log_format|location' /var/ossec/etc/ossec.conf
 ip -br addr show dev enp1s0
+sudo iptables -V; sudo iptables -S
+sudo ufw status; systemctl is-active firewalld; sudo nft list ruleset | wc -l
 ```
 
-Verify: Agent Manager endpoint is `192.168.122.178`, port `1514`, protocol `tcp`; SSH
-authentication events are available in journald and are not duplicated via a second
-authentication-log input; Zeek/Suricata versions and active capture interface match
-documented values. Do not print `client.keys`.
-
-Reference for sensor state:
-[Foundation P06 README](https://github.com/ARALREZ/Wazuh-SOC-Lab/blob/main/06-network-security-monitoring/README.md).
+Verify Agent Manager endpoint `192.168.122.178:1514/tcp`, journald SSH input with no
+duplicate `/var/log/auth.log` localfile, Apache/CUPS listeners and sensor state. Do
+not print `client.keys`.
 
 ### Kali
 
 ```bash
 date -u --iso-8601=seconds
+hostnamectl
 ip -br addr
 ip route
-ip route get 192.168.122.208
 ip route get 192.168.122.178
+ip route get 192.168.122.208
+for t in traceroute mtr ping dig nc tcpdump tshark; do command -v "$t" || echo "$t absent"; done
+dig +short my-server @192.168.122.1
+dig +short my-agent @192.168.122.1
 ```
-
-Record the selected source address and route. Do not run attack simulations during
-read-only discovery.
 
 ## 4. Wazuh health and exposure recheck
 
-On `my-server` (using existing Foundation scripts or documented read-only checks):
-
 ```bash
-cd /path/to/Wazuh-SOC-Lab/00-wazuh-installation-and-agent-deployment
-sudo bash scripts/verify-wazuh-versions.sh server   # use documented role/expected version
-sudo bash scripts/verify-baseline.sh               # existing checker; inspect before use
 sudo /var/ossec/bin/agent_control -lc
+systemctl is-active wazuh-manager wazuh-indexer wazuh-dashboard filebeat
+filebeat test config -c /etc/filebeat/filebeat.yml
+filebeat test output -c /etc/filebeat/filebeat.yml
 ```
 
-Only run commands you have reviewed; quote script paths relative to the canonical
-Foundation repository. Expected values from Foundation 2026-11-21/12-17:
-`4.14.10-1`/`7.10.2-2`, Agent `001` Active, API `127.0.0.1:55000`, Indexer loopback
-`9200/9300`, Dashboard TLS `443`.
+Authenticated API/Indexer checks must read credentials into memory only (never print
+or save them); record status codes, counts and rule/test IDs only. Dashboard visual UI
+login was not performed; HTTPS `302` is reachability, not authenticated UI health.
 
-Authenticated Dashboard/API plugin verification remains a manual human check; an
-HTTP response alone does not prove authenticated application health.
+## 5. Time alignment and packet-visibility proof
 
-References:
-[Foundation baseline status](https://github.com/ARALREZ/Wazuh-SOC-Lab/blob/main/00-wazuh-installation-and-agent-deployment/STATUS.md),
-[network exposure verification](https://github.com/ARALREZ/Wazuh-SOC-Lab/blob/main/00-wazuh-installation-and-agent-deployment/docs/08-network-exposure-and-hardening.md).
-
-## 5. Time alignment and packet-visibility proof (Phase 00.1)
-
-1. Compare UTC time and NTP synchronization state across all hosts; record any offset.
-2. Generate one short, harmless, test-ID-labelled TCP/22 flow from Kali to
-   `my-agent` only after baseline review (do not alter SSH auth policy).
-3. If proving capture visibility, run a bounded capture on the proposed interface
-   (for example `my-agent/enp1s0`) and confirm the flow is visible. Do not assume
-   Fedora sees VM-to-VM unicast; do not enable promiscuous mode or change bridge
-   configuration without approval.
-4. Hash retained sanitized PCAP/output and record tool, filter, interface and time
-   window.
+1. Compare UTC time and NTP state across all hosts; all four were synchronized/active
+   on 2026-12-26.
+2. Generate one short harmless test-ID-labelled TCP/22 flow from Kali to `my-agent`;
+   do not alter SSH auth policy.
+3. Run a bounded capture on the proposed interface. On `my-agent`, use a
+   link-layer-sanitized capture (`-i any -y LINUX_SLL`) so no hardware MAC is
+   retained:
+   `sudo timeout 10 tcpdump -i any -y LINUX_SLL -nn -s 0 -U -w /tmp/flow.pcap 'host 192.168.122.112 and host 192.168.122.208 and tcp port 22'`.
+4. Confirm SYN/SYN-ACK/ACK/FIN and SSH banner; zero the SLL source address bytes in
+   the retained copy; hash the sanitized PCAP and record tool/filter/interface/window.
+5. Do not assume Fedora sees VM-to-VM unicast; do not change bridge/mirror config
+   without approval.
 
 ## 6. Evidence recording template
 
-For each verification run record:
+For each run record: test ID, UTC timestamps, operator, repository commit and
+working-tree state; host/vantage, command, exit status, sanitized output; expected vs
+observed; result; discrepancies and reconciliation; SHA-256 of retained files.
+Actual evidence only — never placeholder evidence. Retained sensitive identifiers must
+be redacted and `SHA256SUMS` verified with `sha256sum -c`.
 
-- Test ID, date/time in UTC, operator, repository commit and working-tree state.
-- Host/vantage point, command, exit status and relevant sanitized output.
-- Expected documented value vs observed value; `PASS`/`FAIL`/`BLOCKED`/`NOT RUN`.
-- Any discrepancy with Foundation docs and how it was reconciled.
-- SHA-256 of retained evidence files.
-
-Store actual evidence only after a run under an evidence directory; do not create
-placeholder evidence claiming execution.
-
-## 7. Current known discrepancies to recheck
+## 7. Current known discrepancies (2026-12-26)
 
 | Discrepancy | Documented/live interpretation | Live status |
 |---|---|---|
-| Old Advanced Wazuh `4.9.2` vs Foundation `4.14.10-1` | `4.14.10-1` is canonical baseline | `VERIFIED LIVE` 2026-12-25: Manager/Indexer/Dashboard/Agent `4.14.10-1`, Filebeat `7.10.2-2`, all held |
-| Old Advanced Suricata `7.0.3` on `my-server` vs Foundation P06 Suricata on `my-agent` | Foundation P06 places Suricata on `my-agent`, live `8.0.9` (earlier `8.0.8`) | `VERIFIED LIVE` 2026-12-25: Suricata `8.0.9` active/enabled on `my-agent`, EVE fresh; not on `my-server` |
-| Old Advanced Fedora `192.168.122.1` | Fedora observed `192.168.200.56` (previously Foundation record `172.16.62.231`); `192.168.122.1` is Fedora `virbr0` gateway/trusted source on the VM subnet | `VERIFIED LIVE` 2026-12-25 |
-| Zeek listed TODO/not installed vs Foundation P06 Zeek `9.0.2` on `my-agent` | Foundation P06 documents Zeek `9.0.2` | Installed but `FAILED`: live `zeekctl status` crashed, logs stale since `2026-12-23 18:54 CET`; Foundation P06-owned, not restarted |
-| Optional Tracecat `1.3.0`/Temporal `1.27.1` stack on `my-server` | Not a Wazuh dependency; inspect read-only, no unauthorized changes | `VERIFIED LIVE` inventory/core health 2026-12-25; `RUNNING — FUNCTIONALITY UNVERIFIED`; MCP `FAILED` (`Issuer URL must be HTTPS`); LiteLLM high CPU; worker healthchecks missing; Temporal partial due log error bursts |
-| Kali internal inventory | Foundation documented Kali Linux/address | `BLOCKED`/`UNVERIFIED` by SSH auth denial; ping/TCP22 from Fedora `VERIFIED LIVE` |
-| Advanced repository root README stale statements | Out of scope for this task; not modified | Documented gap |
-| Agent `001` stale PID outage | Prior finding `wazuh-agentd-1266.pid` referenced `sd-pam` PID 1266 | Auto-recovered at 2026-12-25 12:44 CET boot by `wazuh-control` stale-PID cleanup; PID 1276 connected; no manual repair; no pre-deletion backup |
-| Previous credential exposure | Wazuh API key/Agent `001` client key appeared in prior diagnostic output | Recorded security finding S-01; values not reproduced; rotation proposal pending approval, no rotation done |
-| Missing healthchecks | Prior session added some Compose healthchecks; live coverage rechecked | 5 Tracecat worker/executor containers still `has_healthcheck=no`; no further modification authorized |
+| Old Advanced Wazuh `4.9.2` vs Foundation `4.14.10-1` | `4.14.10-1` canonical; Filebeat `7.10.2-2` | `VERIFIED LIVE` 2026-12-26, all held |
+| Old Advanced Suricata `7.0.3` on `my-server` vs Foundation P06 on `my-agent` | Suricata on `my-agent` `enp1s0` | `VERIFIED LIVE` 2026-12-26: `8.0.9` active/enabled, EVE fresh; not on `my-server` |
+| Old Advanced Fedora `192.168.122.1` / `172.16.62.231` | Management `192.168.200.56`; `.122.1` is `virbr0` gateway | `VERIFIED LIVE` 2026-12-26 |
+| Libvirt vnet names changed | Dynamic names; don't reuse old values | 2026-12-26: `Kali vnet0`, `ubuntu-desktop vnet1`, `Ubuntu-Server vnet2`; `fedora` shut off |
+| Zeek listed TODO vs installed `9.0.2` | Foundation P06-owned | `FAILED`: crashed, no process/no systemd unit, logs stale since 2026-12-23; host rebooted since; crash diag no core/`reporter.log`; not restarted (rechecked `P00-SENSORS-20261226T094855Z`) |
+| `my-agent` only TCP/22 listening (prior docs) | Observed Apache2 `*:80` and CUPS loopback `631` | Corrected in docs; services `VERIFIED LIVE` 2026-12-26 |
+| Kali internal inventory/state | Prior 2026-12-25 SSH auth denied | `VERIFIED LIVE` 2026-12-26; `mtr` absent, other tools present |
+| DNS resolution of lab names | Vantage-dependent | Kali NOERROR via `.122.1`; Fedora NXDOMAIN; Ubuntu guests SERVFAIL; no change made |
+| Optional Tracecat stack | Not a Wazuh dependency | 15 running containers; `RUNNING — FUNCTIONALITY UNVERIFIED`; MCP failed; LiteLLM high CPU; 5 worker healthchecks missing |
+| Physical server vs Project 01 target | Project 01 README names `my-agent`; new architecture intends physical server | Discrepancy documented in Project 00; Project 01 not modified; physical server deferred/unverified |
+| Advanced repository root README stale statements | Out of scope; not modified | Documented gap |
+| Previous credential exposure S-01 | API key / Agent `001` client key appeared in prior output | Values not reproduced; rotation proposal pending; no rotation done |
+| `my-server` ossec.log JSON decoder errors | Pre-existing `Too many fields for JSON decoder` lines observed | Filtered in post-change error check; no new non-decoder errors after restart |

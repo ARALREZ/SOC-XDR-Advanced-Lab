@@ -1,23 +1,28 @@
 # Version and Change Management — Project 00
 
-**Reconciled:** 2026-12-25 (live read-only verification run
-`P00-AGENT001-20261225T130454Z`; evidence under
+**Reconciled:** 2026-12-26 (live verification run
+`P00-FINAL-20261226T093000Z`; evidence under
+[../evidence/runs/P00-FINAL-20261226T093000Z/](../evidence/runs/P00-FINAL-20261226T093000Z/);
+prior 2026-12-25 run retained under
 [../evidence/runs/P00-AGENT001-20261225T130454Z/](../evidence/runs/P00-AGENT001-20261225T130454Z/))
 
 **Basis:** Foundation Project 00 version policy plus live package/hold/service
-verification 2026-12-25. No upgrade, downgrade, package installation/unhold or host
-configuration change was performed.
+verification 2026-12-26. No upgrade, downgrade, package installation/unhold was
+performed. The only live configuration changes were two reviewed additive Project 00
+items with exact backups and rollback (network-health Agent localfile/collector and
+Manager alert-only rule `100100`, documented in
+[operational-safety-and-recovery.md](operational-safety-and-recovery.md)).
 
-## 1. Current pinned platform baseline (live-verified 2026-12-25)
+## 1. Current pinned platform baseline (live-verified 2026-12-26)
 
 | Component | Host | Version | Pin state | Status |
 |---|---|---|---|---|
-| Wazuh Manager | `my-server` | `4.14.10-1` | held (`apt-mark showhold` confirmed) | `VERIFIED LIVE` 2026-12-25 |
-| Wazuh Indexer | `my-server` | `4.14.10-1` | held confirmed | `VERIFIED LIVE` 2026-12-25 |
-| Wazuh Dashboard | `my-server` | `4.14.10-1` | held confirmed | `VERIFIED LIVE` 2026-12-25 |
-| Filebeat | `my-server` | `7.10.2-2` | held confirmed | `VERIFIED LIVE` 2026-12-25 |
-| Wazuh Agent (`001`) | `my-agent` | `4.14.10-1` | held confirmed | `VERIFIED LIVE` 2026-12-25 |
-| Suricata | `my-agent` | `8.0.9` | package installed | `VERIFIED LIVE` 2026-12-25 (active/enabled, EVE fresh; Foundation P06) |
+| Wazuh Manager | `my-server` | `4.14.10-1` | held (`apt-mark showhold` confirmed) | `VERIFIED LIVE` 2026-12-26 |
+| Wazuh Indexer | `my-server` | `4.14.10-1` | held confirmed | `VERIFIED LIVE` 2026-12-26 |
+| Wazuh Dashboard | `my-server` | `4.14.10-1` | held confirmed | `VERIFIED LIVE` 2026-12-26 |
+| Filebeat | `my-server` | `7.10.2-2` | held confirmed | `VERIFIED LIVE` 2026-12-26 |
+| Wazuh Agent (`001`) | `my-agent` | `4.14.10-1` | held confirmed | `VERIFIED LIVE` 2026-12-26 |
+| Suricata | `my-agent` | `8.0.9` | package installed | `VERIFIED LIVE` 2026-12-26 (active/enabled, EVE fresh 2026-12-26 10:38 CET; Foundation P06) |
 | Zeek | `my-agent` | `9.0.2` | `/opt/zeek/bin/zeek` | `FAILED` (crashed, logs stale since 2026-12-23; Foundation P06-owned) |
 | Optional Tracecat/Temporal stack | `my-server` | Tracecat `1.3.0`, Temporal `1.27.1` | Docker Compose `/opt/tracecat/docker-compose.yml` | `RUNNING — FUNCTIONALITY UNVERIFIED` (optional, not a Wazuh dependency; MCP failed; LiteLLM high CPU) |
 

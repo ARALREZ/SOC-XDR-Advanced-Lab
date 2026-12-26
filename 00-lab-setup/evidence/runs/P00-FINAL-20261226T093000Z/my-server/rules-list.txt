@@ -1,0 +1,36 @@
+total 80
+drwxrwx--- 2 root  wazuh 4096 Dec 25 18:11 .
+drwxrwx--- 8 wazuh wazuh 4096 Dec 23 22:29 ..
+-rw-r----- 1 root  wazuh 2981 Dec  5 20:01 01_ssh_brute_force_rules.xml
+-rw-r----- 1 root  wazuh 4578 Nov 13 21:18 02_web_attack_rules.xml
+-rw-r----- 1 root  wazuh 4344 Dec 25 18:11 03_fim_system_tampering_rules.xml
+-rw-r----- 1 root  root  3831 Nov 17 16:07 03_fim_system_tampering_rules.xml.before-project05-exclusion-20261129T180130Z
+-rw-r----- 1 root  wazuh 1216 Nov 20 22:21 04_linux_credential_access_rules.xml
+-rw-r----- 1 root  wazuh 1206 Dec 22 20:00 05_correlation_rules.xml
+-rw-r----- 1 root  wazuh  425 Dec 14 22:44 05_host_isolation_test_rules.xml
+-rw-r----- 1 root  wazuh 3850 Dec 14 22:44 05_malware_rules.xml
+-rw-r----- 1 root  wazuh 3314 Nov 17 16:26 fim_system_tampering_rules.xml.isolation-copy-20261117T163501
+-rw-r----- 1 root  wazuh 1694 Nov 20 22:08 linux_credential_access_rules.xml.pre-100045-20261120T221106Z
+-rw-r----- 1 root  wazuh 1420 Nov 20 16:25 linux_credential_access_rules.xml.pre-frequency4-20261120T180949Z
+-rw-r----- 1 root  wazuh 1445 Nov 20 18:09 linux_credential_access_rules.xml.pre-group-20261120T215049Z
+-rw-r----- 1 root  wazuh 1694 Nov 20 22:11 linux_credential_access_rules.xml.pre-restore-20261120T222130Z
+-rw-r----- 1 root  wazuh 1449 Nov 20 21:50 linux_credential_access_rules.xml.pre-tracker-20261120T220803Z
+-rw-r--r-- 1 root  root  7051 Dec 23 17:48 network_rules.xml
+---
+---
+total 340
+-rwxr-x--- 1 root wazuh 26336 Oct 28 18:36 default-firewall-drop
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 disable-account
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 firewalld-drop
+-rwxr-x--- 1 root wazuh 26336 Oct 28 18:36 firewall-drop
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 host-deny
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 ip-customblock
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 ipfw
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 kaspersky
+-rwxr-x--- 1 root wazuh 15273 Oct 28 18:36 kaspersky.py
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 npf
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 pf
+-rwxr-x--- 1 root wazuh  1949 Oct 28 18:36 restart.sh
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 restart-wazuh
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 route-null
+-rwxr-x--- 1 root wazuh 22240 Oct 28 18:36 wazuh-slack

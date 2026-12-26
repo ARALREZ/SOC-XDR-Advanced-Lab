@@ -1,0 +1,47 @@
+=== my-agent sensors/logs/firewall/tools (clean) 2026-12-26T09:38:07+00:00 ===
+--- ssh journald last 30 min ---
+Dec 26 09:35:47 my-agent sshd[5648]: Accepted password for aralrez from 192.168.122.1 port 52978 ssh2
+Dec 26 09:35:47 my-agent sshd[5648]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 26 09:35:47 my-agent sshd[5648]: pam_unix(sshd:session): session closed for user aralrez
+Dec 26 09:35:53 my-agent sshd[5705]: Accepted password for aralrez from 192.168.122.1 port 52988 ssh2
+Dec 26 09:35:53 my-agent sshd[5705]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 26 09:36:49 my-agent sshd[7681]: Accepted password for aralrez from 192.168.122.1 port 55976 ssh2
+Dec 26 09:36:49 my-agent sshd[7681]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 26 09:36:50 my-agent sshd[7681]: pam_unix(sshd:session): session closed for user aralrez
+Dec 26 09:36:50 my-agent sshd[7854]: Accepted password for aralrez from 192.168.122.1 port 55990 ssh2
+Dec 26 09:36:50 my-agent sshd[7854]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 26 09:36:50 my-agent sshd[7854]: pam_unix(sshd:session): session closed for user aralrez
+Dec 26 09:37:11 my-agent sshd[7948]: Accepted password for aralrez from 192.168.122.1 port 45772 ssh2
+Dec 26 09:37:11 my-agent sshd[7948]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 26 09:37:11 my-agent sshd[7948]: pam_unix(sshd:session): session closed for user aralrez
+Dec 26 09:37:20 my-agent sshd[8125]: Accepted password for aralrez from 192.168.122.1 port 43354 ssh2
+Dec 26 09:37:20 my-agent sshd[8125]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 26 09:37:20 my-agent sshd[8125]: pam_unix(sshd:session): session closed for user aralrez
+Dec 26 09:37:28 my-agent sshd[8212]: Accepted password for aralrez from 192.168.122.1 port 45920 ssh2
+Dec 26 09:37:28 my-agent sshd[8212]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 26 09:37:29 my-agent sshd[8212]: pam_unix(sshd:session): session closed for user aralrez
+Dec 26 09:37:35 my-agent sshd[8278]: Accepted password for aralrez from 192.168.122.1 port 35664 ssh2
+Dec 26 09:37:35 my-agent sshd[8278]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+Dec 26 09:37:35 my-agent sshd[8278]: pam_unix(sshd:session): session closed for user aralrez
+Dec 26 09:38:07 my-agent sshd[8383]: Accepted password for aralrez from 192.168.122.1 port 47294 ssh2
+Dec 26 09:38:07 my-agent sshd[8383]: pam_unix(sshd:session): session opened for user aralrez(uid=1000) by aralrez(uid=0)
+--- auth.log duplicate input check ---
+219:    <log_format>journald</log_format>
+220:    <location>journald</location>
+292:    <location>/var/ossec/logs/network-health/network-health.jsonl</location>
+--- suricata ---
+active
+enabled
+suricata	1:8.0.9-0ubuntu0
+-rw-rw-r-- 1 suricata suricata 351156130 2026-12-26 10:38:07.809858791 +0100 /var/log/suricata/eve.json
+2026-12-26T09:38:08+00:00
+{"timestamp":"2026-12-26T10:38:07.802601+0100","flow_id":2007856213986077,"in_iface":"enp1s0","event_type":"alert","src_ip":"192.168.122.1","src_port":47294,"dest_ip":"192.168.122.208","dest_port":22,"proto":"TCP","ip_v":4,"pkt_src":"wire/pcap","community_id":
+--- zeek ---
+Name         Type       Host          Status    Pid    Started
+zeek         standalone localhost     crashed
+zeek_process=none
+-rw-r--r-- 1 root zeek 110444 2026-12-23 18:54:50.375362168 +0100 /opt/zeek/logs/current/conn.log
+-rw-r--r-- 1 root zeek 110444 2026-12-23 18:54:50.375362168 +0100 /opt/zeek/spool/zeek/conn.log
+--- firewall ---
+Status: inactive
+inactive

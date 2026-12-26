@@ -1,0 +1,161 @@
+=== Zeek crash/log diagnostics read-only 2026-12-26T09:49:13+00:00 ===
+--- zeek directories ---
+total 340
+drwxr-sr-x 2 root zeek   4096 Dec 23 18:39 .
+drwxrws--- 7 root zeek   4096 Dec 26 10:48 ..
+-rw-r--r-- 1 root zeek    230 Dec 23 18:50 capture_loss.log
+-rw-r--r-- 1 root zeek    186 Dec 23 18:34 .cmdline
+-rw-r--r-- 1 root zeek 110444 Dec 23 18:54 conn.log
+-rw-r--r-- 1 root zeek  66684 Dec 23 18:54 dns.log
+-rw-r--r-- 1 root zeek    376 Dec 23 18:34 .env_vars
+-rw-r--r-- 1 root zeek   1338 Dec 23 18:51 http.log
+-rw-r--r-- 1 root zeek    198 Dec 23 18:35 known_hosts.log
+-rw-r--r-- 1 root zeek    398 Dec 23 18:39 known_services.log
+-rw-r--r-- 1 root zeek  42874 Dec 23 18:34 loaded_scripts.log
+-rw-r--r-- 1 root zeek   2384 Dec 23 18:48 ntp.log
+-rw-r--r-- 1 root zeek     90 Dec 23 18:34 packet_filter.log
+-rw-r--r-- 1 root zeek      5 Dec 23 18:34 .pid
+-rw-r--r-- 1 root zeek    576 Dec 23 18:37 software.log
+-rw-r--r-- 1 root zeek  29389 Dec 23 18:54 ssh.log
+-rw-r--r-- 1 root zeek   2437 Dec 23 18:54 ssl.log
+-rw-r--r-- 1 root zeek     61 Dec 23 18:34 .startup
+-rw-r--r-- 1 root zeek   2374 Dec 23 18:54 stats.log
+-rwxr-xr-x 1 root zeek     19 Dec 23 18:34 .status
+-rw-r--r-- 1 root zeek     21 Dec 23 18:34 stderr.log
+-rw-r--r-- 1 root zeek    204 Dec 23 18:34 stdout.log
+-rw-r--r-- 1 root zeek   1699 Dec 23 18:49 weird.log
+total 32
+drwxrws--- 6 root    zeek  4096 Dec 23 18:34 .
+drwxr-xr-x 8 root    root  4096 Dec 13 15:53 ..
+drwxr-sr-x 2 aralrez zeek  4096 Dec 14 23:38 2026-12-13
+drwxr-sr-x 2 aralrez zeek  4096 Dec 15 09:25 2026-12-14
+drwxr-sr-x 2 aralrez zeek  4096 Dec 16 09:33 2026-12-15
+drwxrwsr-x 2 aralrez zeek 12288 Dec 23 18:34 2026-12-16
+lrwxrwxrwx 1 root    zeek    20 Dec 23 18:34 current -> /opt/zeek/spool/zeek
+total 48
+drwxrws--- 7 root    zeek  4096 Dec 26 10:48 .
+drwxr-xr-x 8 root    root  4096 Dec 13 15:53 ..
+drwxr-xr-x 2 root    root  4096 Jan 28  2015 brokerstore
+drwxr-xr-x 2 root    root  4096 Jan 28  2015 extract_files
+drwxr-sr-x 4 aralrez zeek  4096 Dec 23 18:34 installed-scripts-do-not-touch
+-rw-r--r-- 1 aralrez zeek 12288 Dec 25 12:10 state.db
+-rw-r--r-- 1 aralrez zeek   308 Dec 23 18:34 stats.log
+drwxrws--- 8 root    zeek  4096 Dec 23 18:34 tmp
+drwxr-sr-x 2 root    zeek  4096 Dec 23 18:39 zeek
+-rw-r--r-- 1 root    zeek  3052 Dec 26 10:48 zeekctl-config.sh
+--- zeek state files ---
+2026-12-14 23:38:37.1030000000         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-14-23-38-36-2811-crash/.rotated.stdout
+2026-12-14 23:38:37.1140000000        108 /opt/zeek/logs/2026-12-13/stdout.17:51:42-23:38:36.log.gz
+2026-12-14 23:38:37.3160000000          5 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-09-25-56-11629-crash/.pid
+2026-12-15 09:25:57.3286612780      44104 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-09-25-56-11629-crash/.crash-diag.out
+2026-12-15 09:25:57.3316612790          0 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-09-25-56-11629-crash/post-terminate.out
+2026-12-15 09:25:57.6156613400          6 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-16-58-21-4431-crash/.pid
+2026-12-15 09:25:58.7966615920         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-09-25-56-11629-crash/.rotated.stderr
+2026-12-15 09:25:58.8026615930        128 /opt/zeek/logs/2026-12-14/stderr.23:38:37-09:25:56.log.gz
+2026-12-15 09:25:58.8586616050         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-09-25-56-11629-crash/.rotated.stdout
+2026-12-15 09:25:58.8656616060        110 /opt/zeek/logs/2026-12-14/stdout.23:38:37-09:25:56.log.gz
+2026-12-15 16:58:22.1466652010       1162 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-16-58-21-4431-crash/.crash-diag.out
+2026-12-15 16:58:22.1496654910          0 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-16-58-21-4431-crash/post-terminate.out
+2026-12-15 16:58:22.4436938510          5 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-09-33-07-4710-crash/.pid
+2026-12-15 16:58:25.2089608280         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-16-58-21-4431-crash/.rotated.stderr
+2026-12-15 16:58:25.2149614080        128 /opt/zeek/logs/2026-12-15/stderr.09:25:57-16:58:21.log.gz
+2026-12-15 16:58:25.2799676920         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-15-16-58-21-4431-crash/.rotated.stdout
+2026-12-15 16:58:25.2879684650        110 /opt/zeek/logs/2026-12-15/stdout.09:25:57-16:58:21.log.gz
+2026-12-16 09:33:08.4016166230       1078 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-09-33-07-4710-crash/.crash-diag.out
+2026-12-16 09:33:08.4036165800          0 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-09-33-07-4710-crash/post-terminate.out
+2026-12-16 09:33:08.6316116690          5 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-20-35-11-4771-crash/.pid
+2026-12-16 09:33:09.7365878670         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-09-33-07-4710-crash/.rotated.stderr
+2026-12-16 09:33:09.7425877380         41 /opt/zeek/logs/2026-12-15/stderr.16:58:22-09:33:07.log.gz
+2026-12-16 09:33:09.8015864670         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-09-33-07-4710-crash/.rotated.stdout
+2026-12-16 09:33:09.8065863590        108 /opt/zeek/logs/2026-12-15/stdout.16:58:22-09:33:07.log.gz
+2026-12-16 20:35:12.3837422490       1078 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-20-35-11-4771-crash/.crash-diag.out
+2026-12-16 20:35:12.3867422960          0 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-20-35-11-4771-crash/post-terminate.out
+2026-12-16 20:35:12.6267460900          5 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.pid
+2026-12-16 20:35:14.0017678270         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-20-35-11-4771-crash/.rotated.stderr
+2026-12-16 20:35:14.0087679370         41 /opt/zeek/logs/2026-12-16/stderr.09:33:08-20:35:11.log.gz
+2026-12-16 20:35:14.0667688540         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-16-20-35-11-4771-crash/.rotated.stdout
+2026-12-16 20:35:14.0737689650        108 /opt/zeek/logs/2026-12-16/stdout.09:33:08-20:35:11.log.gz
+2026-12-23 18:34:02.1457869610       1050 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.crash-diag.out
+2026-12-23 18:34:02.1487864970          0 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/post-terminate.out
+2026-12-23 18:34:02.4057467080        204 /opt/zeek/spool/zeek/stdout.log
+2026-12-23 18:34:02.4137454690          5 /opt/zeek/spool/zeek/.pid
+2026-12-23 18:34:03.1096380520         21 /opt/zeek/spool/zeek/stderr.log
+2026-12-23 18:34:04.1624787890         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.stderr
+2026-12-23 18:34:04.1704775990         41 /opt/zeek/logs/2026-12-16/stderr.20:35:12-18:34:01.log.gz
+2026-12-23 18:34:04.2324683800         18 /opt/zeek/spool/tmp/post-terminate-standalone-2026-12-23-18-34-01-5909-crash/.rotated.stdout
+2026-12-23 18:34:04.2394673390        108 /opt/zeek/logs/2026-12-16/stdout.20:35:12-18:34:01.log.gz
+--- stderr/stdout logs ---
+### /opt/zeek/logs/current/stderr.log
+listening on enp1s0
+
+### /opt/zeek/logs/current/stdout.log
+max memory size             (kbytes, -m) unlimited
+data seg size               (kbytes, -d) unlimited
+virtual memory              (kbytes, -v) unlimited
+core file size              (blocks, -c) unlimited
+--- zeekctl status/loglevels (read only) ---
+Name         Type       Host          Status    Pid    Started
+zeek         standalone localhost     crashed
+--- node.cfg non-comment ---
+[zeek]
+type=standalone
+host=localhost
+interface=enp1s0
+--- zeek local.zeek non-comment ---
+redef digest_salt = "Please change this value.";
+@load misc/loaded-scripts
+@load misc/capture-loss
+@load misc/stats
+@load frameworks/software/vulnerable
+@load frameworks/software/version-changes
+@load-sigs frameworks/signatures/detect-windows-shells
+@load protocols/ftp/software
+@load protocols/smtp/software
+@load protocols/ssh/software
+@load protocols/http/software
+@load protocols/dns/detect-external-names
+@load protocols/ftp/detect
+@load protocols/conn/known-hosts
+@load protocols/conn/known-services
+@load protocols/ssl/known-certs
+@load protocols/ssl/validate-certs
+@load protocols/ssl/log-hostcerts-only
+@load protocols/ssh/geo-data
+@load protocols/ssh/detect-bruteforcing
+@load protocols/ssh/interesting-hostnames
+@load protocols/http/detect-sql-injection
+@load frameworks/files/hash-all-files
+@load frameworks/files/detect-MHR
+@load policy/frameworks/notice/extend-email/hostnames
+@load policy/tuning/json-logs
+@load policy/protocols/conn/community-id-logging
+--- packet_filter.log ---
+{"ts":1798047243.152778,"node":"zeek","filter":"ip or not ip","init":true,"success":true}
+--- loaded_scripts tail ---
+{"name":"  /opt/zeek/spool/installed-scripts-do-not-touch/auto/standalone-layout.zeek"}
+{"name":"  /opt/zeek/share/zeek/policy/misc/trim-trace-file.zeek"}
+{"name":"/opt/zeek/share/zeek/zeekctl/auto.zeek"}
+{"name":"  /opt/zeek/spool/installed-scripts-do-not-touch/auto/local-networks.zeek"}
+{"name":"  /opt/zeek/spool/installed-scripts-do-not-touch/auto/zeekctl-config.zeek"}
+--- disk/mem ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        78G   14G   60G  19% /
+/dev/vda2        78G   14G   60G  19% /
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       1.4Gi       3.7Gi        29Mi       2.9Gi       6.3Gi
+Swap:          4.0Gi          0B       4.0Gi
+ 10:49:13 up 26 min,  2 users,  load average: 0.06, 0.04, 0.07
+--- clock ---
+2026-12-26T09:49:13+00:00
+               Local time: Sat 2026-12-26 10:49:13 CET
+           Universal time: Sat 2026-12-26 09:49:13 UTC
+                 RTC time: Sat 2026-12-26 09:49:13
+                Time zone: Europe/Warsaw (CET, +0100)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+--- zeek package/install ---
+ii  zeek-9.0-core                                    9.0.2-0                                          amd64        Zeek is a powerful framework for network analysis and security monitoring.
+ii  zeekctl-9.0                                      9.0.2-0                                          amd64        Zeek's interactive shell for operating Zeek installations.
+-rwxr-xr-x 1 root root 49489528 Jan 28  2015 /opt/zeek/bin/zeek
+-rwxr-xr-x 1 root root    29283 Jan 28  2015 /opt/zeek/bin/zeekctl

@@ -1,0 +1,24 @@
+=== AC-10 controlled backup and isolated restore verification 2026-12-26T09:37:20+00:00 ===
+--- my-agent ossec.conf backup + isolated restore test (live config NOT overwritten) ---
+source=/var/ossec/etc/ossec.conf
+backup=/var/backups/p00-final-20261226T093000Z/ac10/ossec.conf.current.20261226T093000Z.bak
+source_sha256=dfbdc342cb468445dac1d8fd5620b88a1341f1d211dffa9c75064db9f5a9fa21
+backup_sha256=dfbdc342cb468445dac1d8fd5620b88a1341f1d211dffa9c75064db9f5a9fa21
+backup_integrity_match=yes
+backup_mode=660 backup_owner=root:wazuh
+restore_location=/var/tmp/p00-ac10-restore-20261226T093000Z/ossec.conf.restored
+restored_sha256=dfbdc342cb468445dac1d8fd5620b88a1341f1d211dffa9c75064db9f5a9fa21
+restore_hash_match=yes
+restored_content_identical=yes
+restored_xml_parse=ok localfile_count=17 network_health_entries=1
+pre_change_backup_sha256=5c1b7c2fee9c1580bb62102c2331bbeaf80efff86e8375d945acc097fe74b9a8
+pre_change_restore_xml_parse=ok network_health_entries=0
+isolated_test_cleanup=done
+--- my-server manager rules backup isolated extract + verify ---
+rules_backup=/var/backups/p00-final-20261226T093000Z/my-server/manager-rules-before-network-health.tar.gz
+rules_backup_sha256=7b24bbf4afd46a9fb17c8b61eab5871c050cc020b13c1f99c7bb5413063fbb20
+tar_integrity=ok
+extracted_rule_files=8
+backup_rule_files_compared=8 changed_vs_live=0
+restored_rule_xml_parse_ok_files=8
+isolated_test_cleanup=done

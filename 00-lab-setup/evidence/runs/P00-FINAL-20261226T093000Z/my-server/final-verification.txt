@@ -1,0 +1,73 @@
+=== FINAL VERIFICATION my-server 2026-12-26T09:38:38+00:00 ===
+my-server
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 6.8.0-155-generic
+2026-12-26T09:38:38+00:00
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+lo               UNKNOWN        127.0.0.1/8 
+enp1s0           UP             192.168.122.178/24 metric 100 <IPV6-LINKLOCAL-REDACTED>/64 
+br-553ea9f1dfee  UP             172.19.0.1/16 
+br-849533760e6a  UP             172.20.0.1/16 
+docker0          DOWN           172.17.0.1/16 
+br-a5c9126a82bc  UP             172.21.0.1/16 
+br-c3d6850b8e72  UP             172.18.0.1/16 
+default via 192.168.122.1 dev enp1s0 proto dhcp src 192.168.122.178 metric 100 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-c3d6850b8e72 proto kernel scope link src 172.18.0.1 
+172.19.0.0/16 dev br-553ea9f1dfee proto kernel scope link src 172.19.0.1 
+172.20.0.0/16 dev br-849533760e6a proto kernel scope link src 172.20.0.1 
+172.21.0.0/16 dev br-a5c9126a82bc proto kernel scope link src 172.21.0.1 
+192.168.122.0/24 dev enp1s0 proto kernel scope link src 192.168.122.178 metric 100 
+192.168.122.1 dev enp1s0 proto dhcp scope link src 192.168.122.178 metric 100 
+192.168.122.208 dev enp1s0 src 192.168.122.178 uid 0 
+192.168.122.112 dev enp1s0 src 192.168.122.178 uid 0 
+--- services ---
+wazuh-manager active=active
+wazuh-manager enabled=enabled
+wazuh-indexer active=active
+wazuh-indexer enabled=enabled
+wazuh-dashboard active=active
+wazuh-dashboard enabled=enabled
+filebeat active=active
+filebeat enabled=enabled
+filebeat	7.10.2-2
+wazuh-dashboard	4.14.10-1
+wazuh-indexer	4.14.10-1
+wazuh-manager	4.14.10-1
+filebeat wazuh-dashboard wazuh-indexer wazuh-manager 
+--- agents ---
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: my-server (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: my-agent, IP: any, Active
+
+   Agent ID:   001
+   Agent Name: my-agent
+   Status:     Active
+   Client version:      Wazuh v4.14.10
+   Last keep alive:     1798277910
+--- listeners ---
+LISTEN 0      4096              0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=20058,fd=3),("systemd",pid=1,fd=92))
+LISTEN 0      511               0.0.0.0:443        0.0.0.0:*    users:(("node",pid=745,fd=19))                         
+LISTEN 0      128               0.0.0.0:1515       0.0.0.0:*    users:(("wazuh-authd",pid=32441,fd=6))                 
+LISTEN 0      128               0.0.0.0:1514       0.0.0.0:*    users:(("wazuh-remoted",pid=32662,fd=4))               
+LISTEN 0      2048            127.0.0.1:55000      0.0.0.0:*    users:(("python3",pid=32374,fd=46))                    
+LISTEN 0      4096              0.0.0.0:8080       0.0.0.0:*    users:(("docker-proxy",pid=2686,fd=7))                 
+LISTEN 0      4096                 [::]:22            [::]:*    users:(("sshd",pid=20058,fd=4),("systemd",pid=1,fd=93))
+LISTEN 0      4096   [::ffff:127.0.0.1]:9200             *:*    users:(("java",pid=915,fd=622))                        
+LISTEN 0      4096   [::ffff:127.0.0.1]:9300             *:*    users:(("java",pid=915,fd=620))                        
+--- rule + config checks ---
+-rw-r----- 1 root wazuh 945 Dec 26 09:36 /var/ossec/etc/rules/06_advanced_network_health_rules.xml
+6:  <rule id="100100" level="5">
+rule_xml=ok
+ar_100005_firewall_drop= True
+--- network-health event alert ---
+1
+--- API/firewall ---
+api_https_unauth=401
+host: ['127.0.0.1']
+Status: inactive
+nft_lines=136
+--- ossec.log recent errors (non-JSON-decoder) ---
