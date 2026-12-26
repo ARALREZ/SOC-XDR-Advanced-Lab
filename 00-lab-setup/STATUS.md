@@ -1,6 +1,6 @@
 # Project 00 — Advanced Infrastructure Status
 
-**Status date:** 2026-12-26 (live verification run `P00-FINAL-20261226T093000Z`)
+**Status date:** 2026-12-26 (baseline `P00-FINAL-20261226T093000Z`; supplemental Zeek lifecycle run `P00-ZEEK-AUTOSTART-20261226T182339Z`)
 
 **Overall Advanced Project 00 status:** **PARTIAL — NOT COMPLETE**
 (virtual-lab mandatory acceptance criteria verified; physical-server onboarding
@@ -21,8 +21,10 @@ deferred per operator instruction)
 - [Evidence register](evidence/runs/P00-FINAL-20261226T093000Z/README.md)
 - [Acceptance results](evidence/runs/P00-FINAL-20261226T093000Z/validation/acceptance-results.md)
 - [SHA256SUMS](evidence/runs/P00-FINAL-20261226T093000Z/SHA256SUMS)
-- Supplemental sensor recheck: [evidence/runs/P00-SENSORS-20261226T094855Z/README.md](evidence/runs/P00-SENSORS-20261226T094855Z/README.md)
+- Historical supplemental sensor recheck: [evidence/runs/P00-SENSORS-20261226T094855Z/README.md](evidence/runs/P00-SENSORS-20261226T094855Z/README.md)
   and [SHA256SUMS](evidence/runs/P00-SENSORS-20261226T094855Z/SHA256SUMS)
+- Latest Zeek lifecycle validation: [evidence/runs/P00-ZEEK-AUTOSTART-20261226T182339Z/README.md](evidence/runs/P00-ZEEK-AUTOSTART-20261226T182339Z/README.md)
+  and [SHA256SUMS](evidence/runs/P00-ZEEK-AUTOSTART-20261226T182339Z/SHA256SUMS)
 - Prior baseline evidence retained at
   [evidence/runs/P00-AGENT001-20261225T130454Z](evidence/runs/P00-AGENT001-20261225T130454Z/).
 
@@ -95,15 +97,20 @@ deferred per operator instruction)
     (`SURICATA Ethertype unknown`, no src/dest IPs): 716 of 739 alerts in the
     sampled ~24-minute window and 816 Manager alerts in the last 60 minutes at
     check time; no rule/config change made.
-  - Zeek `9.0.2` `zeekctl status = crashed`, no process, no systemd unit;
-    `/opt/zeek/logs/current/conn.log` (symlink to `/opt/zeek/spool/zeek/conn.log`)
-    stale since `2026-12-23 18:54:50 CET`; stale `.pid 6078`/`.status RUNNING
-    [run_loop]`; host rebooted since then. Last crash diagnostics show no core
-    file and no `reporter.log`, stderr only `listening on enp1s0`. Node config
-    standalone on `enp1s0`. Foundation P06-owned; **not restarted or modified**.
-  - Per the ADV-01 readiness prompt, journald/Wazuh Agent/time/capture point pass
-    but Zeek freshness fails, so ADV-01 sensor readiness is **BLOCKED / NOT READY**
-    until Foundation P06-owned Zeek is recovered.
+  - **Historical Zeek state at the 09:48 UTC sensor recheck:** Zeek `9.0.2`
+    was crashed with stale logs and no systemd unit. This was subsequently
+    remediated in the separate lifecycle run
+    `P00-ZEEK-AUTOSTART-20261226T182339Z`; the old state is retained here as
+    a dated observation, not the current status.
+  - **Current Zeek state:** `zeek.service` is enabled and starts ZeekControl
+    before `wazuh-agent.service`; `zeekctl status` reports `running` after both
+    an Agent restart and guest reboot. Current boot PID was `1404`; `conn.log`,
+    `dns.log` and `ssh.log` exist under `/opt/zeek/logs/current/`. The Agent
+    localfile configuration includes `conn.log`, `http.log`, `dns.log`, `ssh.log`
+    and `ssl.log`. Agent `001` is connected and `msg_buffer=0`.
+  - The Zeek startup/restart acceptance checks now **PASS**. This only clears
+    the former Zeek-crashed readiness blocker; ADV-01 itself remains unstarted
+    and requires its separate target/firewall/Active Response acceptance.
 - **SSH telemetry:** journald input present; no `/var/log/auth.log` duplicate
   localfile (`auth_log_localfile_entries=0`); Apache access/error inputs present.
 - **New network-health telemetry (P00-AC-08):** versioned schema `1.0`, collector
@@ -184,7 +191,7 @@ deferred per operator instruction)
 | Active Response | `NOT EXECUTED` | Existing config reviewed only; belongs to separately authorized ADV-01. |
 | Physical-server onboarding | `DEFERRED / NOT VERIFIED` | No live inventory; blocks overall closeout. |
 | Suricata | `VERIFIED LIVE` (rechecked `P00-SENSORS-20261226T094855Z`) | `8.0.9` active/enabled, AF_PACKET `enp1s0`, EVE fresh; high-volume `86601`/SID `2200121` noise observed, unchanged. |
-| Zeek | `FAILED` (Foundation-owned; rechecked `P00-SENSORS-20261226T094855Z`) | Crashed/no process/no systemd unit; logs stale since 2026-12-23; not restarted. |
+| Zeek | `VERIFIED OPERATIONAL` (Foundation-owned; `P00-ZEEK-AUTOSTART-20261226T182339Z`) | `9.0.2`; enabled `zeek.service`; ZeekControl running after Agent restart and guest reboot; starts before Wazuh Agent; log inputs configured. |
 | Optional Tracecat/Temporal stack | `RUNNING — FUNCTIONALITY UNVERIFIED` | 15 containers running; MCP failed/stopped; LiteLLM high CPU; 5 worker containers lack healthchecks; not a Wazuh dependency. |
 | Optional Tracecat ↔ Wazuh integration/workflows | `NOT RUN` / `PLANNED` | `P00-AC-06`/`09`, optional and not required. |
 
@@ -225,10 +232,11 @@ deferred per operator instruction)
    recovery and full add/DROP/delete lifecycle are validated.
 4. **Optional Tracecat/Wazuh integration** (`P00-AC-06`/`09`) remains `NOT RUN` and
    optional; optional-stack reliability findings (P00-09/14) remain `PARTIAL`.
-5. **Zeek recovery** remains Foundation Project 06-owned and `FAILED`; not restarted.
-   Supplemental read-only recheck (`P00-SENSORS-20261226T094855Z`) confirms no
-   Zeek process, no systemd unit and stale logs; ADV-01 sensor readiness is
-   **BLOCKED** until Foundation P06 recovers Zeek. Suricata is live but produces
+5. **Zeek lifecycle recovery is operationally verified** under Foundation Project
+   06 ownership. The original crash cause remains undetermined; the systemd
+   integration and Wazuh Agent log inputs are documented in
+   [docs/zeek-agent-autostart.md](docs/zeek-agent-autostart.md). ADV-01 is still
+   unstarted and has independent acceptance gates. Suricata continues to produce
    high-volume `SURICATA Ethertype unknown` (SID `2200121`/rule `86601`) alerts;
    no tuning applied.
 6. **Credential rotation proposal** remains approval-gated; not executed.

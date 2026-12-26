@@ -112,7 +112,7 @@ References:
 | SSH authentication events | `my-agent` | Existing `journald` input → Wazuh Agent with built-in rules (`5710`, `5503` observed historically; `5710` verified live 2026-12-25) | `VERIFIED OPERATIONAL` 2026-12-25. Do **not** add `/var/log/auth.log` as a second input; selected existing `<localfile>` config confirms journald, Suricata, Zeek, audit etc. and no `/var/log/auth.log` input |
 | File integrity monitoring (FIM) | `my-agent` | Syscheck/Whodata on `/opt/wazuh-fim-lab/watch` (rule `100030`, Project 03) | `DOCUMENTED FOUNDATION BASELINE` (Foundation P00 2026-12-17; not retested) |
 | Suricata EVE | `my-agent` (`enp1s0`) | `/var/log/suricata/eve.json` | `VERIFIED LIVE` 2026-12-26: Suricata `8.0.9` active/enabled, EVE fresh `10:38 CET`. Foundation P06-owned |
-| Zeek logs | `my-agent` (`enp1s0`) | `/opt/zeek/logs/current/conn.log` (symlink to spool), `http.log`, `dns.log`, `ssl.log` JSON | `FAILED`: Zeek `9.0.2` `zeekctl status` crashed; no process; logs stale since `2026-12-23 18:54 CET`. Foundation P06-owned; not restarted |
+| Zeek logs | `my-agent` (`enp1s0`) | `/opt/zeek/logs/current/{conn,http,dns,ssh,ssl}.log` JSON; each path configured as a Wazuh Agent localfile input | `VERIFIED OPERATIONAL`: Zeek `9.0.2` starts through `zeek.service` before Agent; restart and guest-boot lifecycle passed. Foundation P06-owned |
 | Optional Tracecat/Temporal Docker stack | `my-server` | Independent Compose `/opt/tracecat/docker-compose.yml`; not Wazuh-managed telemetry and not a dependency | `RUNNING — FUNCTIONALITY UNVERIFIED` 2026-12-25 (core health verified; MCP failed; LiteLLM high CPU; worker healthchecks missing) |
 
 Rules for extending collection:
@@ -144,10 +144,16 @@ Sources:
 - **Suricata:** `8.0.9` package active/enabled; systemd AF_PACKET on `enp1s0`; EVE
   fresh (`/var/log/suricata/eve.json`, `2026-12-25 14:18 CET`). Earlier Foundation
   checkpoints recorded `8.0.8`; live `8.0.9` is the verified baseline.
-- **Zeek:** installed `9.0.2`; standalone `zeekctl` node; no systemd unit; live status
-  **crashed**, logs stale (`2026-12-23 18:51–18:54 CET`). Do not restart/modify under
-  this task; Foundation P06 owns recovery. Proposal:
-  [proposals/zeek-recovery.md](proposals/zeek-recovery.md).
+- **Zeek:** installed `9.0.2`; standalone ZeekControl node on `enp1s0`, managed
+  by `/etc/systemd/system/zeek.service`. The unit is enabled and ordered before
+  `wazuh-agent.service`; `PartOf=` propagates Agent stop/restart and `WantedBy=`
+  pulls Zeek into Agent startup. The unit is `Type=oneshot` with
+  `RemainAfterExit=yes`, so systemd showing `active (exited)` is expected; verify
+  the actual sensor with `/opt/zeek/bin/zeekctl status` and its PID. Agent localfiles
+  include `conn.log`, `http.log`, `dns.log`, `ssh.log` and `ssl.log` as JSON.
+  Agent restart and guest boot both passed. Foundation P06 remains the owner.
+  Runbook: [zeek-agent-autostart.md](zeek-agent-autostart.md); historical recovery
+  proposal: [proposals/zeek-recovery.md](proposals/zeek-recovery.md).
 - P06 is alert-only; no P06 Active Response enabled. It correlates same-flow
   Zeek/Suricata events under rule `100069` with documented order/duplicate
   limitations.

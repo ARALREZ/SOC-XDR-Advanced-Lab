@@ -5,7 +5,7 @@ scenario. It is a documentation and coordination layer over the canonical
 [Wazuh-SOC-Lab](https://github.com/ARALREZ/Wazuh-SOC-Lab) foundation — it is **not**
 a second Wazuh installation project.
 
-> **Latest verification and reconciliation:** 2026-12-26, run
+> **Latest baseline verification:** 2026-12-26, run
 > `P00-FINAL-20261226T093000Z` (evidence and `SHA256SUMS` under
 > [evidence/runs/P00-FINAL-20261226T093000Z](evidence/runs/P00-FINAL-20261226T093000Z/)).
 > Fedora, `my-server`, `my-agent` and Kali were verified live. The route/DNS
@@ -13,6 +13,13 @@ a second Wazuh installation project.
 > failure-path matrix was tested; and a versioned network-health collector was
 > deployed and traced end-to-end to one Manager alert and one Indexer hit.
 > Hash-verified backups and an isolated restore check were completed.
+>
+> **Supplemental Zeek lifecycle validation:** 2026-12-26, run
+> `P00-ZEEK-AUTOSTART-20261226T182339Z`; Zeek 9.0.2 was integrated with the
+> Wazuh Agent lifecycle and verified across an Agent restart and Ubuntu guest
+> reboot. Zeek starts before the Agent, remains enabled, and its JSON logs are
+> configured as Agent inputs. See [the runbook](docs/zeek-agent-autostart.md)
+> and [the evidence register](evidence/runs/P00-ZEEK-AUTOSTART-20261226T182339Z/README.md).
 >
 > **Overall Project 00 status: PARTIAL — NOT COMPLETE.** All 10 mandatory virtual-lab
 > acceptance criteria (`P00-AC-01..05`, `07`, `08`, `10..12`) are `PASS`, but
@@ -41,7 +48,7 @@ silently recreate them.
 | Host | Address | Responsibility | Status (2026-12-26) |
 |---|---|---|---|
 | `my-server` (`Ubuntu-Server` domain) | `192.168.122.178/24` (`enp1s0`) | Wazuh Manager, Indexer, Dashboard and Filebeat (all-in-one); separately hosts optional independent Tracecat/Temporal Docker stack (15 running containers). | `VERIFIED LIVE`; Wazuh core `VERIFIED OPERATIONAL`; Indexer cluster green; API loopback-only; optional stack `RUNNING — FUNCTIONALITY UNVERIFIED` (not a Wazuh dependency). |
-| `my-agent` (`ubuntu-desktop` domain) | `192.168.122.208/24` (`enp1s0`) | Monitored Ubuntu endpoint, Wazuh Agent `001`; journald SSH input; Apache2 (port 80); Foundation P06 Suricata active on `enp1s0`; Zeek installed but crashed/stale; Auditd active. | `VERIFIED LIVE`; Agent and Suricata `VERIFIED LIVE`; Zeek `FAILED` (Foundation P06-owned; not restarted). |
+| `my-agent` (`ubuntu-desktop` domain) | `192.168.122.208/24` (`enp1s0`) | Monitored Ubuntu endpoint, Wazuh Agent `001`; journald SSH input; Apache2 (port 80); Foundation P06 Suricata active on `enp1s0`; Zeek 9.0.2 managed by `zeek.service`; Auditd active. | `VERIFIED LIVE`; Agent and Suricata `VERIFIED LIVE`; Zeek autostart/restart lifecycle `VERIFIED OPERATIONAL` (Foundation P06-owned). |
 | `kali` (`Kali` domain) | `192.168.122.112/24` (`eth0`) | Authorized testing workstation / controlled test source, network diagnostics and bounded traffic generation. | `VERIFIED LIVE` 2026-12-26 (OS, interfaces, route, time, tools and routes captured). |
 | Fedora workstation | Management `wlp194s0 192.168.200.56/24`; libvirt bridge `virbr0 192.168.122.1/24` | Operator workstation, Git and libvirt/KVM administration, evidence review. | `VERIFIED LIVE` 2026-12-26; RTC local-time warning remains. |
 | VM gateway | `192.168.122.1` | Libvirt default NAT gateway/host-side address observed by guests; not a separate physical host. | `VERIFIED LIVE` 2026-12-26. |
@@ -71,7 +78,7 @@ DNS for lab hostnames behaves differently by vantage point: Kali resolves
 | Wazuh Agent `001` (`my-agent`) | `my-agent` | `4.14.10-1` | `VERIFIED LIVE`; active/enabled, held, connected to `192.168.122.178:1514`, all Wazuh agent daemons running. |
 | Filebeat | `my-server` | `7.10.2-2` | `VERIFIED LIVE`; held, active; `test config` OK, `test output` OK (server `7.10.2`); alert indexed. |
 | Suricata | `my-agent` | `8.0.9` | `VERIFIED LIVE`; active/enabled, AF_PACKET on `enp1s0`, EVE fresh `2026-12-26 09:48:55Z`; Wazuh ingests `eve.json`. Supplemental recheck: high-volume SID `2200121` (`SURICATA Ethertype unknown`, rule `86601`) observed; unchanged. |
-| Zeek | `my-agent` | `9.0.2` | `FAILED` (crashed; no process; no systemd unit; logs stale since 2026-12-23 18:54:50 CET; host rebooted since); Foundation P06-owned; not restarted. |
+| Zeek | `my-agent` | `9.0.2` | `VERIFIED LIVE` and `VERIFIED OPERATIONAL`: `zeek.service` enabled; ZeekControl running after Agent restart and guest reboot; ordered before `wazuh-agent.service`; Foundation P06-owned. |
 | Auditd | `my-agent` | `1:3.1.2-2.1ubuntu0.1` | `VERIFIED LIVE` active/enabled. |
 | Apache2 / CUPS | `my-agent` | Apache `2.4.58-1ubuntu8.21`; CUPS `2.4.7-1.2ubuntu7.17` | `VERIFIED LIVE` active/enabled; Apache listens `*:80`, CUPS loopback only. |
 | Optional Tracecat/Temporal stack | `my-server` Docker | Tracecat `1.3.0`, Temporal `1.27.1` | 15 containers running; `RUNNING — FUNCTIONALITY UNVERIFIED`; MCP failed/stopped; LiteLLM high CPU; 5 worker/executor containers lack healthchecks; not a Wazuh dependency. |
@@ -88,12 +95,16 @@ not the baseline. See [docs/version-and-change-management.md](docs/version-and-c
 | [configs/wazuh/agent/network-health.localfile.xml](configs/wazuh/agent/network-health.localfile.xml) | Additive Agent localfile fragment (merged only; never replaces `ossec.conf`). |
 | [configs/wazuh/manager/100100_advanced_network_health_rules.xml](configs/wazuh/manager/100100_advanced_network_health_rules.xml) | Alert-only Advanced rule `100100` for validated network-health events; no Active Response. |
 | [evidence/runs/P00-FINAL-20261226T093000Z/](evidence/runs/P00-FINAL-20261226T093000Z/) | Sanitized 2026-12-26 evidence, acceptance results, evidence register and `SHA256SUMS`. |
-| [evidence/runs/P00-SENSORS-20261226T094855Z/](evidence/runs/P00-SENSORS-20261226T094855Z/) | Supplemental read-only Zeek/Suricata recheck evidence (2026-12-26), register and `SHA256SUMS`. |
+| [evidence/runs/P00-SENSORS-20261226T094855Z/](evidence/runs/P00-SENSORS-20261226T094855Z/) | Historical supplemental read-only Zeek/Suricata recheck evidence (2026-12-26), register and `SHA256SUMS` |
+| [evidence/runs/P00-ZEEK-AUTOSTART-20261226T182339Z/](evidence/runs/P00-ZEEK-AUTOSTART-20261226T182339Z/) | Supplemental Agent-restart and guest-boot Zeek lifecycle validation; curated operator console extracts and `SHA256SUMS` |
 
-Live deployment added one Agent localfile, installed the collector at
+During baseline run `P00-FINAL-20261226T093000Z`, deployment added one Agent
+network-health localfile, installed the collector at
 `/usr/local/bin/p00-network-health-collector.py`, and added Manager rule
-`06_advanced_network_health_rules.xml` (rule ID `100100`). Exact pre-change backups,
-SHA-256 hashes, rollback paths and the isolated restore test are recorded in
+`06_advanced_network_health_rules.xml` (rule ID `100100`). The later Zeek service
+and Agent SSH-log integration are a separate supplemental lifecycle change recorded
+in [docs/zeek-agent-autostart.md](docs/zeek-agent-autostart.md). Exact baseline
+pre-change backups, SHA-256 hashes, rollback paths and the isolated restore test are recorded in
 [evidence/runs/P00-FINAL-20261226T093000Z/validation/backup-restore-test.txt](evidence/runs/P00-FINAL-20261226T093000Z/validation/backup-restore-test.txt)
 and [docs/operational-safety-and-recovery.md](docs/operational-safety-and-recovery.md).
 No existing custom rules, Active Response configuration, firewall, packages, Docker
@@ -110,6 +121,7 @@ containers/volumes, Zeek state or credentials were changed.
 | [docs/wazuh-foundation-integration.md](docs/wazuh-foundation-integration.md) | How Advanced reuses the Wazuh foundation and existing telemetry |
 | [docs/version-and-change-management.md](docs/version-and-change-management.md) | Version pinning, upgrade policy, change control and lifecycle |
 | [docs/infrastructure-verification.md](docs/infrastructure-verification.md) | Verification runbook, 2026-12-26 results and discrepancies |
+| [docs/zeek-agent-autostart.md](docs/zeek-agent-autostart.md) | Zeek 9.0.2 systemd lifecycle, Wazuh Agent log inputs, restart/boot validation and rollback |
 | [docs/operational-safety-and-recovery.md](docs/operational-safety-and-recovery.md) | Access, secrets, backup/restore, change rollback and response boundaries |
 | [docs/00-ADVANCED-LAB-IMPLEMENTATION-PLAN.md](docs/00-ADVANCED-LAB-IMPLEMENTATION-PLAN.md) | Implementation plan, phase progress and acceptance criteria |
 | [docs/checklist-status.md](docs/checklist-status.md) | Component matrix plus P00-01..18 and P00-AC-01..12 results |

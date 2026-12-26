@@ -15,7 +15,7 @@ inferred for it.
 | Hostname | Address / interface | Role | Live OS / kernel | Resources / time | Status |
 |---|---|---|---|---|---|
 | `my-server` (`Ubuntu-Server` domain) | `192.168.122.178/24` on `enp1s0`; default via `192.168.122.1` | Wazuh Manager, Indexer (REST/transport loopback-only), Dashboard, Filebeat, API; separately optional independent Tracecat/Temporal Compose stack | Ubuntu 24.04.5 LTS, `6.8.0-155-generic` | 7.8 GiB RAM (≈5.5 GiB used), `/` 98G 40% used; NTP synchronized/active, RTC UTC | `VERIFIED LIVE`; Wazuh core `VERIFIED OPERATIONAL`; optional stack `RUNNING — FUNCTIONALITY UNVERIFIED` |
-| `my-agent` (`ubuntu-desktop` domain) | `192.168.122.208/24` on `enp1s0`; default via `192.168.122.1` | Monitored endpoint; Wazuh Agent `001`; SSH journald input; Apache2 (`*:80`); CUPS loopback; Suricata on `enp1s0`; Zeek installed/crashed; Auditd | Ubuntu 24.04.5 LTS, `7.0.0-44-generic` | 7.7 GiB RAM (≈1.4 GiB used), `/` 78G 19% used; NTP synchronized/active, RTC UTC | `VERIFIED LIVE`; Suricata `VERIFIED LIVE`; Zeek `FAILED` (Foundation P06-owned) |
+| `my-agent` (`ubuntu-desktop` domain) | `192.168.122.208/24` on `enp1s0`; default via `192.168.122.1` | Monitored endpoint; Wazuh Agent `001`; SSH journald input; Apache2 (`*:80`); CUPS loopback; Suricata on `enp1s0`; Zeek 9.0.2 managed by `zeek.service`; Auditd | Ubuntu 24.04.5 LTS, `7.0.0-44-generic` | 7.7 GiB RAM (≈1.4 GiB used), `/` 78G 19% used; NTP synchronized/active, RTC UTC | `VERIFIED LIVE`; Suricata `VERIFIED LIVE`; Zeek autostart/restart `VERIFIED OPERATIONAL` (Foundation P06-owned) |
 | `kali` (`Kali` domain) | `192.168.122.112/24` on `eth0`; default via `192.168.122.1` | Authorized testing workstation / controlled test source | Kali GNU/Linux Rolling `2026.4`, `7.2.15+kali-amd64` | 3.8 GiB RAM (≈479 MiB used), `/dev/vda1` 47G 46% used; NTP synchronized/active; timezone America/New_York | `VERIFIED LIVE` 2026-12-26 |
 | `fedora` (operator host) | Management `wlp194s0 192.168.200.56/24`, default via `192.168.200.1`; libvirt bridge `virbr0 192.168.122.1/24` | Operator workstation, Git and libvirt/KVM administration, evidence review | Fedora Linux 45 Workstation, `7.3.9-300.fc45.x86_64` | 16 vCPU, 61 GiB RAM (≈19 GiB used), `/` 259G 77% used, `/mnt/SOC-LAB` 469G 43% used; NTP synchronized/active; RTC local-time warning | `VERIFIED LIVE` 2026-12-26 |
 | VM gateway / libvirt host address | `192.168.122.1` on Fedora `virbr0` | Default NAT gateway/host-side address observed by guests; not a separate physical server | Linux bridge/NAT on Fedora | n/a | `VERIFIED LIVE` 2026-12-26 |
@@ -53,10 +53,11 @@ link-layer copy with the link-layer address zeroed.
 - SSH active/enabled: port 22, PAM yes, pubkey yes, password yes, root
   `without-password`, empty passwords no.
 - Services: Suricata `8.0.9` active/enabled, PID `1228`, AF_PACKET capture on
-  `enp1s0`, EVE `/var/log/suricata/eve.json` fresh `2026-12-26T09:48:55Z`;
-  high-volume rule `86601`/SID `2200121` (`SURICATA Ethertype unknown`) observed;
-  Zeek `9.0.2` crashed, no process, no systemd unit, logs stale since
-  `2026-12-23 18:54:50 CET` (not restarted); Auditd
+   `enp1s0`, EVE `/var/log/suricata/eve.json` fresh `2026-12-26T09:48:55Z`;
+   high-volume rule `86601`/SID `2200121` (`SURICATA Ethertype unknown`) observed.
+   The earlier Zeek crash/no-unit condition was recovered in
+   `P00-ZEEK-AUTOSTART-20261226T182339Z`: `zeek.service` is enabled and ZeekControl
+   was `running` after Agent restart and guest reboot; Auditd
   `1:3.1.2-2.1ubuntu0.1` active/enabled; Apache2
   `2.4.58-1ubuntu8.21` active/enabled `*:80`; CUPS `2.4.7-1.2ubuntu7.17`
   active/enabled loopback `631`.
@@ -86,7 +87,7 @@ link-layer copy with the link-layer address zeroed.
 | Filebeat | `my-server` | `7.10.2-2` | hold confirmed | `VERIFIED LIVE` |
 | Wazuh Agent (`001`, `my-agent`) | `my-agent` | `4.14.10-1` | hold confirmed | `VERIFIED LIVE` |
 | Suricata | `my-agent` (`enp1s0`) | `8.0.9` | package installed | `VERIFIED LIVE` |
-| Zeek | `my-agent` (`enp1s0`) | `9.0.2` | `/opt/zeek/bin/zeek` | `FAILED` (crashed; stale logs) |
+| Zeek | `my-agent` (`enp1s0`) | `9.0.2` | `/opt/zeek/bin/zeek`; `zeek.service` / ZeekControl | `VERIFIED OPERATIONAL` (Agent restart + guest boot validated) |
 | Auditd | `my-agent` | `1:3.1.2-2.1ubuntu0.1` | package installed | `VERIFIED LIVE` |
 | Apache2 | `my-agent` | `2.4.58-1ubuntu8.21` | package installed | `VERIFIED LIVE` |
 | CUPS | `my-agent` | `2.4.7-1.2ubuntu7.17` | package installed | `VERIFIED LIVE` |
@@ -154,7 +155,8 @@ obsolete.
 | Fedora identity/network/libvirt | `fedora/host-network-libvirt.txt`, `fedora/route-dns-connectivity.txt`, `fedora/final-verification.txt` |
 | `my-server` host/Wazuh/API/health | `my-server/host-network-time.txt`, `wazuh-services.txt`, `package-versions.txt`, `route-dns-connectivity.txt`, `post-change-health.txt`, `final-verification.txt` |
 | `my-agent` host/Wazuh/sensors/services | `my-agent/host-network-time.txt`, `services-wazuh.txt`, `wazuh-config-ssh-policy.txt`, `additional-services.txt`, `tool-firewall-inventory.txt`, `sensors-logs-firewall.txt`, `route-dns-connectivity.txt`, `final-verification.txt` |
-| Supplemental Zeek/Suricata recheck (read-only) | `evidence/runs/P00-SENSORS-20261226T094855Z/my-agent/zeek-suricata.txt`, `zeek-diagnostics.txt`, `zeek-crash-cause-and-suricata-detail.txt`, `suricata-rate-detail.txt`; `my-server/sensor-alert-check.txt`, `sensor-alert-rate-detail.txt` |
+| Supplemental Zeek/Suricata recheck (historical read-only) | `evidence/runs/P00-SENSORS-20261226T094855Z/my-agent/zeek-suricata.txt`, `zeek-diagnostics.txt`, `zeek-crash-cause-and-suricata-detail.txt`, `suricata-rate-detail.txt`; `my-server/sensor-alert-check.txt`, `sensor-alert-rate-detail.txt` |
+| Zeek Agent lifecycle validation | `evidence/runs/P00-ZEEK-AUTOSTART-20261226T182339Z/README.md`, `operator-console-extracts.md`, `SHA256SUMS` |
 | Kali identity/network/routes | `kali/host-network-time.txt`, `kali/route-dns-connectivity.txt`, `kali/final-verification.txt` |
 | Physical-server deferral | `physical-server/not-verified.txt` |
 | Network-health / PCAP / failure paths / backup-restore / AR review | `validation/` |

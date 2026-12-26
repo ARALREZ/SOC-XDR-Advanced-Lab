@@ -1,8 +1,9 @@
 # Project 00 — Component, Tool and Acceptance Status
 
-**Reconciled:** 2026-12-26 (live verification run
-`P00-FINAL-20261226T093000Z`; supplemental Zeek/Suricata recheck
-`P00-SENSORS-20261226T094855Z`; evidence under
+**Reconciled:** 2026-12-26 (baseline run
+`P00-FINAL-20261226T093000Z`; historical Zeek/Suricata recheck
+`P00-SENSORS-20261226T094855Z`; supplemental Zeek lifecycle validation
+`P00-ZEEK-AUTOSTART-20261226T182339Z`; evidence under
 [../evidence/runs/P00-FINAL-20261226T093000Z/](../evidence/runs/P00-FINAL-20261226T093000Z/)
 and
 [../evidence/runs/P00-SENSORS-20261226T094855Z/](../evidence/runs/P00-SENSORS-20261226T094855Z/))
@@ -29,7 +30,7 @@ Status labels follow [../STATUS.md](../STATUS.md): `VERIFIED LIVE`,
 | Wazuh Agent `001` (`my-agent`) | `my-agent` | `4.14.10-1`, held, active/enabled; all daemons running; TCP connected to `.178:1514`; Active on Manager | `VERIFIED LIVE` |
 | SSH journald telemetry | `my-agent` → `my-server` | journald input present; no `/var/log/auth.log` duplicate localfile; live network-health/SSH events delivered | `VERIFIED LIVE` / `VERIFIED OPERATIONAL` |
 | Suricata | `my-agent` (`enp1s0`) | `8.0.9`, active/enabled, PID `1228`, AF_PACKET on `enp1s0`; EVE fresh `2026-12-26T09:48:55Z`; Wazuh ingests `eve.json`; high-volume SID `2200121` (`SURICATA Ethertype unknown`) observed, unchanged | `VERIFIED LIVE` (Foundation P06-owned; rechecked `P00-SENSORS-20261226T094855Z`) |
-| Zeek | `my-agent` (`enp1s0`) | `9.0.2`; `zeekctl status = crashed`; no process; no systemd unit; `conn.log` stale since `2026-12-23 18:54:50 CET`; host rebooted since; crash diag shows no core/`reporter.log` | `FAILED` (Foundation P06-owned; rechecked `P00-SENSORS-20261226T094855Z`; not restarted) |
+| Zeek | `my-agent` (`enp1s0`) | `9.0.2`; enabled `zeek.service`; ZeekControl running after Agent restart and guest reboot; systemd starts Zeek before Wazuh Agent; JSON inputs include conn/http/dns/ssh/ssl | `VERIFIED OPERATIONAL` (Foundation P06-owned; `P00-ZEEK-AUTOSTART-20261226T182339Z`) |
 | Auditd | `my-agent` | `1:3.1.2-2.1ubuntu0.1`, active/enabled | `VERIFIED LIVE` |
 | Apache2 | `my-agent` | `2.4.58-1ubuntu8.21`, active/enabled, `*:80`; access/error inputs configured | `VERIFIED LIVE` |
 | CUPS | `my-agent` | `2.4.7-1.2ubuntu7.17`, active/enabled, loopback `631` | `VERIFIED LIVE` |

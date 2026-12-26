@@ -9,8 +9,11 @@ findings from the 2026-12-25 and 2026-12-26 runs. The 2026-12-26 run made two na
 reviewed additive live changes: a network-health collector and additive localfile on
 `my-agent`, and alert-only Manager rule `100100` on `my-server`, each with exact
 backups and rollback. No existing custom rules, Active Response configuration,
-firewall/DNS/Caddy, packages, Docker containers/volumes, Zeek state or credentials
-were changed. Physical-server onboarding is `DEFERRED / NOT VERIFIED`.
+firewall/DNS/Caddy, packages, Docker containers/volumes or credentials were changed
+in the baseline `P00-FINAL` run. A separate, backed-up Zeek systemd/Agent-log
+integration was subsequently implemented and validated on 2026-12-26; see
+[docs/zeek-agent-autostart.md](zeek-agent-autostart.md). Physical-server onboarding
+is `DEFERRED / NOT VERIFIED`.
 
 ## 0. Latest safety and recovery findings (2026-12-26)
 
@@ -43,7 +46,9 @@ were changed. Physical-server onboarding is `DEFERRED / NOT VERIFIED`.
   Tracecat worker/executor containers lack healthchecks; Temporal error bursts
   observed. Do not repair/restart/recreate without approval; proposals exist under
   `docs/proposals/`.
-- **Zeek:** Foundation P06-owned Zeek `9.0.2` is crashed/stale; not restarted.
+- **Zeek:** Foundation P06-owned Zeek `9.0.2` was recovered into a systemd-managed
+  lifecycle. `zeek.service` is enabled and starts before Wazuh Agent; Agent restart
+  and guest reboot tests passed. Previous crash root cause remains undetermined.
 - **New additive changes and rollback paths (2026-12-26):**
   - `my-agent`: pre-change `/var/ossec/etc/ossec.conf` backup
     `/var/backups/p00-final-20261226T093000Z/my-agent/ossec.conf.before-network-health`

@@ -9,8 +9,10 @@ packet-capture proof, Wazuh API failure paths, network-health telemetry end-to-e
 hash-verified backup/isolated restore check and documentation reconciliation.
 Evidence is under
 [../evidence/runs/P00-FINAL-20261226T093000Z/](../evidence/runs/P00-FINAL-20261226T093000Z/).
-A supplemental read-only Zeek/Suricata recheck is recorded under
+A historical read-only Zeek/Suricata recheck is recorded under
 [../evidence/runs/P00-SENSORS-20261226T094855Z/](../evidence/runs/P00-SENSORS-20261226T094855Z/).
+The later Zeek Agent-restart and guest-boot validation is recorded under
+[../evidence/runs/P00-ZEEK-AUTOSTART-20261226T182339Z/](../evidence/runs/P00-ZEEK-AUTOSTART-20261226T182339Z/).
 The **physical server was deliberately deferred per operator instruction** and
 remains unverified; overall Project 00 cannot be marked COMPLETE until it is
 onboarded with real evidence. Optional Tracecat–Wazuh integration/workflow criteria
@@ -39,7 +41,7 @@ validation scripts and does not replace them.
 | Network-health collector/schema/ingestion (`P00-AC-08`) | `PASS` 2026-12-26 (schema 1.0 validation 0 errors; collector → Agent JSONL → Manager alert → 1 Indexer hit) | `validation/network-health-e2e.txt`, `validation/network-health-schema-validation.txt`, `validation/network-health-indexer.txt` |
 | Backup and isolated restore (`P00-AC-10`) | `PASS` 2026-12-26 (exact backups with SHA-256; isolated restore hash/XML check; Manager rules tar extract/compare unchanged; live config not overwritten) | `validation/backup-restore-test.txt`, `my-agent/network-health-deploy.txt`, `my-server/network-health-deploy.txt` |
 | Active Response applicability review | `REVIEWED — NOT EXECUTED` (rule `100005` → `firewall-drop`, local, 600 s; `my-agent` iptables `v1.8.10 (nf_tables)`, 0 nft rules; physical server unverified) | `validation/active-response-review.txt` |
-| Sensor state (`my-agent`) | Suricata `8.0.9` `VERIFIED LIVE` (active/enabled, AF_PACKET `enp1s0`, EVE fresh `2026-12-26T09:48:55Z`; high-volume SID `2200121` observed, unchanged); Zeek `9.0.2` `FAILED` (crashed, no process/systemd unit, stale logs since 2026-12-23; Foundation P06-owned; not restarted) | `my-agent/sensors-logs-firewall.txt`, `my-agent/final-verification.txt`; supplemental `evidence/runs/P00-SENSORS-20261226T094855Z/my-agent/zeek-suricata.txt`, `zeek-diagnostics.txt` |
+| Sensor state (`my-agent`) | Suricata `8.0.9` `VERIFIED LIVE` (active/enabled, AF_PACKET `enp1s0`, EVE fresh at baseline recheck; high-volume SID `2200121` observed, unchanged); Zeek `9.0.2` `VERIFIED OPERATIONAL` (`zeek.service` enabled; ZeekControl running after Agent restart and guest reboot; starts before Wazuh Agent; Foundation P06-owned) | Historical state: `P00-SENSORS-20261226T094855Z`; current lifecycle proof: `evidence/runs/P00-ZEEK-AUTOSTART-20261226T182339Z/` |
 | Additional `my-agent` services | Apache2 `2.4.58-1ubuntu8.21` active/enabled on `*:80`; CUPS `2.4.7-1.2ubuntu7.17` active on loopback `631` | `my-agent/additional-services.txt`, `my-agent/tool-firewall-inventory.txt` |
 | Optional Tracecat/Temporal stack inventory/health | Inventory 15 running containers; `RUNNING — FUNCTIONALITY UNVERIFIED`; MCP failed; LiteLLM high CPU; 5 workers lack healthchecks (2026-12-25 functional detail retained) | `my-server/logs-exposure.txt`; prior run files |
 | Tracecat/Temporal authenticated integration and Wazuh workflows | `NOT RUN` / `PLANNED` (optional; not required) | — |
@@ -65,7 +67,9 @@ Before running any check:
 - Do not run `docker system prune`, volume/network deletion or broad cleanup.
 - Preserve existing uncommitted work in both repositories; do not stage/commit/push
   without authorization.
-- Do not restart Zeek (Foundation P06-owned) or unrelated services.
+- Zeek/Suricata remain Foundation P06-owned. The Zeek service lifecycle change
+  recorded in `docs/zeek-agent-autostart.md` is already implemented and verified;
+  do not improvise further sensor changes outside the Foundation maintenance process.
 - Do not execute Active Response or start ADV-01 from Project 00.
 
 ## 3. Per-host discovery commands
@@ -200,7 +204,7 @@ be redacted and `SHA256SUMS` verified with `sha256sum -c`.
 | Old Advanced Suricata `7.0.3` on `my-server` vs Foundation P06 on `my-agent` | Suricata on `my-agent` `enp1s0` | `VERIFIED LIVE` 2026-12-26: `8.0.9` active/enabled, EVE fresh; not on `my-server` |
 | Old Advanced Fedora `192.168.122.1` / `172.16.62.231` | Management `192.168.200.56`; `.122.1` is `virbr0` gateway | `VERIFIED LIVE` 2026-12-26 |
 | Libvirt vnet names changed | Dynamic names; don't reuse old values | 2026-12-26: `Kali vnet0`, `ubuntu-desktop vnet1`, `Ubuntu-Server vnet2`; `fedora` shut off |
-| Zeek listed TODO vs installed `9.0.2` | Foundation P06-owned | `FAILED`: crashed, no process/no systemd unit, logs stale since 2026-12-23; host rebooted since; crash diag no core/`reporter.log`; not restarted (rechecked `P00-SENSORS-20261226T094855Z`) |
+| Zeek previously listed TODO vs installed `9.0.2` | Foundation P06-owned | Historical crash state was superseded by `P00-ZEEK-AUTOSTART-20261226T182339Z`: `zeek.service` enabled; ZeekControl running after Agent restart and guest reboot; starts before Wazuh Agent |
 | `my-agent` only TCP/22 listening (prior docs) | Observed Apache2 `*:80` and CUPS loopback `631` | Corrected in docs; services `VERIFIED LIVE` 2026-12-26 |
 | Kali internal inventory/state | Prior 2026-12-25 SSH auth denied | `VERIFIED LIVE` 2026-12-26; `mtr` absent, other tools present |
 | DNS resolution of lab names | Vantage-dependent | Kali NOERROR via `.122.1`; Fedora NXDOMAIN; Ubuntu guests SERVFAIL; no change made |
